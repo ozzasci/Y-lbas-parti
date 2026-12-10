@@ -1,0 +1,4479 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <meta name="theme-color" content="#0f261f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Yılbaşı Parti 2027" />
+  <meta name="description" content="Aile boyu yılbaşı gecesi eğlencesi: Dijital Tombala, Tabu, Çarkıfelek, Sessiz Sinema ve 12 farklı parti oyunu." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23c81d25'/%3E%3Cpolygon points='50,14 22,52 38,52 18,78 82,78 62,52 78,52' fill='%232ec4b6'/%3E%3Crect x='43' y='78' width='14' height='12' rx='3' fill='%23f5b700'/%3E%3Ccircle cx='50' cy='14' r='6' fill='%23ffd166'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23c81d25'/%3E%3Cpolygon points='50,14 22,52 38,52 18,78 82,78 62,52 78,52' fill='%232ec4b6'/%3E%3Crect x='43' y='78' width='14' height='12' rx='3' fill='%23f5b700'/%3E%3Ccircle cx='50' cy='14' r='6' fill='%23ffd166'/%3E%3C/svg%3E" />
+  <title>Yılbaşı Parti Paketi 2027 | Aile Eğlence Merkezi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #091512;
+      --bg-pine: #0f261f;
+      --bg-card: rgba(18, 43, 35, 0.86);
+      --bg-card-solid: #132d25;
+      --crimson: #c81d25;
+      --crimson-bright: #ef233c;
+      --crimson-dark: #8d0801;
+      --gold: #f5b700;
+      --gold-light: #ffd166;
+      --gold-dark: #b58300;
+      --cream: #fffcf2;
+      --text-muted: #b7cfc6;
+      --border-gold: rgba(245, 183, 0, 0.35);
+      --shadow-festive: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: radial-gradient(circle at top center, #183d32 0%, #0b1c17 55%, #060f0d 100%);
+      color: var(--cream);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, .festive-font {
+      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: 0.3px;
+    }
+
+    /* Kar Yağışı Efekti */
+    #snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -20px;
+      color: rgba(255, 255, 255, 0.72);
+      user-select: none;
+      animation: fall linear infinite;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.4);
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-20px) rotate(0deg); }
+      100% { transform: translateY(105vh) rotate(360deg); }
+    }
+
+    /* Konfeti / Kutlama Parçacıkları */
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      z-index: 9999;
+      pointer-events: none;
+      animation: confettiFall 2.8s ease-out forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translateY(85vh) rotate(720deg) scale(0.4); opacity: 0; }
+    }
+
+    /* Ana Konteyner */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 16px 64px;
+    }
+
+    /* Üst Header & Canlı Skor Çubuğu */
+    .top-bar {
+      background: linear-gradient(135deg, rgba(141, 8, 1, 0.92), rgba(200, 29, 37, 0.9), rgba(15, 38, 31, 0.95));
+      border: 1.5px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-festive);
+      margin-bottom: 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .top-bar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #1c1400;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.4rem;
+      box-shadow: 0 4px 14px rgba(245, 183, 0, 0.45);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: clamp(1.25rem, 2.8vw, 1.7rem);
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Butonlar */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius-md);
+      border: none;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.2s ease, opacity 0.2s ease;
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #1b1300;
+      box-shadow: 0 4px 15px rgba(245, 183, 0, 0.35);
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      box-shadow: 0 6px 20px rgba(245, 183, 0, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .btn-crimson {
+      background: linear-gradient(135deg, var(--crimson-bright), var(--crimson));
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(200, 29, 37, 0.4);
+    }
+
+    .btn-crimson:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(239, 35, 60, 0.55);
+    }
+
+    .btn-pine {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--cream);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-pine:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #2ec4b6, #1b9aaa);
+      color: #041f1c;
+      box-shadow: 0 4px 14px rgba(46, 196, 182, 0.35);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-lg {
+      padding: 15px 26px;
+      font-size: 1.1rem;
+    }
+
+    /* Canlı Skor Şeridi */
+    .scoreboard-strip {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .teams-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      flex: 1;
+    }
+
+    .team-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(9, 21, 18, 0.75);
+      border: 1px solid var(--border-gold);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+
+    .team-pill strong {
+      color: var(--gold-light);
+      font-size: 1.05rem;
+    }
+
+    .team-pill.leader {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(245, 183, 0, 0.25), rgba(9, 21, 18, 0.85));
+      box-shadow: 0 0 14px rgba(245, 183, 0, 0.35);
+    }
+
+    /* TV Büyük Ekran Modu */
+    body.tv-mode {
+      font-size: 115%;
+    }
+    body.tv-mode .app-shell {
+      max-width: 1440px;
+    }
+    body.tv-mode .tabu-card-header,
+    body.tv-mode .charades-word {
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+    }
+
+    /* Çarkıfelek Stilleri */
+    .wheel-wrapper {
+      position: relative;
+      width: min(300px, 78vw);
+      height: min(300px, 78vw);
+      margin: 12px auto;
+    }
+    .wheel-pointer {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2.2rem;
+      z-index: 5;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.6));
+    }
+    #wheel-canvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 6px solid var(--gold);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.6);
+      transition: transform 4s cubic-bezier(0.15, 0.85, 0.2, 1);
+    }
+
+    /* Çarkıfelek Kelime Panosu & Klavye */
+    .wof-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    @media (max-width: 860px) {
+      .wof-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    .wof-board {
+      background: linear-gradient(145deg, #0b3d2e, #062119);
+      border: 3px solid var(--gold);
+      border-radius: 20px;
+      padding: 22px 14px;
+      text-align: center;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.65);
+    }
+    .wof-words-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin: 14px 0;
+    }
+    .wof-word {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .wof-tile {
+      width: clamp(28px, 4.2vw, 42px);
+      height: clamp(36px, 5.2vw, 52px);
+      border-radius: 7px;
+      background: #14532d;
+      border: 2px solid rgba(255, 209, 102, 0.45);
+      display: grid;
+      place-items: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.1rem, 2.4vw, 1.55rem);
+      font-weight: 700;
+      color: #14213d;
+      transition: all 0.25s ease;
+    }
+    .wof-tile.revealed {
+      background: #fffcf2;
+      border-color: var(--gold);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+      transform: scale(1.04);
+    }
+    .wof-keyboard {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 14px;
+    }
+    .wof-key {
+      min-width: 36px;
+      height: 40px;
+      padding: 0 8px;
+      border-radius: 9px;
+      border: 1.5px solid rgba(245, 183, 0, 0.45);
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--cream);
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .wof-key:hover:not(:disabled) {
+      background: var(--gold);
+      color: #1a1200;
+    }
+    .wof-key.vowel {
+      border-color: #2ec4b6;
+      background: rgba(46, 196, 182, 0.16);
+    }
+    .wof-key:disabled {
+      opacity: 0.25;
+      cursor: not-allowed;
+    }
+
+    /* Ben Kimim? Kartı */
+    .headsup-card {
+      background: linear-gradient(145deg, #f5b700, #d97706);
+      color: #1a1200;
+      border-radius: 26px;
+      padding: 44px 24px;
+      text-align: center;
+      border: 4px solid #fffcf2;
+      box-shadow: 0 18px 42px rgba(0,0,0,0.55);
+      margin: 16px 0;
+    }
+
+    .score-mini-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--cream);
+      font-weight: 800;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+    }
+
+    .score-mini-btn:hover {
+      background: var(--gold);
+      color: #000;
+    }
+
+    /* Kartlar ve Izgara */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-festive);
+      backdrop-filter: blur(10px);
+    }
+
+    .dashboard-hero {
+      text-align: center;
+      padding: 26px 20px;
+      margin-bottom: 22px;
+      background: linear-gradient(160deg, rgba(24, 61, 50, 0.85), rgba(141, 8, 1, 0.35));
+    }
+
+    .dashboard-hero h2 {
+      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .dashboard-hero p {
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto 14px;
+      font-size: 1rem;
+    }
+
+    .countdown-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(9, 21, 18, 0.85);
+      border: 1px solid var(--gold);
+      padding: 8px 18px;
+      border-radius: 999px;
+      color: var(--gold-light);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .game-tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(155deg, rgba(21, 52, 43, 0.95), rgba(12, 31, 26, 0.95));
+      border: 1.5px solid rgba(245, 183, 0, 0.28);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .game-tile:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    .game-tile-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 1.8rem;
+      margin-bottom: 14px;
+      background: rgba(245, 183, 0, 0.14);
+      border: 1px solid rgba(245, 183, 0, 0.35);
+    }
+
+    .game-tile h3 {
+      font-size: 1.35rem;
+      color: var(--cream);
+      margin-bottom: 6px;
+    }
+
+    .game-tile p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .game-tag {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(200, 29, 37, 0.85);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Modül Üst Başlığı */
+    .module-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .module-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .module-title-group h2 {
+      font-size: clamp(1.35rem, 3vw, 1.85rem);
+      color: var(--gold-light);
+    }
+
+    /* Sekmeler (Tabs) */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #1c1400;
+      border-color: var(--gold-light);
+    }
+
+    /* ==================== 1. TOMBALA STİLLERİ ==================== */
+    .tombala-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .tombala-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tombala-ball-stage {
+      background: linear-gradient(160deg, #0d211b, #173a2f);
+      border: 1.5px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .tombala-ball {
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #ffffff 0%, #fff3b0 42%, #f5b700 85%, #b58300 100%);
+      color: #8d0801;
+      display: grid;
+      place-items: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 4.2rem;
+      font-weight: 700;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55), inset 0 -6px 14px rgba(0, 0, 0, 0.25);
+      border: 5px solid #fff;
+      margin: 12px 0;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .tombala-ball.pop {
+      animation: ballPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes ballPop {
+      0% { transform: scale(0.4) rotate(-25deg); }
+      70% { transform: scale(1.12) rotate(8deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .recent-balls {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      min-height: 36px;
+    }
+
+    .mini-ball {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--crimson);
+      border: 1.5px solid var(--gold-light);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .tombala-board {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+      background: rgba(9, 21, 18, 0.75);
+      padding: 14px;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    @media (max-width: 520px) {
+      .tombala-board {
+        grid-template-columns: repeat(9, 1fr);
+        gap: 4px;
+        padding: 8px;
+      }
+    }
+
+    .board-num {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.45);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: clamp(0.75rem, 1.8vw, 0.98rem);
+      transition: all 0.25s ease;
+    }
+
+    .board-num.drawn {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #1c1400;
+      font-weight: 800;
+      box-shadow: 0 2px 10px rgba(245, 183, 0, 0.4);
+      transform: scale(1.03);
+    }
+
+    .board-num.latest {
+      background: linear-gradient(135deg, var(--crimson-bright), var(--crimson));
+      color: #fff;
+      border: 2px solid var(--gold-light);
+      transform: scale(1.1);
+      z-index: 2;
+    }
+
+    /* Dijital Tombala Kartı (3x9) - Çoklu Kart Desteği */
+    .bingo-card-wrapper {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, #8d0801, #c81d25);
+      border: 2px solid var(--gold);
+    }
+
+    .multi-bingo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .single-bingo-box {
+      background: rgba(9, 21, 18, 0.45);
+      border: 1.5px solid rgba(255, 209, 102, 0.55);
+      border-radius: 14px;
+      padding: 10px;
+    }
+
+    .bingo-card-grid {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 3px;
+      background: #fffcf2;
+      padding: 5px;
+      border-radius: 10px;
+      margin-top: 6px;
+    }
+
+    .bingo-cell {
+      aspect-ratio: 1.1;
+      border-radius: 5px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: clamp(0.78rem, 2vw, 1.05rem);
+      user-select: none;
+    }
+
+    .bingo-cell.empty {
+      background: repeating-linear-gradient(45deg, #e9d8a6, #e9d8a6 5px, #f4e8c1 5px, #f4e8c1 10px);
+    }
+
+    .bingo-cell.number {
+      background: #ffffff;
+      color: #14213d;
+      border: 1.5px solid #cbd5e1;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .bingo-cell.number.marked {
+      background: radial-gradient(circle, #ef233c, #9b0000);
+      color: #fff;
+      border-color: var(--gold);
+      transform: scale(0.95);
+    }
+
+    /* ==================== YENİ OYUN STİLLERİ ==================== */
+    /* Kelime Bomba */
+    .bomb-orb {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #475569, #0f172a 75%);
+      border: 4px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 4rem;
+      margin: 14px auto;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      position: relative;
+    }
+
+    .bomb-orb.ticking {
+      animation: bombPulse 0.45s infinite alternate;
+      border-color: var(--crimson-bright);
+    }
+
+    .bomb-orb.exploded {
+      background: radial-gradient(circle, #ffd166, #ef233c, #7f1d1d);
+      transform: scale(1.15);
+    }
+
+    @keyframes bombPulse {
+      from { transform: scale(0.96); box-shadow: 0 0 12px rgba(239, 35, 60, 0.4); }
+      to { transform: scale(1.07); box-shadow: 0 0 28px rgba(239, 35, 60, 0.9); }
+    }
+
+    /* Çiz Bakalım Canvas */
+    .draw-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(9, 21, 18, 0.85);
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border-gold);
+      margin-bottom: 10px;
+    }
+
+    .color-swatches {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .swatch-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(255, 255, 255, 0.4);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .swatch-btn.active {
+      transform: scale(1.22);
+      border-color: var(--gold-light);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+    }
+
+    #draw-canvas {
+      width: 100%;
+      height: 360px;
+      background: #fffcf2;
+      border-radius: 18px;
+      border: 3px solid var(--gold);
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+    }
+
+    /* Köstebek Kim? Kartı */
+    .spy-reveal-card {
+      max-width: 440px;
+      margin: 18px auto;
+      padding: 32px 20px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #132d25, #091512);
+      border: 2px solid var(--gold);
+      text-align: center;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .spy-reveal-card.is-spy {
+      background: linear-gradient(145deg, #8d0801, #370617);
+      border-color: var(--crimson-bright);
+    }
+
+    /* ==================== 2. TABU STİLLERİ ==================== */
+    .tabu-stage {
+      max-width: 560px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .timer-ring {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      border: 4px solid var(--gold);
+      background: rgba(9, 21, 18, 0.9);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 14px;
+    }
+
+    .timer-ring.urgent {
+      border-color: var(--crimson-bright);
+      color: var(--crimson-bright);
+      animation: pulseUrgent 0.6s infinite alternate;
+    }
+
+    @keyframes pulseUrgent {
+      from { transform: scale(1); }
+      to { transform: scale(1.08); }
+    }
+
+    .tabu-card {
+      background: #fffcf2;
+      color: #14213d;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      border: 4px solid var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .tabu-card-header {
+      background: linear-gradient(135deg, var(--crimson-bright), var(--crimson-dark));
+      color: #fff;
+      padding: 20px 16px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .tabu-forbidden-list {
+      list-style: none;
+      padding: 16px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tabu-forbidden-list li {
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #f1f5f9;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #1e293b;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .tabu-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* ==================== 3. SESSİZ SİNEMA STİLLERİ ==================== */
+    .charades-box {
+      background: linear-gradient(145deg, rgba(245, 183, 0, 0.16), rgba(200, 29, 37, 0.22));
+      border: 2px dashed var(--gold);
+      border-radius: 22px;
+      padding: 32px 20px;
+      text-align: center;
+      margin: 18px 0;
+    }
+
+    .charades-word {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.7rem, 4.5vw, 2.6rem);
+      color: var(--cream);
+      margin: 12px 0;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    /* ==================== 4. BİLGİ YARIŞMASI & KİM DAHA ÇOK ==================== */
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 640px) {
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .quiz-opt-btn {
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      color: var(--cream);
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: rgba(245, 183, 0, 0.15);
+    }
+
+    .quiz-opt-btn.correct {
+      background: rgba(46, 196, 182, 0.3);
+      border-color: #2ec4b6;
+      color: #fff;
+    }
+
+    .quiz-opt-btn.wrong {
+      background: rgba(239, 35, 60, 0.3);
+      border-color: var(--crimson-bright);
+      color: #fff;
+    }
+
+    /* ==================== 5. 2027 DİLEK KAPSÜLÜ ==================== */
+    .wish-form {
+      display: grid;
+      grid-template-columns: 1fr 2fr auto;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 720px) {
+      .wish-form {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .festive-input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid rgba(245, 183, 0, 0.4);
+      background: rgba(9, 21, 18, 0.85);
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    .festive-input:focus {
+      outline: none;
+      border-color: var(--gold-light);
+    }
+
+    .wishes-wall {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .wish-note {
+      background: linear-gradient(145deg, #fffcf2, #fef3c7);
+      color: #1f2937;
+      border-radius: 16px;
+      padding: 16px;
+      border-top: 6px solid var(--crimson);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      position: relative;
+    }
+
+    .wish-note-author {
+      font-weight: 800;
+      color: var(--crimson-dark);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Modal & Toast Bildirimleri */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+      backdrop-filter: blur(5px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card-solid);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    #toast-box {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #1a1200;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      z-index: 2000;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    #toast-box.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .flex-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge-info {
+      background: rgba(245, 183, 0, 0.18);
+      border: 1px solid rgba(245, 183, 0, 0.45);
+      color: var(--gold-light);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <!-- Kar Yağışı Katmanı -->
+  <div id="snow-container" aria-hidden="true"></div>
+
+  <!-- Ana Uygulama İskeleti -->
+  <div class="app-shell">
+    <!-- Üst Bilgi & Canlı Skor Çubuğu -->
+    <header class="top-bar">
+      <div class="top-bar-row">
+        <div class="brand" onclick="navigateTo('dashboard')" title="Ana Menüye Dön">
+          <div class="brand-badge">🎄</div>
+          <div>
+            <div class="brand-title festive-font">Yılbaşı Parti Paketi 2027</div>
+            <div class="brand-sub">Aile Boyu Eğlence & Yarışma Merkezi</div>
+          </div>
+        </div>
+
+        <div class="top-controls">
+          <button id="btn-home" class="btn btn-pine btn-sm hidden" onclick="navigateTo('dashboard')">
+            🏠 Ana Menü
+          </button>
+          <button id="btn-cast-screen" class="btn btn-success btn-sm" onclick="castToScreen()" title="Tek Butonla Tam Ekran ve TV'ye Yansıt">
+            📡 Ekrana Yansıt
+          </button>
+          <button id="btn-tv-mode" class="btn btn-pine btn-sm" onclick="toggleTvMode()" title="TV Yansıtma İçin Yazıları Büyüt">
+            📺 TV Modu
+          </button>
+          <button class="btn btn-crimson btn-sm" onclick="triggerMidnightCelebration()" title="Konfeti ve Kutlama Sesi">
+            🎆 Kutla!
+          </button>
+          <button id="btn-sound" class="btn btn-pine btn-sm" onclick="toggleSound()">
+            🔊 Ses Açık
+          </button>
+          <button class="btn btn-gold btn-sm" onclick="openTeamModal()">
+            🏆 Takımlar / Oyuncular
+          </button>
+        </div>
+      </div>
+
+      <!-- Canlı Skor Şeridi -->
+      <div class="scoreboard-strip">
+        <div class="teams-list" id="live-scoreboard"></div>
+        <button class="btn btn-pine btn-sm" onclick="resetAllScores()" title="Tüm Puanları Sıfırla">
+          ↺ Skorları Sıfırla
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== ANA MENÜ (DASHBOARD) ==================== -->
+    <main id="view-dashboard">
+      <section class="card dashboard-hero">
+        <h2>Hoş Geldiniz! 2027'ye Kahkahalarla Giriyoruz ✨</h2>
+        <p>
+          Televizyona yansıtın ya da telefondan elden ele oynayın. Puanlarınız üstteki canlı skor tablosunda otomatik olarak birikir!
+        </p>
+        <div class="countdown-pill" id="new-year-countdown">
+          ⏳ 2027'ye Geri Sayım Yükleniyor...
+        </div>
+      </section>
+
+      <section class="games-grid">
+        <!-- 1. Dijital Tombala -->
+        <article class="game-tile" onclick="navigateTo('tombala')">
+          <span class="game-tag">Klasik Yılbaşı</span>
+          <div class="game-tile-icon">🎱</div>
+          <h3>Dijital Tombala</h3>
+          <p>
+            1'den 90'a sesli sayı çekilişi, büyük ekran takip panosu ve telefonlar için dijital 3x9 tombala kartı oluşturucu!
+          </p>
+          <button class="btn btn-crimson">Oyunu Aç →</button>
+        </article>
+
+        <!-- 2. Yılbaşı Tabu -->
+        <article class="game-tile" onclick="navigateTo('tabu')">
+          <span class="game-tag">Takım Oyunu</span>
+          <div class="game-tile-icon">🚫</div>
+          <h3>Yılbaşı Tabu</h3>
+          <p>
+            60+ özenle hazırlanmış yılbaşı, sinema ve genel kültür kartı! Yasaklı 5 kelimeyi kullanmadan takımına anlat.
+          </p>
+          <button class="btn btn-gold">Oyunu Aç →</button>
+        </article>
+
+        <!-- 3. Sessiz Sinema -->
+        <article class="game-tile" onclick="navigateTo('charades')">
+          <span class="game-tag">Pandomim</span>
+          <div class="game-tile-icon">🎭</div>
+          <h3>Sessiz Sinema & Pandomim</h3>
+          <p>
+            Yeşilçam klasikleri, yabancı filmler, atasözleri ve komik eylemler kategorilerinden kart çek, konuşmadan anlat!
+          </p>
+          <button class="btn btn-crimson">Oyunu Aç →</button>
+        </article>
+
+        <!-- 4. Aile Bilgi Yarışması & Kim Daha Çok -->
+        <article class="game-tile" onclick="navigateTo('trivia')">
+          <span class="game-tag">2 Oyun Bir Arada</span>
+          <div class="game-tile-icon">🧠</div>
+          <h3>Kim Daha Çok & Bilgi Yarışması</h3>
+          <p>
+            Aile içi eğlenceli oylama soruları ("Kim daha çok...?") ve yılbaşı gelenekleri üzerine çoktan seçmeli bilgi yarışması.
+          </p>
+          <button class="btn btn-gold">Oyunu Aç →</button>
+        </article>
+
+        <!-- 5. 2027 Dilek Kapsülü -->
+        <article class="game-tile" onclick="navigateTo('capsule')">
+          <span class="game-tag">Hatıra Duvarı</span>
+          <div class="game-tile-icon">💌</div>
+          <h3>2027 Dilek & Tahmin Kapsülü</h3>
+          <p>
+            Ailedeki herkesin 2027 dileğini ve yeni yıl tahminini kaydedin, gecenin sonunda hatıra metni olarak kopyalayın.
+          </p>
+          <button class="btn btn-success">Kapsülü Aç →</button>
+        </article>
+
+        <!-- 6. Doğruluk mu Cesaret mi? -->
+        <article class="game-tile" onclick="navigateTo('truthdare')">
+          <span class="game-tag">Aile Modu 12+</span>
+          <div class="game-tile-icon">🎯</div>
+          <h3>Doğruluk mu Cesaret mi?</h3>
+          <p>
+            Rastgele isim seçici, 35+ samimi aile sorusu ve 35+ komik taklit/cesaret görevi! Tamamlayana +15 puan.
+          </p>
+          <button class="btn btn-crimson">Oyunu Aç →</button>
+        </article>
+
+        <!-- 7. Kelime Bomba! -->
+        <article class="game-tile" onclick="navigateTo('wordbomb')">
+          <span class="game-tag">Hız & Heyecan</span>
+          <div class="game-tile-icon">💣</div>
+          <h3>Kelime Bomba!</h3>
+          <p>
+            Verilen kategori ve harfle başlayan kelimeyi söyle, telefonu yanındakine ver! Bakalım bomba kimin elinde patlayacak?
+          </p>
+          <button class="btn btn-gold">Oyunu Aç →</button>
+        </article>
+
+        <!-- 8. Çiz Bakalım! -->
+        <article class="game-tile" onclick="navigateTo('pictionary')">
+          <span class="game-tag">Dijital Çizim</span>
+          <div class="game-tile-icon">🎨</div>
+          <h3>Çiz Bakalım!</h3>
+          <p>
+            Dokunmatik çizim tahtası, gizli kelime modu ve 60 saniyelik geri sayım! Çizerek takımına anlat.
+          </p>
+          <button class="btn btn-crimson">Oyunu Aç →</button>
+        </article>
+
+        <!-- 9. Köstebek Kim? -->
+        <article class="game-tile" onclick="navigateTo('spyfall')">
+          <span class="game-tag">Sosyal Çıkarım</span>
+          <div class="game-tile-icon">🕵️</div>
+          <h3>Köstebek Kim?</h3>
+          <p>
+            3-10 kişilik gizli rol oyunu! Herkes aynı mekanı bilirken aranızdaki 1 köstebek mekanı çaktırmadan bulmaya çalışıyor.
+          </p>
+          <button class="btn btn-gold">Oyunu Aç →</button>
+        </article>
+
+        <!-- 10. Şarkıyı Tamamla & Mırıldan -->
+        <article class="game-tile" onclick="navigateTo('songgame')">
+          <span class="game-tag">Müzik & Nostalji</span>
+          <div class="game-tile-icon">🎤</div>
+          <h3>Şarkıyı Tamamla & Mırıldan</h3>
+          <p>
+            Sevilen Türkçe şarkıların devamını söyle ya da söz kullanmadan sadece mırıldanarak takımına buldur!
+          </p>
+          <button class="btn btn-success">Oyunu Aç →</button>
+        </article>
+
+        <!-- 11. Ben Kimim? (Alnına Koy) -->
+        <article class="game-tile" onclick="navigateTo('headsup')">
+          <span class="game-tag">Yeni Oyun</span>
+          <div class="game-tile-icon">🤠</div>
+          <h3>Ben Kimim? (Alnına Koy)</h3>
+          <p>
+            Telefonu alnına tut, ekranı ailene çevir! Evet/Hayır soruları sorarak ekrandaki ünlü, hayvan veya nesneyi bul.
+          </p>
+          <button class="btn btn-crimson">Oyunu Aç →</button>
+        </article>
+
+        <!-- 12. Çarkıfelek Kelime Oyunu -->
+        <article class="game-tile" onclick="navigateTo('wheel')">
+          <span class="game-tag">Klasik Yarışma</span>
+          <div class="game-tile-icon">🎡</div>
+          <h3>Çarkıfelek (Kelime Oyunu)</h3>
+          <p>
+            Çarkı çevir, ünsüz harf açtır, puan biriktir ya da sesli harf satın al! İflas ve Pas dilimlerine dikkat et.
+          </p>
+          <button class="btn btn-gold">Oyunu Aç →</button>
+        </article>
+      </section>
+    </main>
+
+    <!-- ==================== MODÜL 1: DİJİTAL TOMBALA ==================== -->
+    <section id="view-tombala" class="hidden">
+      <div class="card">
+        <div class="module-header">
+          <div class="module-title-group">
+            <span style="font-size:2rem;">🎱</span>
+            <div>
+              <h2>Dijital Yılbaşı Tombalası</h2>
+              <span style="color:var(--text-muted); font-size:0.9rem;">Torbadan sayı çekin veya kendi dijital kartınızı oluşturun</span>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="btn-voice-toggle" class="btn btn-pine btn-sm" onclick="toggleTombalaVoice()">
+              🗣️ Sesli Okuma: Açık
+            </button>
+            <button id="btn-auto-draw" class="btn btn-gold btn-sm" onclick="toggleAutoDraw()">
+              ▶️ Otomatik Çekim (5sn)
+            </button>
+            <button class="btn btn-crimson btn-sm" onclick="resetTombala()">
+              🔄 Yeni Oyun
+            </button>
+          </div>
+        </div>
+
+        <div class="tombala-layout">
+          <!-- Sol: Torba & Çekilen Sayı -->
+          <div class="tombala-ball-stage">
+            <span class="badge-info" id="tombala-counter">Çekilen: 0 / 90</span>
+            <div class="tombala-ball" id="tombala-current-ball">?</div>
+            <div id="tombala-ball-phrase" style="color:var(--gold-light); font-weight:700; min-height:24px; margin-bottom:12px;">
+              Torbayı karıştırmaya hazır!
+            </div>
+            <button id="btn-draw-ball" class="btn btn-gold btn-lg" style="width:100%;" onclick="drawTombalaNumber()">
+              🎲 Torbadan Sayı Çek
+            </button>
+
+            <div style="margin-top:16px; width:100%;">
+              <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:4px;">Son Çekilen 5 Sayı:</div>
+              <div class="recent-balls" id="tombala-recent"></div>
+            </div>
+          </div>
+
+          <!-- Sağ: 1-90 Takip Panosu -->
+          <div>
+            <div class="flex-between" style="margin-bottom:8px;">
+              <span style="font-weight:700; color:var(--gold-light);">1 - 90 Sayı Takip Panosu</span>
+              <span style="font-size:0.85rem; color:var(--text-muted);">Kalan: <strong id="tombala-remaining">90</strong></span>
+            </div>
+            <div class="tombala-board" id="tombala-board"></div>
+          </div>
+        </div>
+
+        <!-- Opsiyonel Dijital Tombala Kartı Oluşturucu (2-6 Çoklu Kart Desteği) -->
+        <div class="bingo-card-wrapper">
+          <div class="flex-between">
+            <div>
+              <h3 style="color:var(--gold-light); font-size:1.2rem;">🎟️ Çoklu Dijital Tombala Kartları</h3>
+              <p style="font-size:0.85rem; color:#ffe5e5;">Aynı ekranda 1 ila 6 kart oluşturup dokunarak işaretleyin (Otomatik Çinko kontrolü açık!)</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <button id="btn-auto-mark" class="btn btn-pine btn-sm" onclick="toggleTombalaAutoMark()">
+                🤖 Oto-İşaretleme: Kapalı
+              </button>
+              <select id="bingo-card-count" class="festive-input" style="width:auto; padding:6px 10px;" onchange="generateUserBingoCard()">
+                <option value="1">1 Kart</option>
+                <option value="2" selected>2 Kart</option>
+                <option value="3">3 Kart</option>
+                <option value="4">4 Kart</option>
+                <option value="5">5 Kart</option>
+                <option value="6">6 Kart</option>
+              </select>
+              <button class="btn btn-gold btn-sm" onclick="generateUserBingoCard()">✨ Kartları Yenile</button>
+              <button class="btn btn-pine btn-sm" onclick="celebrateBingo('1. ÇİNKO! 🎉')">1. Çinko</button>
+              <button class="btn btn-pine btn-sm" onclick="celebrateBingo('2. ÇİNKO! 🎊')">2. Çinko</button>
+              <button class="btn btn-success btn-sm" onclick="celebrateBingo('TOMBALA! 🏆🎆')">TOMBALA!</button>
+            </div>
+          </div>
+          <div id="user-bingo-status" style="margin-top:8px; font-weight:800; color:var(--gold-light); font-size:0.95rem;"></div>
+          <div class="multi-bingo-grid" id="user-bingo-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODÜL 2: YILBAŞI TABU ==================== -->
+    <section id="view-tabu" class="hidden">
+      <div class="card">
+        <div class="module-header">
+          <div class="module-title-group">
+            <span style="font-size:2rem;">🚫</span>
+            <div>
+              <h2>Yılbaşı Tabu</h2>
+              <span style="color:var(--text-muted); font-size:0.9rem;">Yasaklı kelimeleri söylemeden anlat!</span>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <label style="font-size:0.85rem; color:var(--text-muted);">Süre:</label>
+            <select id="tabu-duration" class="festive-input" style="width:auto; padding:7px 12px;">
+              <option value="60">60 Saniye</option>
+              <option value="90">90 Saniye</option>
+            </select>
+            <select id="tabu-team-select" class="festive-input" style="width:auto; padding:7px 12px;"></select>
+          </div>
+        </div>
+
+        <div class="tabu-stage">
+          <!-- Başlangıç Ekranı -->
+          <div id="tabu-setup-panel" style="padding:24px 10px;">
+            <h3 style="font-size:1.5rem; color:var(--gold-light); margin-bottom:10px;">Sıradaki Takım Hazır mı?</h3>
+            <p style="color:var(--text-muted); margin-bottom:20px;">
+              Anlatıcı telefonu/ekranı görsün, takım arkadaşları kelimeyi tahmin etsin! Her turda 3 Pas hakkınız var.
+            </p>
+            <button class="btn btn-gold btn-lg" onclick="startTabuRound()">
+              ⏱️ Turu Başlat
+            </button>
+          </div>
+
+          <!-- Aktif Oyun Ekranı -->
+          <div id="tabu-play-panel" class="hidden">
+            <div class="flex-between" style="margin-bottom:12px;">
+              <span class="badge-info" id="tabu-round-score">Tur Puanı: 0</span>
+              <div class="timer-ring" id="tabu-timer">60</div>
+              <span class="badge-info" id="tabu-pass-left">Pas Hakkı: 3</span>
+            </div>
+
+            <div class="tabu-card">
+              <div class="tabu-card-header" id="tabu-main-word">YILBAŞI AĞACI</div>
+              <ul class="tabu-forbidden-list" id="tabu-forbidden-words"></ul>
+            </div>
+
+            <div class="tabu-actions">
+              <button class="btn btn-crimson btn-lg" onclick="handleTabuAction('tabu')">
+                ❌ TABU (-1)
+              </button>
+              <button id="btn-tabu-pass" class="btn btn-pine btn-lg" onclick="handleTabuAction('pass')">
+                ⏭️ PAS
+              </button>
+              <button class="btn btn-success btn-lg" onclick="handleTabuAction('correct')">
+                ✅ DOĞRU (+1)
+              </button>
+            </div>
+          </div>
+
+          <!-- Tur Özeti Ekranı -->
+          <div id="tabu-summary-panel" class="hidden" style="padding:24px 10px;">
+            <h3 style="font-size:1.7rem; color:var(--gold-light); margin-bottom:8px;">⏰ Süre Doldu!</h3>
+            <p id="tabu-summary-text" style="font-size:1.15rem; margin-bottom:20px;"></p>
+            <button class="btn btn-gold btn-lg" onclick="resetTabuToSetup()">
+              ➡️ Sonraki Takıma Geç
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODÜL 3: SESSİZ SİNEMA ==================== -->
+    <section id="view-charades" class="hidden">
+      <div class="card">
+        <div class="module-header">
+          <div class="module-title-group">
+            <span style="font-size:2rem;">🎭</span>
+            <div>
+              <h2>Sessiz Sinema & Pandomim</h2>
+              <span style="color:var(--text-muted); font-size:0.9rem;">Konuşmak yok, sadece mimik ve hareketler!</span>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="badge-info" id="charades-timer-display">⏱️ 01:30</span>
+            <button id="btn-charades-timer" class="btn btn-gold btn-sm" onclick="toggleCharadesTimer()">
+              ▶️ Sayacı Başlat
+            </button>
+          </div>
+        </div>
+
+        <div class="tabs" id="charades-categories">
+          <button class="tab-btn active" onclick="setCharadesCategory('all', this)">🎲 Karışık Tümü</button>
+          <button class="tab-btn" onclick="setCharadesCategory('yesilcam', this)">🎬 Yeşilçam & Türk Sineması</button>
+          <button class="tab-btn" onclick="setCharadesCategory('yabanci', this)">🍿 Yabancı Filmler & Diziler</button>
+          <button class="tab-btn" onclick="setCharadesCategory('atasozu', this)">📜 Atasözleri & Deyimler</button>
+          <button class="tab-btn" onclick="setCharadesCategory('eylem', this)">🤪 Komik Eylemler</button>
+        </div>
+
+        <div class="charades-box">
+          <span class="badge-info" id="charades-cat-badge">Kategori</span>
+          <div class="charades-word" id="charades-prompt">Kart çekmek için aşağıdaki butona basın!</div>
+          <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:18px;">
+            <button class="btn btn-gold btn-lg" onclick="nextCharadesCard()">
+              🃏 Yeni Kart Çek
+            </button>
+            <button id="btn-charades-hide" class="btn btn-pine" onclick="toggleCharadesBlur()">
+              👁️ Yazıyı Gizle / Göster
+            </button>
+          </div>
+        </div>
+
+        <!-- Puan Verme Çubuğu -->
+        <div style="text-align:center; margin-top:16px;">
+          <div style="font-size:0.9rem; color:var(--text-muted); margin-bottom:8px;">Bilen Takıma / Oyuncuya Puan Ekle (+2 Puan):</div>
+          <div id="charades-award-buttons" style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODÜL 4: KİM DAHA ÇOK & BİLGİ YARIŞMASI ==================== -->
+    <section id="view-trivia" class="hidden">
+      <div class="card">
+        <div class="module-header">
+          <div class="module-title-group">
+            <span style="font-size:2rem;">🧠</span>
+            <div>
+              <h2>Kim Daha Çok & Bilgi Yarışması</h2>
+              <span style="color:var(--text-muted); font-size:0.9rem;">Aile içi eğlenceli oylama veya yılbaşı bilgi testi</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button id="tab-mostlikely" class="tab-btn active" onclick="switchTriviaMode('mostlikely')">
+            😂 Kim Daha Çok...? (Aile Oylaması)
+          </button>
+          <button id="tab-quiz" class="tab-btn" onclick="switchTriviaMode('quiz')">
+            🎓 Yılbaşı & Genel Kültür Yarışması
+          </button>
+        </div>
+
+        <!-- Alt Mod A: Kim Daha Çok...? -->
+        <div id="panel-mostlikely">
+          <div class="charades-box" style="margin-top:0;">
+            <span class="badge-info" id="ml-counter">Soru 1</span>
+            <div class="charades-word" id="ml-question" style="font-size:clamp(1.4rem, 3.6vw, 2.1rem);">
+              Yükleniyor...
+            </div>
+            <p style="color:var(--text-muted); font-size:0.95rem; margin-bottom:16px;">
+              Herkes 1-2-3 deyince aynı anda o kişiyi işaret etsin! En çok oyu alana +1 puan verin:
+            </p>
+            <div id="ml-award-buttons" style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-bottom:18px;"></div>
+            <button class="btn btn-gold btn-lg" onclick="nextMostLikely()">
+              ➡️ Sonraki Soru
+            </button>
+          </div>
+        </div>
+
+        <!-- Alt Mod B: Çoktan Seçmeli Bilgi Yarışması -->
+        <div id="panel-quiz" class="hidden">
+          <div style="background:rgba(9,21,18,0.75); border:1px solid var(--border-gold); border-radius:18px; padding:22px;">
+            <div class="flex-between" style="margin-bottom:12px;">
+              <span class="badge-info" id="quiz-progress">Soru 1 / 25</span>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-size:0.85rem; color:var(--text-muted);">Cevaplayan:</span>
+                <select id="quiz-team-select" class="festive-input" style="width:auto; padding:6px 10px;"></select>
+              </div>
+            </div>
+
+            <h3 id="quiz-question-text" style="font-size:clamp(1.2rem, 3vw, 1.55rem); color:var(--cream); margin-bottom:10px;">
+              Soru metni
+            </h3>
+
+            <div class="quiz-options" id="quiz-options-grid"></div>
+
+            <div id="quiz-feedback" style="margin-top:16px; font-weight:700; min-height:26px;"></div>
+
+            <div style="margin-top:14px; text-align:right;">
+              <button class="btn btn-gold" onclick="nextQuizQuestion()">Sonraki Soru →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODÜL 5: 2027 DİLEK & TAHMİN KAPSÜLÜ ==================== -->
+    <section id="view-capsule" class="hidden">
+      <div class="card">
+        <div class="module-header">
+          <div class="module-title-group">
+            <span style="font-size:2rem;">💌</span>
+            <div>
+              <h2>2027 Dilek & Tahmin Kapsülü</h2>
+              <span style="color:var(--text-muted); font-size:0.9rem;">Yeni yıl dileklerinizi ve 2027 tahminlerinizi ölümsüzleştirin</span>
+            </div>
+          </div>
+          <button class="btn btn-gold btn-sm" onclick="copyAllWishes()">
+            📋 Tümünü Hatıra Olarak Kopyala
+          </button>
+        </div>
+
+        <form class="wish-form" onsubmit="addWish(event)">
+          <input type="text" id="wish-name" class="festive-input" placeholder="Adınız (Örn: Ayşe)" required maxlength="30" />
+          <input type="text" id="wish-text" class="festive-input" placeholder="2027 dileğiniz veya çılgın tahmininiz..." required maxlength="220" />
+          <button type="submit" class="btn btn-crimson">✨ Kapsüle Ekle</button>
+        </form>
+
+        <div class="wishes-wall" id="wishes-wall"></div>
+      </div>
+    </section>
+
+    <!-- ==================== MODÜL 6: DOĞRULUK MU CESARET Mİ? ==================== -->
+    <section id="view-truthdare" class="hidden">
+      <div class="card">
+        <div class="module-header">
+          <div class="module-title-group">
+            <span style="font-size:2rem;">🎯</span>
+            <div>
+              <h2>Doğruluk mu Cesaret mi? (Aile Modu)</h2>
+              <span style="color:var(--text-muted); font-size:0.9rem;">Hem gençler hem yetişkinler için seviyeli, komik ve eğlenceli görevler</span>
+            </div>
+          </div>
+          <button class="btn btn-pine btn-sm" onclick="navigateTo('dashboard')">🏠 Ana Menüye Dön</button>
+        </div>
+
+        <div style="text-align:center; margin-bottom:18px;">
+          <div style="margin-bottom:12px;">
+            <span class="badge-info" id="td-selected-player" style="font-size:1.05rem; padding:8px 18px;">
+              🎲 Sıradaki Oyuncuyu Seçin veya İsme Tıklayın
+            </span>
+          </div>
+          <button class="btn btn-gold" onclick="spinTruthDarePlayer()">
+            🎡 Rastgele Oyuncu / Takım Seç
+          </button>
+        </div>
+
+        <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin-bottom:18px;">
+          <button class="btn btn-crimson btn-lg" onclick="drawTruthOrDare('truth')">
+            💬 DOĞRULUK
+          </button>
+          <button class="btn btn-success btn-lg" onclick="drawTruthOrDare('dare')">
+            🔥 CESARET
+          </button>
+        </div>
+
+        <div class="charades-box" style="margin-top:10px;">
+          <span class="badge-info" id="td-type-badge">Seçim Bekleniyor</span>
+          <div class="charades-word" id="td-prompt" style="font-size:clamp(1.35rem, 3.4vw, 2rem);">
+            Yukarıdan "Doğruluk" veya "Cesaret" seçerek kart çekin!
+          </div>
+        </div>
+
+        <div style="text-align:center; margin-top:16px;">
+          <div style="font-size:0.9rem; color:var(--text-muted); margin-bottom:8px;">Görevi Başarıyla Tamamlayana Ödül Ver (+15 Puan):</div>
+          <div id="td-award-buttons" style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODÜL 7: KELİME BOMBA! ==================== -->
+    <section id="view-wordbomb" class="hidden">
+      <div class="card">
+        <div class="module-header">
+          <div class="module-title-group">
+            <span style="font-size:2rem;">💣</span>
+            <div>
+              <h2>Kelime Bomba!</h2>
+              <span style="color:var(--text-muted); font-size:0.9rem;">Kelimeyi söyle, telefonu elden ele geçir! Süre gizli ve her tur farklı!</span>
+            </div>
+          </div>
+          <button class="btn btn-pine btn-sm" onclick="navigateTo('dashboard')">🏠 Ana Menüye Dön</button>
+        </div>
+
+        <div style="max-width:580px; margin:0 auto; text-align:center;">
+          <div id="wb-setup">
+            <p style="color:var(--text-muted); margin-bottom:18px;">
+              Ekranda bir kategori ve baş harf belirecek. O harfle başlayan uygun bir kelime söyleyip hemen <strong>"Sıradaki!"</strong> butonuna basın ve telefonu yanınızdakine verin. Bomba 20-45 saniye arasında rastgele bir anda patlar!
+            </p>
+            <button class="btn btn-gold btn-lg" onclick="startWordBomb()">
+              🔥 Fitili Ateşle & Başlat
+            </button>
+          </div>
+
+          <div id="wb-active" class="hidden">
+            <div class="bomb-orb ticking" id="wb-bomb-icon">💣</div>
+            <div class="charades-box" style="margin:14px 0; padding:22px 16px;">
+              <div style="font-size:1.1rem; color:var(--gold-light); font-weight:700;" id="wb-category">Kategori</div>
+              <div class="charades-word" style="font-size:clamp(2.4rem, 6vw, 3.8rem); margin:8px 0;" id="wb-letter">K HARFİ</div>
+              <div style="font-size:0.85rem; color:var(--text-muted);" id="wb-pass-count">Tur Sayısı: 0</div>
+            </div>
+            <button class="btn btn-success btn-lg" style="width:100%; font-size:1.25rem; padding:18px;" onclick="passWordBomb()">
+              ⚡ SÖYLEDİM! SIRADAKİ →
+            </button>
+          </div>
+
+          <div id="wb-exploded" class="hidden">
+            <div class="bomb-orb exploded">💥</div>
+            <h3 style="font-size:1.8rem; color:var(--crimson-bright); margin-bottom:8px;">BUM! SÜRE DOLDU!</h3>
+            <p style="color:var(--text-muted); margin-bottom:16px;">
+              Bomba elinde patlayan oyuncu bu turu kaybetti! Diğer takıma/oyunculara puan ekleyin:
+            </p>
+            <div id="wb-award-buttons" style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-bottom:18px;"></div>
+            <button class="btn btn-gold btn-lg" onclick="startWordBomb()">
+              🔄 Yeni Bomba Turu Başlat
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODÜL 8: ÇİZ BAKALIM! (PICTIONARY) ==================== -->
+    <section id="view-pictionary" class="hidden">
+      <div class="card">
+        <div class="module-header">
+          <div class="module-title-group">
+            <span style="font-size:2rem;">🎨</span>
+            <div>
+              <h2>Çiz Bakalım! (Dijital Pictionary)</h2>
+              <span style="color:var(--text-muted); font-size:0.9rem;">Konuşmak ve yazı yazmak yasak, sadece çizerek anlat!</span>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <span class="badge-info" id="pic-timer-display">⏱️ 60 sn</span>
+            <button id="btn-pic-timer" class="btn btn-gold btn-sm" onclick="togglePicTimer()">▶️ Süreyi Başlat</button>
+            <button class="btn btn-pine btn-sm" onclick="navigateTo('dashboard')">🏠 Ana Menü</button>
+          </div>
+        </div>
+
+        <!-- Gizli Kelime Kontrol Çubuğu -->
+        <div class="flex-between" style="background:rgba(200,29,37,0.22); border:1px solid var(--gold); padding:12px 16px; border-radius:14px; margin-bottom:12px;">
+          <div>
+            <span style="font-size:0.82rem; color:var(--gold-light); display:block;">Çizilecek Gizli Kelime:</span>
+            <strong id="pic-secret-word" style="font-size:1.35rem; letter-spacing:0.5px;">•••••• (Görmek için butona basın)</strong>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="btn-pic-reveal" class="btn btn-gold btn-sm" onclick="revealPicWord()">👁️ Kelimeyi Göster (3sn)</button>
+            <button class="btn btn-crimson btn-sm" onclick="nextPicWord()">🎲 Yeni Kelime</button>
+          </div>
+        </div>
+
+        <!-- Çizim Araç Çubuğu -->
+        <div class="draw-toolbar">
+          <div class="color-swatches" id="pic-colors">
+            <button class="swatch-btn active" style="background:#14213d;" onclick="setBrushColor('#14213d', this)" title="Gece Siyahı"></button>
+            <button class="swatch-btn" style="background:#ef233c;" onclick="setBrushColor('#ef233c', this)" title="Yılbaşı Kırmızısı"></button>
+            <button class="swatch-btn" style="background:#15803d;" onclick="setBrushColor('#15803d', this)" title="Çam Yeşili"></button>
+            <button class="swatch-btn" style="background:#d97706;" onclick="setBrushColor('#d97706', this)" title="Altın Turuncu"></button>
+            <button class="swatch-btn" style="background:#2563eb;" onclick="setBrushColor('#2563eb', this)" title="Mavi"></button>
+            <button class="swatch-btn" style="background:#fffcf2;" onclick="setBrushColor('#fffcf2', this)" title="Silgi"></button>
+          </div>
+
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <label style="font-size:0.85rem; color:var(--text-muted);">Kalınlık:</label>
+            <select id="pic-brush-size" class="festive-input" style="width:auto; padding:5px 10px;">
+              <option value="4">İnce</option>
+              <option value="8" selected>Orta</option>
+              <option value="16">Kalın</option>
+            </select>
+            <button class="btn btn-pine btn-sm" onclick="undoCanvas()">↩️ Geri Al</button>
+            <button class="btn btn-crimson btn-sm" onclick="clearCanvas()">🗑️ Temizle</button>
+          </div>
+        </div>
+
+        <canvas id="draw-canvas"></canvas>
+
+        <div style="text-align:center; margin-top:14px;">
+          <div style="font-size:0.9rem; color:var(--text-muted); margin-bottom:8px;">Çizimi Doğru Bilen Takıma Puan Ver (+3 Puan):</div>
+          <div id="pic-award-buttons" style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODÜL 9: KÖSTEBEK KİM? ==================== -->
+    <section id="view-spyfall" class="hidden">
+      <div class="card">
+        <div class="module-header">
+          <div class="module-title-group">
+            <span style="font-size:2rem;">🕵️</span>
+            <div>
+              <h2>Köstebek Kim? (Gizli Mekan Oyunu)</h2>
+              <span style="color:var(--text-muted); font-size:0.9rem;">Aranızdaki 1 kişi mekanı bilmiyor! Sorularla onu yakalayın</span>
+            </div>
+          </div>
+          <button class="btn btn-pine btn-sm" onclick="navigateTo('dashboard')">🏠 Ana Menüye Dön</button>
+        </div>
+
+        <!-- Adım 1: Oyuncu Sayısı Seçimi -->
+        <div id="spy-setup-panel" style="max-width:500px; margin:0 auto; text-align:center; padding:18px 0;">
+          <h3 style="color:var(--gold-light); margin-bottom:10px;">Kaç Kişi Oynuyorsunuz?</h3>
+          <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:16px;">
+            Telefon sırayla elden ele dolaşacak. Her oyuncu kendi kartına bakıp gizleyecek.
+          </p>
+          <div style="display:flex; justify-content:center; gap:10px; align-items:center; margin-bottom:20px;">
+            <label for="spy-player-count" style="font-weight:700;">Oyuncu Sayısı:</label>
+            <select id="spy-player-count" class="festive-input" style="width:auto; font-size:1.1rem;">
+              <option value="3">3 Oyuncu</option>
+              <option value="4" selected>4 Oyuncu</option>
+              <option value="5">5 Oyuncu</option>
+              <option value="6">6 Oyuncu</option>
+              <option value="7">7 Oyuncu</option>
+              <option value="8">8 Oyuncu</option>
+              <option value="9">9 Oyuncu</option>
+              <option value="10">10 Oyuncu</option>
+            </select>
+          </div>
+          <button class="btn btn-gold btn-lg" onclick="startSpyGame()">
+            🎭 Rolleri Dağıt
+          </button>
+        </div>
+
+        <!-- Adım 2: Elden Ele Kart Bakma -->
+        <div id="spy-pass-panel" class="hidden" style="text-align:center;">
+          <span class="badge-info" id="spy-turn-badge">1. Oyuncu Sırası</span>
+          <div class="spy-reveal-card" id="spy-card-box">
+            <div style="font-size:3rem; margin-bottom:10px;">🔒</div>
+            <h3 id="spy-card-title" style="font-size:1.45rem; color:var(--gold-light);">1. Oyuncu Hazır mı?</h3>
+            <p id="spy-card-desc" style="color:var(--text-muted); margin-top:8px;">
+              Diğerleri ekrana bakmıyorken aşağıdaki butona basarak gizli rolünü gör.
+            </p>
+          </div>
+          <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+            <button id="btn-spy-show" class="btn btn-crimson btn-lg" onclick="revealCurrentSpyRole()">
+              👁️ Kartımı Göster
+            </button>
+            <button id="btn-spy-next" class="btn btn-success btn-lg hidden" onclick="nextSpyPlayer()">
+              🙈 Gizle & Sonraki Oyuncuya Geç →
+            </button>
+          </div>
+        </div>
+
+        <!-- Adım 3: 3 Dakikalık Sorgu & Tartışma -->
+        <div id="spy-discuss-panel" class="hidden" style="max-width:560px; margin:0 auto; text-align:center;">
+          <h3 style="color:var(--gold-light); font-size:1.5rem; margin-bottom:8px;">🔍 Sorgu Başladı!</h3>
+          <p style="color:var(--text-muted); margin-bottom:14px;">
+            Sırayla birbirinize mekanla ilgili sorular sorun (Örn: "Buraya genelde ne giyilerek gidilir?", "Burada yemek yenir mi?"). Mekanı çok belli etmeyin!
+          </p>
+          <div class="timer-ring" id="spy-timer" style="width:110px; height:110px; font-size:1.85rem;">03:00</div>
+          <div id="spy-revealed-answer" class="hidden" style="margin:14px 0; padding:14px; border-radius:14px; background:rgba(245,183,0,0.18); border:1px solid var(--gold);"></div>
+          <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:16px;">
+            <button class="btn btn-crimson" onclick="revealSpyOutcome()">🕵️ Köstebeği & Mekanı Açıkla</button>
+            <button class="btn btn-gold" onclick="resetSpyGame()">🔄 Yeni Tur Kur</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODÜL 10: ŞARKIYI TAMAMLA & MIRILDAN ==================== -->
+    <section id="view-songgame" class="hidden">
+      <div class="card">
+        <div class="module-header">
+          <div class="module-title-group">
+            <span style="font-size:2rem;">🎤</span>
+            <div>
+              <h2>Şarkıyı Tamamla & Mırıldan</h2>
+              <span style="color:var(--text-muted); font-size:0.9rem;">Türkçe pop, nostalji ve yılbaşı klasikleriyle müzik yarışması!</span>
+            </div>
+          </div>
+          <button class="btn btn-pine btn-sm" onclick="navigateTo('dashboard')">🏠 Ana Menüye Dön</button>
+        </div>
+
+        <div class="tabs">
+          <button id="tab-song-lyrics" class="tab-btn active" onclick="setSongMode('lyrics')">
+            📝 Sözleri Tamamla
+          </button>
+          <button id="tab-song-hum" class="tab-btn" onclick="setSongMode('hum')">
+            🎶 Mırıldanarak Anlat (La La La)
+          </button>
+        </div>
+
+        <div class="charades-box" style="margin-top:0;">
+          <span class="badge-info" id="song-mode-badge">📝 Sözleri Tamamla Modu</span>
+          <div style="font-size:0.95rem; color:var(--gold-light); margin-top:10px;" id="song-artist">Sanatçı</div>
+          <div class="charades-word" id="song-prompt" style="font-size:clamp(1.35rem, 3.5vw, 2.05rem);">
+            Şarkı yükleniyor...
+          </div>
+          <div id="song-answer-box" class="hidden" style="margin-top:14px; padding:12px 16px; border-radius:12px; background:rgba(46,196,182,0.22); border:1px solid #2ec4b6; color:#fff; font-weight:700; font-size:1.15rem;"></div>
+
+          <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:18px;">
+            <button id="btn-song-reveal" class="btn btn-pine" onclick="toggleSongAnswer()">
+              👁️ Cevabı / Devamını Göster
+            </button>
+            <button class="btn btn-gold btn-lg" onclick="nextSongCard()">
+              🎵 Sonraki Şarkı
+            </button>
+          </div>
+        </div>
+
+        <div style="text-align:center; margin-top:16px;">
+          <div style="font-size:0.9rem; color:var(--text-muted); margin-bottom:8px;">Doğru Bilen Takıma / Oyuncuya Puan Ver (+2 Puan):</div>
+          <div id="song-award-buttons" style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODÜL 11: BEN KİMİM? (ALNINA KOY) ==================== -->
+    <section id="view-headsup" class="hidden">
+      <div class="card">
+        <div class="module-header">
+          <div class="module-title-group">
+            <span style="font-size:2rem;">🤠</span>
+            <div>
+              <h2>Ben Kimim? (Alnına Koy)</h2>
+              <span style="color:var(--text-muted); font-size:0.9rem;">Ekranı diğerlerine çevir, Evet/Hayır soruları sorarak ne olduğunu bul!</span>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="badge-info" id="headsup-timer">⏱️ 60 sn</span>
+            <button class="btn btn-pine btn-sm" onclick="navigateTo('dashboard')">🏠 Ana Menü</button>
+          </div>
+        </div>
+
+        <div class="tabs" id="headsup-cats">
+          <button class="tab-btn active" onclick="setHeadsupCategory('unlu', this)">🌟 Ünlüler & Karakterler</button>
+          <button class="tab-btn" onclick="setHeadsupCategory('hayvan', this)">🦁 Hayvanlar Alemi</button>
+          <button class="tab-btn" onclick="setHeadsupCategory('nesne', this)">🎁 Eşyalar & Yiyecekler</button>
+        </div>
+
+        <div id="headsup-setup" style="text-align:center; padding:24px 10px;">
+          <p style="color:var(--text-muted); max-width:520px; margin:0 auto 18px;">
+            Telefonu alnınıza yaslayın ve ekranı arkadaşlarınıza çevirin! Onların verdiği ipuçlarıyla ekrandaki kelimeyi 60 saniyede tahmin etmeye çalışın.
+          </p>
+          <button class="btn btn-gold btn-lg" onclick="startHeadsupRound()">
+            🚀 60 Saniyelik Turu Başlat
+          </button>
+        </div>
+
+        <div id="headsup-play" class="hidden" style="max-width:560px; margin:0 auto; text-align:center;">
+          <div class="flex-between">
+            <span class="badge-info" id="headsup-score-badge">Doğru Sayısı: 0</span>
+            <span class="badge-info">Sadece Evet / Hayır / İpucu!</span>
+          </div>
+
+          <div class="headsup-card">
+            <div style="font-size:0.9rem; font-weight:800; opacity:0.75; margin-bottom:6px;">BEN KİMİM / NEYİM?</div>
+            <div id="headsup-word" class="festive-font" style="font-size:clamp(2rem, 5.5vw, 3.2rem); font-weight:700;">
+              BARIŞ MANÇO
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <button class="btn btn-crimson btn-lg" onclick="handleHeadsupAction(false)">
+              ⏭️ PAS GEÇ
+            </button>
+            <button class="btn btn-success btn-lg" onclick="handleHeadsupAction(true)">
+              ✅ BİLDİM! (+2)
+            </button>
+          </div>
+        </div>
+
+        <div id="headsup-summary" class="hidden" style="text-align:center; padding:20px 10px;">
+          <h3 style="color:var(--gold-light); font-size:1.6rem; margin-bottom:8px;">⏰ Süre Doldu!</h3>
+          <p id="headsup-summary-text" style="font-size:1.15rem; margin-bottom:16px;"></p>
+          <div id="headsup-award-buttons" style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-bottom:18px;"></div>
+          <button class="btn btn-gold" onclick="resetHeadsupToSetup()">🔄 Tekrar Oyna</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODÜL 12: ÇARKIFELEK KELİME OYUNU ==================== -->
+    <section id="view-wheel" class="hidden">
+      <div class="card">
+        <div class="module-header">
+          <div class="module-title-group">
+            <span style="font-size:2rem;">🎡</span>
+            <div>
+              <h2>Çarkıfelek (Kelime & Harf Yarışması)</h2>
+              <span style="color:var(--text-muted); font-size:0.9rem;">Çarkı çevir, ünsüz harf söyle ve gizli ifadeyi tamamla!</span>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <span style="font-size:0.85rem; color:var(--text-muted);">Sıradaki Takım:</span>
+            <select id="wheel-team-select" class="festive-input" style="width:auto; padding:7px 12px;"></select>
+            <button class="btn btn-crimson btn-sm" onclick="initWofRound(true)">🔄 Yeni Bulmaca</button>
+            <button class="btn btn-pine btn-sm" onclick="navigateTo('dashboard')">🏠 Ana Menü</button>
+          </div>
+        </div>
+
+        <div class="wof-layout">
+          <!-- Sol: Dönen Çark -->
+          <div style="text-align:center;">
+            <div class="wheel-wrapper">
+              <div class="wheel-pointer">🔻</div>
+              <canvas id="wheel-canvas" width="320" height="320"></canvas>
+            </div>
+            <button id="btn-spin-wheel" class="btn btn-gold btn-lg" style="width:100%;" onclick="spinFortuneWheel()">
+              🎰 ÇARKI ÇEVİR!
+            </button>
+          </div>
+
+          <!-- Sağ: Gizli Kelime Panosu & Türkçe Klavye -->
+          <div>
+            <div class="wof-board">
+              <div class="flex-between" style="margin-bottom:8px;">
+                <span class="badge-info" id="wof-category">KATEGORİ</span>
+                <span class="badge-info" id="wof-turn-bank" style="background:rgba(46,196,182,0.22); border-color:#2ec4b6;">
+                  Tur Kasası: 0 Puan
+                </span>
+              </div>
+
+              <div class="wof-words-wrap" id="wof-puzzle-board"></div>
+
+              <div id="wof-status-msg" style="min-height:28px; font-weight:800; color:var(--gold-light); font-size:1.05rem; margin-top:8px;">
+                Başlamak için çarkı çevirin!
+              </div>
+            </div>
+
+            <!-- Türkçe Harf Klavyesi -->
+            <div style="margin-top:12px;">
+              <div class="flex-between" style="font-size:0.82rem; color:var(--text-muted); margin-bottom:4px;">
+                <span>Ünsüzler: Çark çevirdikten sonra ücretsiz açılır</span>
+                <span style="color:#2ec4b6; font-weight:700;">Sesli Harfler (A,E,I,İ,O,Ö,U,Ü): -15 Kasa Puanı</span>
+              </div>
+              <div class="wof-keyboard" id="wof-keyboard"></div>
+            </div>
+
+            <!-- Tahmin Et & Çöz Butonları -->
+            <div style="display:flex; gap:8px; margin-top:14px; flex-wrap:wrap;">
+              <input type="text" id="wof-guess-input" class="festive-input" style="flex:1; min-width:200px;" placeholder="Cevabı biliyorsan tamamını yaz..." />
+              <button class="btn btn-success" onclick="submitWofFullGuess()">✅ Tahmin Et (+25 Bonus)</button>
+              <button class="btn btn-pine btn-sm" onclick="revealWofSolution()">👁️ Çözümü Aç</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alt Telif Hakkı & Künye Bilgisi -->
+    <footer style="margin-top:36px; padding-top:18px; border-top:1px solid rgba(245,183,0,0.22); text-align:center; color:var(--text-muted); font-size:0.85rem;">
+      <div>🎄 <strong>Yılbaşı Parti Paketi 2027</strong> — Aile Boyu İnteraktif Eğlence Merkezi</div>
+      <div style="margin-top:4px; opacity:0.8;">© 2026-2027 Tüm Hakları Saklıdır • MIT Lisansı ile Açık Kaynak Paylaşıma Uygundur</div>
+    </footer>
+  </div>
+
+  <!-- Ekrana Yansıtma Yardım Modalı -->
+  <div class="modal-backdrop" id="cast-modal">
+    <div class="modal-box">
+      <div class="flex-between" style="margin-bottom:12px;">
+        <h3 style="color:var(--gold-light); font-size:1.3rem;">📡 TV & Büyük Ekrana Yansıt</h3>
+        <button class="btn btn-pine btn-sm" onclick="closeCastModal()">✕</button>
+      </div>
+      <p style="font-size:0.92rem; color:var(--cream); margin-bottom:12px;">
+        Uygulama otomatik olarak <strong>Tam Ekran TV Modu</strong>'na geçirildi! Kablosuz olarak televizyona aktarmak için cihazınıza göre şu adımı izleyin:
+      </p>
+      <div style="background:rgba(9,21,18,0.85); border:1px solid var(--border-gold); border-radius:12px; padding:12px; font-size:0.86rem; color:var(--text-muted); display:flex; flex-direction:column; gap:8px; margin-bottom:16px;">
+        <div>🖥️ <strong>Bilgisayar (Chrome / Edge):</strong> Sağ üstteki <code>⋮</code> menüsünden <strong>Yayınla (Cast)</strong> seçeneğine tıklayıp TV'nizi seçin.</div>
+        <div>📱 <strong>Android Telefon:</strong> Üst bildirim panelini aşağı çekip <strong>Smart View / Ekran Yansıtma</strong> butonuna dokunun.</div>
+        <div>🍎 <strong>iPhone / iPad:</strong> Denetim Merkezi'nden <strong>Ekran Yansıtma (AirPlay)</strong> simgesine dokunun.</div>
+      </div>
+      <div class="flex-between">
+        <button class="btn btn-pine btn-sm" onclick="exitFullscreenCast()">Tam Ekrandan Çık</button>
+        <button class="btn btn-gold btn-sm" onclick="closeCastModal()">Anladım, Başlayalım! 🎉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Takım / Oyuncu Düzenleme Modalı -->
+  <div class="modal-backdrop" id="team-modal">
+    <div class="modal-box">
+      <div class="flex-between" style="margin-bottom:14px;">
+        <h3 style="color:var(--gold-light); font-size:1.35rem;">🏆 Takımlar & Oyuncular</h3>
+        <button class="btn btn-pine btn-sm" onclick="closeTeamModal()">✕</button>
+      </div>
+      <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">
+        Aile bireylerini veya yarışma takımlarını ekleyin/düzenleyin. Tüm oyunlarda puanlar buraya işlenir.
+      </p>
+
+      <div style="display:flex; gap:8px; margin-bottom:14px;">
+        <input type="text" id="new-team-input" class="festive-input" placeholder="Yeni takım veya kişi adı..." maxlength="24" />
+        <button class="btn btn-gold" onclick="addTeam()">Ekle</button>
+      </div>
+
+      <div id="modal-teams-list" style="display:flex; flex-direction:column; gap:8px; max-height:260px; overflow-y:auto; margin-bottom:16px;"></div>
+
+      <div class="flex-between">
+        <button class="btn btn-pine btn-sm" onclick="setDefaultTeams()">Varsayılan (Takım A & B)</button>
+        <button class="btn btn-success btn-sm" onclick="closeTeamModal()">Tamam</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bildirim Toast -->
+  <div id="toast-box">Bildirim</div>
+
+  <script>
+    /* ==========================================================================
+       1. VERİ HAVUZLARI (TÜRKÇE ZENGİN İÇERİK)
+       ========================================================================== */
+    const TABU_CARDS = [
+      { word: "YILBAŞI AĞACI", forbidden: ["Çam", "Süs", "Işık", "Hediye", "Kozalak"] },
+      { word: "NOEL BABA", forbidden: ["Sakal", "Kırmızı", "Geyik", "Hediye", "Baca"] },
+      { word: "TOMBALA", forbidden: ["Çinko", "Kart", "Torba", "Sayı", "Yılbaşı"] },
+      { word: "HAVAI FİŞEK", forbidden: ["Gökyüzü", "Patlamak", "Işık", "Gece", "Renkli"] },
+      { word: "GERİ SAYIM", forbidden: ["On", "Saat", "Gece Yarısı", "Saniye", "Sıfır"] },
+      { word: "KESTANE", forbidden: ["Soba", "Kış", "Kebap", "Çizmek", "Kabuk"] },
+      { word: "KARDAN ADAM", forbidden: ["Havuç", "Atkı", "Kış", "Soğuk", "Kartopu"] },
+      { word: "MİLLİ PİYANGO", forbidden: ["Bilet", "İkramiye", "Çekiliş", "Amorti", "Para"] },
+      { word: "MANDALİNA", forbidden: ["Turuncu", "Portakal", "Kış", "C Vitamini", "Kabuk"] },
+      { word: "KAR TANESİ", forbidden: ["Beyaz", "Kış", "Gökyüzü", "Soğuk", "Kristal"] },
+      { word: "KOKİNA", forbidden: ["Çiçek", "Kırmızı", "Yılbaşı", "Yeşil", "Diken"] },
+      { word: "SESSİZ SİNEMA", forbidden: ["Anlatmak", "Film", "Konuşmak", "Hareket", "Tahmin"] },
+      { word: "BOZA", forbidden: ["Tarçın", "Leblebi", "Kış", "İçecek", "Vefa"] },
+      { word: "SALEP", forbidden: ["Sıcak", "Tarçın", "Süt", "Kış", "İçecek"] },
+      { word: "KARTOPU", forbidden: ["Savaş", "Yuvarlak", "Beyaz", "Atmak", "Soğuk"] },
+      { word: "HEDİYE PAKETİ", forbidden: ["Kutu", "Kurdele", "Sürpriz", "Açmak", "Vermek"] },
+      { word: "ŞÖMİNE", forbidden: ["Ateş", "Odun", "Isınmak", "Baca", "Ev"] },
+      { word: "TAKVİM", forbidden: ["Gün", "Ay", "Yıl", "Duvar", "Tarih"] },
+      { word: "KONFETİ", forbidden: ["Kağıt", "Renkli", "Patlamak", "Parti", "Kutlama"] },
+      { word: "KIZAK", forbidden: ["Kar", "Kaymak", "Geyik", "Kış", "Dağ"] },
+      { word: "HABABAM SINIFI", forbidden: ["İnek Şaban", "Mahmut Hoca", "Okul", "Kemal Sunal", "Film"] },
+      { word: "KARAGÖZ VE HACİVAT", forbidden: ["Gölge", "Oyun", "Perde", "Ramazan", "Bursa"] },
+      { word: "TÜRK KAHVESİ", forbidden: ["Fincan", "Fal", "Telce", "Köpük", "Cezve"] },
+      { word: "ÇAYDANLIK", forbidden: ["Demlik", "Su", "Kaynamak", "Çay", "Ocak"] },
+      { word: "BAKLAVA", forbidden: ["Fıstık", "Şerbet", "Yufka", "Tatlı", "Antep"] },
+      { word: "MANTI", forbidden: ["Hamur", "Yoğurt", "Sarımsak", "Kayseri", "Kaşık"] },
+      { word: "KAPADOKYA", forbidden: ["Balon", "Peri Bacaları", "Nevşehir", "Turist", "Taş"] },
+      { word: "GALATA KULESİ", forbidden: ["İstanbul", "Hezarfen", "Uçmak", "Karaköy", "Tarihi"] },
+      { word: "ASTRONOT", forbidden: ["Uzay", "Ay", "Roket", "Kıyafet", "Yerçekimi"] },
+      { word: "PUSULA", forbidden: ["Yön", "Kuzey", "İğne", "Harita", "Bulmak"] },
+      { word: "BUKALEMUN", forbidden: ["Renk", "Değiştirmek", "Sürüngen", "Hayvan", "Kertenkele"] },
+      { word: "PENGUEN", forbidden: ["Kutup", "Kuş", "Uçmak", "Siyah", "Beyaz"] },
+      { word: "SİHİRBAZ", forbidden: ["Şapka", "Tavşan", "Numara", "İllüzyon", "Değnek"] },
+      { word: "PİJAMA", forbidden: ["Uyumak", "Gece", "Yatak", "Kıyafet", "Rahat"] },
+      { word: "ALARM", forbidden: ["Saat", "Sabah", "Uyanmak", "Ses", "Ertelemek"] },
+      { word: "ŞEMSİYE", forbidden: ["Yağmur", "Islanmak", "Açmak", "Rüzgar", "Su"] },
+      { word: "KUMBARA", forbidden: ["Para", "Biriktirmek", "Bozuk", "Kırmak", "Kutu"] },
+      { word: "DÜRBÜN", forbidden: ["Uzak", "Bakmak", "Göz", "Yakınlaştırmak", "Mercek"] },
+      { word: "HAMAK", forbidden: ["Ağaç", "Sallanmak", "Yatmak", "Yaz", "İp"] },
+      { word: "KARAVAN", forbidden: ["Araba", "Tatil", "Ev", "Yolculuk", "Kamp"] },
+      { word: "TİYATRO", forbidden: ["Sahne", "Oyuncu", "Perde", "Alkış", "Oyun"] },
+      { word: "ORKESTRA", forbidden: ["Müzik", "Şef", "Enstrüman", "Konser", "Keman"] },
+      { word: "MİKROFON", forbidden: ["Ses", "Şarkı", "Konuşmak", "Sahne", "Karaoke"] },
+      { word: "FOTOĞRAF MAKİNESİ", forbidden: ["Çekmek", "Anı", "Poz", "Flaş", "Objektif"] },
+      { word: "BAVUL", forbidden: ["Valiz", "Seyahat", "Kıyafet", "Tatil", "Tekerlek"] },
+      { word: "YASTIK", forbidden: ["Baş", "Yatak", "Uyumak", "Yorgan", "Yumuşak"] },
+      { word: "AYNA", forbidden: ["Bakmak", "Yansıma", "Cam", "Kendini", "Görmek"] },
+      { word: "KİBRİT", forbidden: ["Ateş", "Çakmak", "Kutu", "Yakmak", "Çöp"] },
+      { word: "TERMOS", forbidden: ["Sıcak", "Soğuk", "Çay", "Kahve", "Saklamak"] },
+      { word: "PİKNİK", forbidden: ["Orman", "Mangal", "Çayır", "Sepet", "Hafta Sonu"] },
+      { word: "KARAOKE", forbidden: ["Şarkı", "Mikrofon", "Söylemek", "Müzik", "Sözler"] },
+      { word: "DEFİNE", forbidden: ["Hazine", "Harita", "Altın", "Kazmak", "Sandık"] },
+      { word: "TELESKOP", forbidden: ["Yıldız", "Uzay", "Gezegen", "Bakmak", "Gece"] },
+      { word: "KÖPRÜ", forbidden: ["Boğaz", "Geçmek", "Nehir", "İki Yaka", "Araba"] },
+      { word: "ÇALAR SAAT", forbidden: ["Zil", "Sabah", "Uyanmak", "Zaman", "Komodin"] },
+      { word: "YELKENLİ", forbidden: ["Deniz", "Rüzgar", "Tekne", "Gemi", "Kaptan"] },
+      { word: "MÜZE", forbidden: ["Tarih", "Eser", "Gezmek", "Sanat", "Tablo"] },
+      { word: "BİSİKLET", forbidden: ["Pedal", "İki Teker", "Sürmek", "Gidon", "Kask"] },
+      { word: "DONDURMA", forbidden: ["Külah", "Yaz", "Soğuk", "Maraş", "Yalamak"] },
+      { word: "AKVARYUM", forbidden: ["Balık", "Su", "Cam", "Yüzmek", "Fanus"] }
+    ];
+
+    const CHARADES_DATA = {
+      yesilcam: [
+        "Hababam Sınıfı", "Tosun Paşa", "Süt Kardeşler", "Çöpçüler Kralı", "Kibar Feyzo",
+        "Selvi Boylum Al Yazmalım", "Neşeli Günler", "Bizim Aile", "Gülen Gözler",
+        "Şabanoğlu Şaban", "Kapıcılar Kralı", "Vizontele", "G.O.R.A.", "Babam ve Oğlum",
+        "Eşkıya", "Ayla", "Kış Uykusu", "Düğün Dernek", "Organize İşler", "Züğürt Ağa"
+      ],
+      yabanci: [
+        "Evde Tek Başına (Home Alone)", "Titanik", "Harry Potter", "Yüzüklerin Efendisi",
+        "Karayip Korsanları", "Örümcek Adam", "Aslan Kral", "Buz Devri", "Oyuncak Hikayesi",
+        "Matriks (The Matrix)", "Başlangıç (Inception)", "Yıldız Savaşları", "Forrest Gump",
+        "Gladyatör", "Jurassic Park", "Sherlock Holmes", "La Casa de Papel", "Stranger Things"
+      ],
+      atasozu: [
+        "Damlaya damlaya göl olur", "Sakla samanı gelir zamanı", "Ayağını yorganına göre uzat",
+        "Üzüm üzüme baka baka kararır", "Komşu komşunun külüne muhtaçtır",
+        "Gülme komşuna gelir başına", "Acele işe şeytan karışır", "Bir elin nesi var iki elin sesi var",
+        "Ağaç yaşken eğilir", "Tatlı dil yılanı deliğinden çıkarır", "İki ayağı bir pabuca girmek",
+        "Etekleri zil çalmak", "Göz boyamak", "Kulak misafiri olmak", "Pireyi deve yapmak"
+      ],
+      eylem: [
+        "Sıcak kestaneyi soyarken elini yakmak", "Buzlu yolda kaymadan yürümeye çalışmak",
+        "Gece yarısı sessizce mutfaktan tatlı aşırmak", "İğneye iplik geçirmeye çalışmak",
+        "Çok ekşi bir limon yemek", "Asansörde mahsur kalıp düğmelere basmak",
+        "Kardan adam yapıp burnuna havuç takmak", "Uykulu halde alarmı kapatmaya çalışmak",
+        "Sivrisinek yakalamaya çalışmak", "İlk kez buz pateni yapmaya çalışmak",
+        "Ağır bir bavulu merdivenden çıkarmak", "Fotoğraf çekilirken hapşırmak"
+      ]
+    };
+
+    const MOST_LIKELY_PROMPTS = [
+      "Kim yılbaşı sofrasında en çok yemek yer?",
+      "Kim gece 00:00 olmadan koltukta uyuyakalır?",
+      "Kim 2026 yılında telefonuna en çok baktı?",
+      "Kim tombala oynarken en çok heyecanlanır ve bağırır?",
+      "Kim yeni yıl kararlarını 2 Ocak'ta unutur?",
+      "Kim bu evde en güzel çayı demler?",
+      "Kim bir ıssız adaya düşse hayatta kalmayı başarır?",
+      "Kim en çok geç kalmasıyla meşhurdur?",
+      "Kim yılbaşı çekilişinde büyük ikramiye çıksa kimseye söylemez?",
+      "Kim diziyi izlerken 5. dakikada uyur?",
+      "Kim en komik fıkraları ve anıları anlatır?",
+      "Kim alışverişe çıkıp alması gereken tek şeyi almadan döner?",
+      "Kim 2027'de en çok seyahat edecek kişi olur?",
+      "Kim sabahları alarmı en az 5 kez erteler?",
+      "Kim zombi istilası çıksa ilk panikleyen kişi olur?",
+      "Kim en iyi sessiz sinema oynar?",
+      "Kim tatlı görünce diyeti anında bozar?",
+      "Kim aile fotoğrafı çekilirken en komik pozu verir?",
+      "Kim kaybolsa bile asla navigasyon açmaz?",
+      "Kim 2027'de yeni bir hobi edinir?",
+      "Kim en çok çay/kahve tüketir?",
+      "Kim eski eşyaları 'bir gün lazım olur' diye saklar?",
+      "Kim karaoke gecesinde mikrofonu kimseye bırakmaz?",
+      "Kim kış soğuğunda bile dondurma yer?",
+      "Kim en sabırlı kişidir?",
+      "Kim mesajlara 3 gün sonra cevap verir?",
+      "Kim mutfakta en yaratıcı tarifleri dener?",
+      "Kim bir film izlerken sonunu daha baştan tahmin eder?",
+      "Kim 2027'de en çok kitap okur?",
+      "Kim bu yılbaşı gecesinin en enerjik kişisi?"
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: "İspanya'da yılbaşı gecesi saat 00:00'ı vururken her çan sesinde ne yenmesi gelenektir?",
+        options: ["12 adet üzüm", "12 dilim portakal", "12 adet badem", "12 kaşık bal"],
+        answer: 0
+      },
+      {
+        q: "Dünyada yeni yıla ilk giren ülkelerden biri hangisidir?",
+        options: ["Kiribati (Kiritimati Adası)", "Japonya", "İngiltere", "Brezilya"],
+        answer: 0
+      },
+      {
+        q: "Türkiye'de yılbaşı denince akla gelen, kırmızı meyveli süs bitkisinin adı nedir?",
+        options: ["Kokina", "Orkide", "Begonya", "Kaktüs"],
+        answer: 0
+      },
+      {
+        q: "Geleneksel Türk tombala kartında toplam kaç adet sayı bulunur?",
+        options: ["15 sayı", "12 sayı", "18 sayı", "20 sayı"],
+        answer: 0
+      },
+      {
+        q: "Danimarka'da yeni yıl gecesi şans getirmesi için kapı önlerinde ne kırılır?",
+        options: ["Eski tabak ve bardaklar", "Ceviz", "Buz kalıpları", "Kumbara"],
+        answer: 0
+      },
+      {
+        q: "Hababam Sınıfı serisinde 'İnek Şaban' karakterini hangi usta oyuncumuz canlandırmıştır?",
+        options: ["Kemal Sunal", "Şener Şen", "Halit Akçatepe", "Münir Özkul"],
+        answer: 0
+      },
+      {
+        q: "Kuzey Yarımküre'de yılın en uzun gecesi hangi tarihte yaşanır?",
+        options: ["21 Aralık", "31 Aralık", "21 Mart", "23 Eylül"],
+        answer: 0
+      },
+      {
+        q: "Güneş sistemindeki en büyük gezegen hangisidir?",
+        options: ["Jüpiter", "Satürn", "Neptün", "Uranüs"],
+        answer: 0
+      },
+      {
+        q: "Türk kahvesinin yanında geleneksel olarak su verilmesinin eski Osmanlı adabı nedir?",
+        options: ["Misafir açsa önce suyu, toksa kahveyi içerdi", "Kahveyi soğutmak için", "Fincanı temizlemek için", "Sadece süs olarak"],
+        answer: 0
+      },
+      {
+        q: "Hangi hayvan ayakta uyuyabilir?",
+        options: ["At", "Kedi", "Tilki", "Sincap"],
+        answer: 0
+      },
+      {
+        q: "İtalya'da yılbaşı gecesi bereket ve zenginlik getirmesi için yenilen geleneksel yemek hangisidir?",
+        options: ["Mercimek yemeği", "Tiramisu", "Lazanya", "Risotto"],
+        answer: 0
+      },
+      {
+        q: "2027 yılı hangi takvime göre 'Keçi (Koyun) Yılı' olarak kutlanacaktır?",
+        options: ["Çin Takvimi", "Maya Takvimi", "Rumi Takvim", "Jülyen Takvimi"],
+        answer: 0
+      },
+      {
+        q: "Dünyanın en yüksek dağı olan Everest hangi sıradağlarda yer alır?",
+        options: ["Himalayalar", "Alpler", "And Dağları", "Toroslar"],
+        answer: 0
+      },
+      {
+        q: "Bir yıl normalde 365 gün iken 'Artık Yıl'da kaç gün olur?",
+        options: ["366 gün", "364 gün", "365.5 gün", "367 gün"],
+        answer: 0
+      },
+      {
+        q: "Ahtapotların kaç tane kalbi vardır?",
+        options: ["3", "1", "2", "4"],
+        answer: 0
+      },
+      {
+        q: "Türkiye'nin yüzölçümü bakımından en büyük ili hangisidir?",
+        options: ["Konya", "Ankara", "Sivas", "Erzurum"],
+        answer: 0
+      },
+      {
+        q: "Brezilya'da yılbaşı gecesi okyanus kıyısında 7 dalganın üzerinden atlarken ne yapılır?",
+        options: ["7 dilek tutulur", "7 şarkı söylenir", "7 taş atılır", "7 kez zıplanır"],
+        answer: 0
+      },
+      {
+        q: "Bal asla bozulmayan doğal gıdalardan biridir. Arkeologlar kaç yıllık yenilebilir bal bulmuştur?",
+        options: ["3000 yıllık", "100 yıllık", "500 yıllık", "50 yıllık"],
+        answer: 0
+      },
+      {
+        q: "Hangi gezegen kendi ekseni etrafında diğer gezegenlerin çoğunun tersi yönünde döner?",
+        options: ["Venüs", "Mars", "Merkür", "Jüpiter"],
+        answer: 0
+      },
+      {
+        q: "Satranç oyununda tahtada toplam kaç kare vardır?",
+        options: ["64", "48", "81", "100"],
+        answer: 0
+      }
+    ];
+
+    /* YENİ OYUN VERİ HAVUZLARI */
+    const TRUTH_QUESTIONS = [
+      "2026'da gizlice yaptığın en komik sakarlık neydi?",
+      "Bu masadaki birinin yerine bir günlüğüne geçsen kimi seçerdin ve neden?",
+      "Çocukken inandığın en saçma şey neydi?",
+      "Telefonundaki en son çektiğin fotoğraf neyle ilgili?",
+      "2026 yılında 'iyi ki yapmışım' dediğin en güzel şey neydi?",
+      "Hiç hediye alıp beğenmediğin halde çok beğenmiş gibi davrandığın oldu mu?",
+      "Issız bir adaya düşsen bu odadan yanına alacağın ilk kişi kim olurdu?",
+      "Hayatında yediğin en tuhaf yemek veya karışım neydi?",
+      "En son ne zaman kahkahalarla ağlayana kadar güldün?",
+      "2027'de kesinlikle bırakmak istediğin bir alışkanlığın var mı?",
+      "Süper bir gücün olsaydı (uçmak, görünmezlik, zamanı durdurmak vb.) hangisini seçerdin?",
+      "Çocukken en çok korktuğun çizgi film karakteri veya nesne neydi?",
+      "Hiç yanlış kişiye mesaj gönderip utandığın oldu mu?",
+      "Bu odadaki herkesin bir restoran açtığını düşün; kim şef, kim bulaşıkçı olurdu?",
+      "En sevdiğin Yeşilçam filmi hangisi ve hangi sahnesini ezbere biliyorsun?",
+      "Bir zaman makinen olsaydı geçmişe mi giderdin geleceğe mi? Hangi yıla?",
+      "En kötü yemek yapma denemende mutfakta ne yaşanmıştı?",
+      "Sabah uyandığında ilk yaptığın şey nedir?",
+      "Hiç sinemada veya tiyatroda uyuyakaldığın oldu mu?",
+      "2026'da en çok dinlediğin şarkı veya izlediğin dizi hangisiydi?",
+      "Piyangodan büyük ikramiye çıksa ilk alacağın şey ne olurdu?",
+      "Kendinde en sevdiğin özelliğin nedir?",
+      "Bu masada en iyi yalan söyleyebilen (blöf yapan) kişi sence kim?",
+      "Hiç okuldan veya işten kaçmak için uydurduğun yaratıcı bir bahane oldu mu?",
+      "Dünyanın herhangi bir yerinde 1 yıl yaşama şansın olsa nereyi seçerdin?",
+      "En sevdiğin çocukluk oyuncağın neydi?",
+      "Bir hayvan olsaydın hangisi olurdun?",
+      "Hiç sokakta yürürken kendi kendine konuştuğun oluyor mu?",
+      "2027'de öğrenmek istediğin yeni bir beceri nedir?",
+      "Bu ailedeki en unutulmaz tatil anın hangisi?",
+      "Gece yarısı buzdolabını açtığında ilk aradığın yiyecek nedir?",
+      "En son hangi filmde duygulandın?",
+      "Telefonunda en çok vakit geçirdiğin uygulama hangisi?",
+      "Bir kitap yazsan adı ne olurdu?",
+      "2026 yılına tek bir kelimeyle isim versen ne derdin?"
+    ];
+
+    const DARE_TASKS = [
+      "30 saniye boyunca robot gibi konuşarak herkese yeni yıl konuşması yap!",
+      "Odadaki herkesi sırayla bir ünlüye veya çizgi film karakterine benzet!",
+      "Gözlerin kapalıyken masadaki birinin sesini taklit et, diğerleri kim olduğunu bulsun!",
+      "15 saniye boyunca tek ayak üzerinde durarak İstiklal Marşı'nın ilk iki kıtasını oku!",
+      "En sevdiğin şarkının nakaratını opera sanatçısı gibi abartılı söyle!",
+      "Sadece mimiklerinle 'kızgın bir kedi' taklidi yap!",
+      "Yanındaki kişiye 20 saniye boyunca durmaksızın iltifat et!",
+      "Ağzını hiç açmadan (dişlerin kapalı) 'Mutlu Yıllar 2027' demeye çalış!",
+      "Hayali bir ip üzerinde cambaz gibi odanın bir ucundan diğerine yürü!",
+      "30 saniye boyunca hiçbir soruya 'Evet' veya 'Hayır' demeden cevap ver!",
+      "Bir haber spikeri edasıyla evdeki son durumu son dakika haberi olarak sun!",
+      "Elini kullanmadan masadaki bir peçeteyi çenenle tutmaya çalış!",
+      "En komik dans figürünü 15 saniye boyunca sergile!",
+      "Bir spor spikeri gibi odadaki birinin çay içmesini heyecanla anlat!",
+      "Gözlerin kapalıyken havaya parmağınla bir yılbaşı ağacı çiz!",
+      "20 saniye boyunca her cümlenin sonuna 'miyav' ekleyerek konuş!",
+      "Ağır çekimde (slow-motion) kahkaha at ve su iç!",
+      "Kraliyet ailesinden biriymiş gibi herkese el sallayıp selam ver!",
+      "Tekerleme söyle: 'Şu köşe yaz köşesi, şu köşe kış köşesi, ortada su şişesi' (3 kez hızlıca)!",
+      "Bir sihirbaz gibi görünmez bir tavşanı şapkadan çıkarıp herkese göster!",
+      "30 saniye boyunca hiç gülmeden ciddi bir yüzle durmaya çalış (diğerleri güldürebilir)!",
+      "Bir orkestra şefi gibi hayali orkestrayı 20 saniye coşkuyla yönet!",
+      "Telefonundaki son fotoğrafın hikayesini 15 saniyede destansı bir dille anlat!",
+      "Penguin gibi yürüyerek odada bir tur at!",
+      "Bir moda sunucusu gibi yanındaki kişinin kıyafetini podyumda tanıt!",
+      "Hayali bir gitarla 15 saniye boyunca efsane bir rock solosu at!",
+      "Alfabeyi sondan başa doğru Z'den başlayarak saymaya çalış!",
+      "Bir aşçı gibi hayali bir menemeni tavada havaya atıp tut!",
+      "Gözlerin kapalıyken burnunun ucuna işaret parmağınla 5 kez hızlıca dokun!",
+      "2027 yılı için 3 kelimelik bir slogan uydur ve stadyum tezahüratı gibi bağır!",
+      "Bir astronot gibi yerçekimsiz ortamda yürüyerek koltuğuna otur!",
+      "Masadaki herkese tek tek 'çak bir beşlik' yap!",
+      "Bir kedi gibi esneyip gerin!",
+      "Kendi ismini tersten hızlıca söylemeye çalış!",
+      "15 saniye boyunca bir heykel gibi hiç kıpırdamadan poz ver!"
+    ];
+
+    const WORD_BOMB_PROMPTS = [
+      { cat: "Mutfakta bulunan bir eşya", letter: "K" },
+      { cat: "Bir şehir veya ülke", letter: "A" },
+      { cat: "Bir hayvan adı", letter: "T" },
+      { cat: "Kış veya yılbaşı ile ilgili bir kelime", letter: "S" },
+      { cat: "Bir meyve veya sebze", letter: "M" },
+      { cat: "Bir meslek adı", letter: "D" },
+      { cat: "Ev eşyası / Mobilya", letter: "Y" },
+      { cat: "Bir renk veya doğa olayı", letter: "B" },
+      { cat: "Ünlü bir Türk filmi veya dizisi", letter: "H" },
+      { cat: "Bir spor dalı veya oyun", letter: "F" },
+      { cat: "Bir içecek veya tatlı", letter: "Ç" },
+      { cat: "Giyim eşyası / Aksesuar", letter: "P" },
+      { cat: "Bir kadın veya erkek ismi", letter: "E" },
+      { cat: "Okulda / Çantada bulunan bir şey", letter: "K" },
+      { cat: "Bir ulaşım aracı veya parçası", letter: "O" },
+      { cat: "Bir müzik aleti veya şarkı terimi", letter: "G" },
+      { cat: "Vücudumuzun bir bölümü", letter: "B" },
+      { cat: "Tatil veya denizle ilgili bir şey", letter: "Ş" },
+      { cat: "Bir çiçek veya ağaç türü", letter: "G" },
+      { cat: "Kahvaltıda yenilen bir şey", letter: "Z" },
+      { cat: "Bir şehir veya ülke", letter: "İ" },
+      { cat: "Bir hayvan adı", letter: "K" },
+      { cat: "Mutfakta bulunan bir eşya", letter: "T" },
+      { cat: "Bir meyve veya sebze", letter: "P" },
+      { cat: "Bir kadın veya erkek ismi", letter: "M" },
+      { cat: "Bir meslek adı", letter: "M" },
+      { cat: "Kış ile ilgili bir kelime", letter: "K" },
+      { cat: "Bir yemek adı", letter: "M" },
+      { cat: "Ev eşyası", letter: "L" },
+      { cat: "Bir şehir veya ülke", letter: "B" },
+      { cat: "Bir hayvan adı", letter: "A" },
+      { cat: "Bir tatlı veya kuruyemiş", letter: "F" },
+      { cat: "Teknoloji ile ilgili bir kelime", letter: "T" },
+      { cat: "Bir meslek adı", letter: "Ö" },
+      { cat: "Bir meyve veya sebze", letter: "E" },
+      { cat: "Bir şehir veya ülke", letter: "S" },
+      { cat: "Bir kadın veya erkek ismi", letter: "S" },
+      { cat: "Giyim eşyası", letter: "A" },
+      { cat: "Bir yemek adı", letter: "K" },
+      { cat: "Bir hayvan adı", letter: "S" },
+      { cat: "Doğa ile ilgili bir kelime", letter: "D" },
+      { cat: "Bir şehir veya ülke", letter: "E" },
+      { cat: "Mutfakta kullanılan bir baharat/malzeme", letter: "N" },
+      { cat: "Bir çiçek veya bitki", letter: "P" },
+      { cat: "Bir araç veya alet", letter: "Ç" },
+      { cat: "Bir kadın veya erkek ismi", letter: "D" },
+      { cat: "Bir spor veya aktivite", letter: "Y" },
+      { cat: "Bir şehir veya ülke", letter: "K" },
+      { cat: "Bir hayvan adı", letter: "P" },
+      { cat: "Kış veya eğlence ile ilgili bir şey", letter: "M" }
+    ];
+
+    const PICTIONARY_WORDS = [
+      "Kardan Adam", "Yılbaşı Ağacı", "Noel Baba Kızağı", "Havai Fişek", "Kestane Kebap",
+      "Çaydanlık", "Peri Bacaları", "Galata Kulesi", "Astronot", "Penguen",
+      "Sihirbaz Şapkası", "Buz Pateni", "Kamp Ateşi", "Şemsiye", "Kumbara",
+      "Gökkuşağı", "Denizaltı", "Korsan Gemisi", "Helikopter", "Zürafa",
+      "Ahtapot", "Kaktüs", "Ananas", "Dondurma Külahı", "Hamburger",
+      "Gitar", "Davul", "Mikrofon", "Fotoğraf Makinesi", "Teleskop",
+      "Futbol Kalecisi", "Basketbol Potası", "Bisiklet", "Kaykay", "Sörf Tahtası",
+      "Şömine", "Hediye Paketi", "Çalar Saat", "Pijama", "Gözlük",
+      "Bıyık", "Kral Tacı", "Kelebek", "Örümcek Ağı", "Arı Kovanı",
+      "Volkan", "Palmiye Adası", "İglo (Buz Evi)", "Mısır Piramidi", "Eyfel Kulesi",
+      "Rüya Görmek", "Diş Fırçalamak", "Balık Tutmak", "Uçurtma Uçurmak", "İp Atlamak",
+      "Sıcak Hava Balonu", "Tekerlekli Sandalye", "Piyano", "Robot", "Uzaylı"
+    ];
+
+    const SPY_LOCATIONS = [
+      "Kuzey Kutbu - Noel Baba Atölyesi", "Yolcu Uçağı", "İstanbul Kapalıçarşı",
+      "Uluslararası Uzay İstasyonu", "Düğün Salonu", "Hastane Acil Servisi",
+      "Uludağ Kayak Merkezi", "Lunapark", "Denizaltı", "Sinema Salonu",
+      "Lüks Restoran Mutfağı", "Hayvanat Bahçesi", "Tren Garı", "Korsan Gemisi",
+      "Televizyon Stüdyosu", "Üniversite Kampüsü", "Berber / Kuaför Salonu",
+      "Süpermarket", "Müze", "Plaj / Sahil", "Kamp Alanı", "Tiyatro Sahnesi",
+      "Spor Salonu", "Kütüphane", "İtfaiye İstasyonu", "Arkeolojik Kazı Alanı"
+    ];
+
+    const SONG_CARDS = [
+      { artist: "Tarkan", prompt: "Başkası olma kendin ol, böyle çok daha güzelsin...", answer: "Ya gel bana sahici sahici, ya da anca gidersin!", title: "Şımarık / Kuzu Kuzu (Başkası Olma)" },
+      { artist: "Barış Manço", prompt: "Yaz dostum güzel sevmeyene adam denir mi...", answer: "Yaz dostum selam almayana yiğit denir mi!", title: "Yaz Dostum" },
+      { artist: "Sezen Aksu", prompt: "Gidiyorum bütün aşklar yüreğimde...", answer: "Gidiyorum kokun hala üzerimde!", title: "Gidiyorum" },
+      { artist: "MFÖ", prompt: "Sarı laleler aldım sana çiçek pazarından...", answer: "Senin için topladım, senin için...", title: "Sarı Laleler" },
+      { artist: "Ajda Pekkan", prompt: "Bambaşka biri, bambaşka biri...", answer: "Gözlerimde yaşlarla bakıyorum şimdi...", title: "Bambaşka Biri" },
+      { artist: "Kenan Doğulu", prompt: "Çakkıdı çakkıdı oyna, şıkıdı şıkıdı oyna...", answer: "Bana gel bana gel oyna!", title: "Çakkıdı" },
+      { artist: "Sertab Erener", prompt: "Everyway that I can, I'll try to make you love me again...", answer: "Everyway that I can, I'll give you all my love!", title: "Everyway That I Can" },
+      { artist: "Athena", prompt: "For real, for real, tell me what you feel...", answer: "I'm crazy for you, yeah for real!", title: "For Real" },
+      { artist: "Cem Karaca", prompt: "Tamirci çırağı, elleri yağlı...", answer: "İşçisin sen işçi kal, giy dedi tulumları!", title: "Tamirci Çırağı" },
+      { artist: "Nil Karaibrahimgil", prompt: "Ben buradan atlarım, ben buradan atlarım...", answer: "Paraşütüm yok ama ben buradan atlarım!", title: "Ben Buradan Atlarım" },
+      { artist: "Yalın", prompt: "Zalim, oyunbozan, sen de mi vurdun...", answer: "En zayıf yerimden, kalbimden!", title: "Zalim" },
+      { artist: "Mustafa Sandal", prompt: "Onun arabası var, güzel mi güzel...", answer: "Şoförü de var, özel mi özel!", title: "Araba" },
+      { artist: "Teoman", prompt: "İstanbul'da sonbahar, içimde bir hüzün var...", answer: "Seneler geçse de unutulmaz hatıralar!", title: "İstanbul'da Sonbahar" },
+      { artist: "Duman", prompt: "Seni kendime sakladım, hepsini ben hesapladım...", answer: "Kimseler bilmesin diye, seni kendime sakladım!", title: "Seni Kendime Sakladım" },
+      { artist: "Mor ve Ötesi", prompt: "Bir derdim var artık tutamam içimde...", answer: "Gitsem nereye kadar, kalsam neye yarar!", title: "Bir Derdim Var" },
+      { artist: "Şebnem Ferah", prompt: "Sil baştan başlamak gerek bazen...", answer: "Hayatı sıfırlamak!", title: "Sil Baştan" },
+      { artist: "Haluk Levent", prompt: "Elfida, bir belalı başımsın...", answer: "Elfida, beni fark etme sakın!", title: "Elfida" },
+      { artist: "Levent Yüksel", prompt: "Medcezir, bir yanım bahar bahçe...", answer: "Bir yanım yaprak döker!", title: "Medcezir" },
+      { artist: "Kayahan", prompt: "Odalarda ışıksızım, katıksızım...", answer: "Virane oldu gönül, sensiz yarım kaldım!", title: "Odalarda Işıksızım" },
+      { artist: "Erol Evgin", prompt: "Sevdan olmasa, gönlüm dolmasa...", answer: "Bu dünya yaşanmaz ki sevdan olmasa!", title: "Sevdan Olmasa" },
+      { artist: "Zeki Müren", prompt: "Şimdi uzaklardasın, gönül hicranla doldu...", answer: "Hiç ayrılamam derken kavuşmak hayal oldu!", title: "Şimdi Uzaklardasın" },
+      { artist: "Müslüm Gürses", prompt: "Nilüfer, benim de kalbim var...", answer: "Benim de duygularım var, sevgiye ihtiyacım var!", title: "Nilüfer" },
+      { artist: "İbrahim Tatlıses", prompt: "Mavi mavi masmavi, gözleri boncuk mavi...", answer: "Bir gördüm aşık oldum, şu gelen kimin yari!", title: "Mavi Mavi" },
+      { artist: "Candar Erçetin", prompt: "Yalan, başkası yalan, dünyada ölümden başkası yalan...", answer: "Sen ne dersen de yalan!", title: "Yalan" },
+      { artist: "Gülşen", prompt: "Bangır bangır, kime ne, kime ne...", answer: "Çalsın davullar, oynasın herkes!", title: "Bangır Bangır" },
+      { artist: "Hadise", prompt: "Düm tek tek, ahh ahh düm tek tek...", answer: "Seninle her gece düm tek tek!", title: "Düm Tek Tek" },
+      { artist: "Mabel Matiz", prompt: "Antidepresan, gülümsemem lazım...", answer: "Bana biraz huzur, biraz da sen lazım!", title: "Antidepresan" },
+      { artist: "Yıldız Tilbe", prompt: "Delikanlım, işaret aldığın gün atandan...", answer: "Yürüyeceksin, millet yürüyecek arkandan!", title: "Delikanlım" },
+      { artist: "Serdar Ortaç", prompt: "Karabiberim, vur kadehleri hadi içelim...", answer: "Acılara yürüyor korkmuyorum!", title: "Karabiberim" },
+      { artist: "Manga", prompt: "We could be the same, nothing in our way...", answer: "Come on, come on, we could be the same!", title: "We Could Be The Same" },
+      { artist: "Yılbaşı Klasiği", prompt: "Jingle bells, jingle bells, jingle all the way...", answer: "Oh what fun it is to ride in a one-horse open sleigh!", title: "Jingle Bells" },
+      { artist: "Çocuk & Aile Klasiği", prompt: "Kırmızı balık gölde, kıvrıla kıvrıla yüzüyor...", answer: "Balıkçı Hasan geliyor, oltasını atıyor!", title: "Kırmızı Balık" },
+      { artist: "Barış Manço", prompt: "Arkadaşım eş, arkadaşım şek, arkadaşım eşek...", answer: "Yıllar oldu görüşmeyeli, nasılsın arkadaşım eşek!", title: "Arkadaşım Eşek" },
+      { artist: "Tarkan", prompt: "Oynama şıkıdım şıkıdım, ah yanar döner aklım...", answer: "Seni gidi fındıkkıran, yılanı deliğinden çıkaran!", title: "Şıkıdım" },
+      { artist: "Aleyna Tilki", prompt: "Cevapsız çınlama, kalbimde bir sızı...", answer: "Sen olsan bari, sen olsan bari!", title: "Sen Olsan Bari" }
+    ];
+
+    const HEADSUP_DATA = {
+      unlu: [
+        "Barış Manço", "Kemal Sunal", "Adile Naşit", "Türkan Şoray", "Şener Şen",
+        "Tarkan", "Sezen Aksu", "Müslüm Gürses", "Cem Yılmaz", "Ata Demirer",
+        "Albert Einstein", "Cristiano Ronaldo", "Lionel Messi", "Nasreddin Hoca",
+        "Keloğlan", "Harry Potter", "Örümcek Adam", "Noel Baba", "Mona Lisa", "Arda Güler"
+      ],
+      hayvan: [
+        "Penguen", "Zürafa", "Bukalemun", "Kanguru", "Flamingo", "Ahtapot",
+        "Kirpi", "Kutup Ayısı", "Tavus Kuşu", "Tembel Hayvan", "Yunus",
+        "Sincap", "Baykuş", "Devekuşu", "Denizanası", "Koala", "Panda", "Kunduz"
+      ],
+      nesne: [
+        "Kestane Kebap", "Türk Kahvesi", "Çaydanlık", "Yılbaşı Ağacı", "Kardan Adam",
+        "Süpürge", "Şemsiye", "Teleskop", "Buzdolabı", "Çalar Saat", "Mantı",
+        "Baklava", "Simit", "Kumbara", "Dürbün", "Mikrofon", "Bavul", "Termos"
+      ]
+    };
+
+    const WHEEL_SLICES = [
+      { label: "10 PUAN", type: "points", value: 10, color: "#15803d" },
+      { label: "İFLAS! 💥", type: "bankrupt", value: 0, color: "#991b1b" },
+      { label: "20 PUAN", type: "points", value: 20, color: "#d97706" },
+      { label: "PAS ⏭️", type: "pass", value: 0, color: "#1e3a8a" },
+      { label: "30 PUAN", type: "points", value: 30, color: "#7e22ce" },
+      { label: "15 PUAN", type: "points", value: 15, color: "#0f766e" },
+      { label: "50 PUAN 🌟", type: "points", value: 50, color: "#c81d25" },
+      { label: "25 PUAN", type: "points", value: 25, color: "#b45309" }
+    ];
+
+    const WOF_PUZZLES = [
+      { category: "ATASÖZÜ", phrase: "DAMLAYA DAMLAYA GÖL OLUR" },
+      { category: "ATASÖZÜ", phrase: "SAKLA SAMANI GELİR ZAMANI" },
+      { category: "ATASÖZÜ", phrase: "AYAĞINI YORGANINA GÖRE UZAT" },
+      { category: "ATASÖZÜ", phrase: "KOMŞU KOMŞUNUN KÜLÜNE MUHTAÇTIR" },
+      { category: "ATASÖZÜ", phrase: "GÜLME KOMŞUNA GELİR BAŞINA" },
+      { category: "ATASÖZÜ", phrase: "TATLI DİL YILANI DELİĞİNDEN ÇIKARIR" },
+      { category: "YILBAŞI & KIŞ", phrase: "YENİ YIL SAĞLIK VE MUTLULUK GETİRSİN" },
+      { category: "YILBAŞI & KIŞ", phrase: "SOBA ÜSTÜNDE KESTANE KEBAP" },
+      { category: "YILBAŞI & KIŞ", phrase: "GECE YARISI GERİ SAYIM BAŞLADI" },
+      { category: "YILBAŞI & KIŞ", phrase: "KIRMIZI KOKİNA ÇİÇEĞİ ŞANS GETİRİR" },
+      { category: "YEŞİLÇAM KLASİĞİ", phrase: "SELVİ BOYLUM AL YAZMALIM" },
+      { category: "YEŞİLÇAM KLASİĞİ", phrase: "HABABAM SINIFI SINIFTA KALDI" },
+      { category: "YEŞİLÇAM KLASİĞİ", phrase: "NEŞELİ GÜNLER TURŞU SUYU" },
+      { category: "DEYİM", phrase: "ETEKLERİ ZİL ÇALMAK" },
+      { category: "DEYİM", phrase: "İKİ AYAĞI BİR PABUCA GİRMEK" },
+      { category: "ŞARKI SÖZÜ", phrase: "BAŞKASI OLMA KENDİN OL" },
+      { category: "ŞARKI SÖZÜ", phrase: "ARKADAŞIM EŞEK YILLAR OLDU GÖRÜŞMEYELİ" },
+      { category: "GENEL KÜLTÜR", phrase: "İSTANBUL BOĞAZI VE KIZ KULESİ" },
+      { category: "GENEL KÜLTÜR", phrase: "KAPADOKYA PERİ BACALARI VE BALONLAR" },
+      { category: "YEMEK & TATLI", phrase: "ANTEP FISTIKLI ÇITIR BAKLAVA" }
+    ];
+
+    /* ==========================================================================
+       2. SES EFEKTLERİ (WEB AUDIO API - HARİCİ DOSYA GEREKTİRMEZ)
+       ========================================================================== */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration = 0.15, type = 'sine', volume = 0.18, delay = 0) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+
+        gain.gain.setValueAtTime(volume, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + duration);
+      } catch (e) {
+        // Ses engellendiyse sessizce devam et
+      }
+    }
+
+    const SFX = {
+      click: () => playTone(620, 0.08, 'triangle', 0.12),
+      pop: () => {
+        playTone(440, 0.1, 'sine', 0.18, 0);
+        playTone(680, 0.16, 'triangle', 0.2, 0.06);
+      },
+      success: () => {
+        playTone(523.25, 0.12, 'triangle', 0.18, 0);
+        playTone(659.25, 0.12, 'triangle', 0.18, 0.09);
+        playTone(783.99, 0.22, 'triangle', 0.22, 0.18);
+      },
+      buzzer: () => {
+        playTone(170, 0.25, 'sawtooth', 0.18, 0);
+        playTone(135, 0.3, 'sawtooth', 0.18, 0.12);
+      },
+      tick: () => playTone(880, 0.05, 'sine', 0.1),
+      fanfare: () => {
+        const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+        const times = [0, 0.11, 0.22, 0.34, 0.50, 0.64];
+        notes.forEach((n, i) => playTone(n, 0.25, 'triangle', 0.22, times[i]));
+      }
+    };
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('btn-sound');
+      btn.textContent = soundEnabled ? '🔊 Ses Açık' : '🔇 Ses Kapalı';
+      if (soundEnabled) SFX.click();
+    }
+
+    /* ==========================================================================
+       3. KALICI DURUM YÖNETİMİ (TAKIMLAR, SKORLAR VE DİLEKLER)
+       ========================================================================== */
+    const STORAGE_KEY_TEAMS = 'yilbasi2027_teams';
+    const STORAGE_KEY_WISHES = 'yilbasi2027_wishes';
+
+    let teams = JSON.parse(localStorage.getItem(STORAGE_KEY_TEAMS)) || [
+      { id: 't1', name: 'Çam Ağacı Takımı 🎄', score: 0 },
+      { id: 't2', name: 'Kardan Adam Takımı ⛄', score: 0 }
+    ];
+
+    let wishes = JSON.parse(localStorage.getItem(STORAGE_KEY_WISHES)) || [
+      { id: 'w1', name: 'Ailemiz', text: '2027 sağlık, huzur, bereket ve bol kahkahalı sofralar getirsin!' }
+    ];
+
+    function saveTeams() {
+      localStorage.setItem(STORAGE_KEY_TEAMS, JSON.stringify(teams));
+      renderScoreboard();
+      syncTeamSelectors();
+    }
+
+    function updateTeamScore(teamId, delta) {
+      const team = teams.find(t => t.id === teamId);
+      if (!team) return;
+      team.score += delta;
+      saveTeams();
+      if (delta > 0) SFX.success();
+      else SFX.click();
+    }
+
+    function resetAllScores() {
+      teams.forEach(t => t.score = 0);
+      saveTeams();
+      SFX.click();
+      showToast('Tüm takım puanları sıfırlandı!');
+    }
+
+    function renderScoreboard() {
+      const container = document.getElementById('live-scoreboard');
+      container.innerHTML = '';
+      const maxScore = Math.max(...teams.map(t => t.score));
+      teams.forEach(team => {
+        const isLeader = maxScore > 0 && team.score === maxScore;
+        const pill = document.createElement('div');
+        pill.className = 'team-pill' + (isLeader ? ' leader' : '');
+        pill.innerHTML = `
+          <span>${isLeader ? '👑 ' : ''}${escapeHtml(team.name)}</span>
+          <strong>${team.score}</strong>
+          <button class="score-mini-btn" onclick="updateTeamScore('${team.id}', -1)" title="1 Puan Azalt">-</button>
+          <button class="score-mini-btn" onclick="updateTeamScore('${team.id}', 1)" title="1 Puan Ekle">+</button>
+        `;
+        container.appendChild(pill);
+      });
+    }
+
+    function syncTeamSelectors() {
+      // Tabu ve diğer takım seçiciler
+      const tabuSel = document.getElementById('tabu-team-select');
+      const quizSel = document.getElementById('quiz-team-select');
+      const wheelSel = document.getElementById('wheel-team-select');
+      const prevTabu = tabuSel.value;
+      const prevQuiz = quizSel.value;
+      const prevWheel = wheelSel ? wheelSel.value : '';
+
+      const optionsHtml = teams.map(t => `<option value="${t.id}">${escapeHtml(t.name)}</option>`).join('');
+      tabuSel.innerHTML = optionsHtml;
+      quizSel.innerHTML = optionsHtml;
+      if (wheelSel) wheelSel.innerHTML = optionsHtml;
+
+      if (teams.some(t => t.id === prevTabu)) tabuSel.value = prevTabu;
+      if (teams.some(t => t.id === prevQuiz)) quizSel.value = prevQuiz;
+      if (wheelSel && teams.some(t => t.id === prevWheel)) wheelSel.value = prevWheel;
+
+      // Sessiz Sinema ödül butonları (+2 Puan)
+      const charadesDiv = document.getElementById('charades-award-buttons');
+      if (charadesDiv) {
+        charadesDiv.innerHTML = teams.map(t => `
+          <button class="btn btn-success btn-sm" onclick="awardPointsWithToast('${t.id}', 2, '${escapeHtml(t.name)}')">
+            +2 ${escapeHtml(t.name)}
+          </button>
+        `).join('');
+      }
+
+      // Kim Daha Çok ödül butonları
+      const mlDiv = document.getElementById('ml-award-buttons');
+      mlDiv.innerHTML = teams.map(t => `
+        <button class="btn btn-crimson btn-sm" onclick="awardPointsWithToast('${t.id}', 1, '${escapeHtml(t.name)}')">
+          +1 ${escapeHtml(t.name)}
+        </button>
+      `).join('');
+
+      // Doğruluk mu Cesaret mi ödül butonları (+15 Puan)
+      const tdDiv = document.getElementById('td-award-buttons');
+      if (tdDiv) {
+        tdDiv.innerHTML = teams.map(t => `
+          <button class="btn btn-gold btn-sm" onclick="awardPointsWithToast('${t.id}', 15, '${escapeHtml(t.name)}')">
+            +15 ${escapeHtml(t.name)}
+          </button>
+        `).join('');
+      }
+
+      // Kelime Bomba ödül butonları (+3 Puan)
+      const wbDiv = document.getElementById('wb-award-buttons');
+      if (wbDiv) {
+        wbDiv.innerHTML = teams.map(t => `
+          <button class="btn btn-success btn-sm" onclick="awardPointsWithToast('${t.id}', 3, '${escapeHtml(t.name)}')">
+            +3 ${escapeHtml(t.name)}
+          </button>
+        `).join('');
+      }
+
+      // Çiz Bakalım ödül butonları (+3 Puan)
+      const picDiv = document.getElementById('pic-award-buttons');
+      if (picDiv) {
+        picDiv.innerHTML = teams.map(t => `
+          <button class="btn btn-gold btn-sm" onclick="awardPointsWithToast('${t.id}', 3, '${escapeHtml(t.name)}')">
+            +3 ${escapeHtml(t.name)}
+          </button>
+        `).join('');
+      }
+
+      // Şarkı Yarışması ödül butonları (+2 Puan)
+      const songDiv = document.getElementById('song-award-buttons');
+      if (songDiv) {
+        songDiv.innerHTML = teams.map(t => `
+          <button class="btn btn-success btn-sm" onclick="awardPointsWithToast('${t.id}', 2, '${escapeHtml(t.name)}')">
+            +2 ${escapeHtml(t.name)}
+          </button>
+        `).join('');
+      }
+
+      // Ben Kimim? tur puanı aktarma butonları
+      const huDiv = document.getElementById('headsup-award-buttons');
+      if (huDiv) {
+        huDiv.innerHTML = teams.map(t => `
+          <button class="btn btn-gold btn-sm" onclick="awardHeadsupPoints('${t.id}', '${escapeHtml(t.name)}')">
+            Tur Puanını Ver → ${escapeHtml(t.name)}
+          </button>
+        `).join('');
+      }
+    }
+
+    function toggleTvMode() {
+      SFX.click();
+      document.body.classList.toggle('tv-mode');
+      const isTv = document.body.classList.contains('tv-mode');
+      document.getElementById('btn-tv-mode').textContent = isTv ? '📱 Normal Görünüm' : '📺 TV Modu';
+      showToast(isTv ? 'TV Büyük Ekran Modu aktif!' : 'Normal görünüme dönüldü.');
+    }
+
+    async function castToScreen() {
+      SFX.pop();
+      // Otomatik TV Modunu aktif et
+      if (!document.body.classList.contains('tv-mode')) {
+        document.body.classList.add('tv-mode');
+        document.getElementById('btn-tv-mode').textContent = '📱 Normal Görünüm';
+      }
+
+      // Tarayıcı Tam Ekran (Fullscreen) geçişi
+      try {
+        const docEl = document.documentElement;
+        if (!document.fullscreenElement && docEl.requestFullscreen) {
+          await docEl.requestFullscreen();
+        } else if (!document.webkitFullscreenElement && docEl.webkitRequestFullscreen) {
+          docEl.webkitRequestFullscreen();
+        }
+      } catch (e) {}
+
+      // Destekleyen tarayıcılarda yerel Presentation API yansıtma penceresini tetikle
+      if ('PresentationRequest' in window) {
+        try {
+          const req = new PresentationRequest([window.location.href]);
+          await req.start();
+          showToast('📡 Ekran yansıtma bağlantısı kuruldu!');
+          return;
+        } catch (err) {
+          // Kullanıcı iptal ettiyse veya cihaz bulunamadıysa rehber modalını göster
+        }
+      }
+
+      document.getElementById('cast-modal').classList.add('open');
+    }
+
+    function closeCastModal() {
+      SFX.click();
+      document.getElementById('cast-modal').classList.remove('open');
+    }
+
+    function exitFullscreenCast() {
+      SFX.click();
+      try {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen();
+        } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
+      } catch (e) {}
+      closeCastModal();
+    }
+
+    function registerPwaManifest() {
+      try {
+        const manifest = {
+          name: "Yılbaşı Parti Paketi 2027",
+          short_name: "Yılbaşı 2027",
+          start_url: "./",
+          display: "standalone",
+          background_color: "#091512",
+          theme_color: "#0f261f",
+          icons: [{
+            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23c81d25'/%3E%3Cpolygon points='50,14 22,52 38,52 18,78 82,78 62,52 78,52' fill='%232ec4b6'/%3E%3Crect x='43' y='78' width='14' height='12' rx='3' fill='%23f5b700'/%3E%3C/svg%3E",
+            sizes: "512x512",
+            type: "image/svg+xml"
+          }]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch (e) {}
+    }
+
+    function triggerMidnightCelebration() {
+      SFX.fanfare();
+      launchConfetti();
+      showToast('🎆 MUTLU YILLAR 2027! KUTLU OLSUN! 🥂✨');
+    }
+
+    function awardPointsWithToast(teamId, pts, name) {
+      updateTeamScore(teamId, pts);
+      showToast(`${name} +${pts} puan kazandı! 🎉`);
+    }
+
+    /* Takım Modal İşlemleri */
+    function openTeamModal() {
+      SFX.click();
+      renderModalTeams();
+      document.getElementById('team-modal').classList.add('open');
+    }
+
+    function closeTeamModal() {
+      SFX.click();
+      document.getElementById('team-modal').classList.remove('open');
+    }
+
+    function renderModalTeams() {
+      const list = document.getElementById('modal-teams-list');
+      list.innerHTML = teams.map((t, idx) => `
+        <div class="flex-between" style="background:rgba(255,255,255,0.07); padding:8px 12px; border-radius:10px;">
+          <input type="text" class="festive-input" style="padding:6px 10px; max-width:240px;"
+            value="${escapeHtml(t.name)}" onchange="renameTeam('${t.id}', this.value)" />
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span style="color:var(--gold-light); font-weight:700;">${t.score} Puan</span>
+            ${teams.length > 1 ? `<button class="btn btn-crimson btn-sm" onclick="removeTeam('${t.id}')">Sil</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addTeam() {
+      const input = document.getElementById('new-team-input');
+      const val = input.value.trim();
+      if (!val) return;
+      teams.push({ id: 't_' + Date.now(), name: val, score: 0 });
+      input.value = '';
+      saveTeams();
+      renderModalTeams();
+      SFX.pop();
+    }
+
+    function renameTeam(id, newName) {
+      const t = teams.find(x => x.id === id);
+      if (t && newName.trim()) {
+        t.name = newName.trim();
+        saveTeams();
+      }
+    }
+
+    function removeTeam(id) {
+      if (teams.length <= 1) return;
+      teams = teams.filter(t => t.id !== id);
+      saveTeams();
+      renderModalTeams();
+      SFX.click();
+    }
+
+    function setDefaultTeams() {
+      teams = [
+        { id: 't1', name: 'Çam Ağacı Takımı 🎄', score: 0 },
+        { id: 't2', name: 'Kardan Adam Takımı ⛄', score: 0 }
+      ];
+      saveTeams();
+      renderModalTeams();
+      SFX.click();
+    }
+
+    /* ==========================================================================
+       4. NAVİGASYON & YILBAŞI GERİ SAYIMI
+       ========================================================================== */
+    const VIEWS = ['dashboard', 'tombala', 'tabu', 'charades', 'trivia', 'capsule', 'truthdare', 'wordbomb', 'pictionary', 'spyfall', 'songgame', 'headsup', 'wheel'];
+
+    function navigateTo(viewName) {
+      SFX.click();
+      // Çalışan zamanlayıcıları temizle
+      stopAutoDraw();
+      if (tabuInterval) clearInterval(tabuInterval);
+      if (wbTickTimer) clearTimeout(wbTickTimer);
+      if (wbExplodeTimer) clearTimeout(wbExplodeTimer);
+      if (picTimerInt) { clearInterval(picTimerInt); picTimerInt = null; }
+      if (spyTimerInt) { clearInterval(spyTimerInt); spyTimerInt = null; }
+      if (headsupTimerInt) { clearInterval(headsupTimerInt); headsupTimerInt = null; }
+
+      VIEWS.forEach(v => {
+        const el = document.getElementById('view-' + v);
+        if (el) el.classList.toggle('hidden', v !== viewName);
+      });
+
+      const homeBtn = document.getElementById('btn-home');
+      homeBtn.classList.toggle('hidden', viewName === 'dashboard');
+      if (viewName === 'pictionary') {
+        setTimeout(resizeDrawCanvas, 40);
+      }
+      if (viewName === 'wheel') {
+        drawFortuneWheel();
+        if (!wofCurrentPhrase) initWofRound(false);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateNewYearCountdown() {
+      const now = new Date();
+      const targetYear = now.getMonth() === 11 && now.getDate() === 31 ? now.getFullYear() + 1 : 2027;
+      const newYear = new Date(targetYear, 0, 1, 0, 0, 0);
+      const diff = newYear - now;
+
+      const el = document.getElementById('new-year-countdown');
+      if (diff <= 0) {
+        el.textContent = `🎆 MUTLU YILLAR ${targetYear}! HOŞ GELDİN YENİ YIL! 🎆`;
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / 1000 / 60) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      el.textContent = `⏳ ${targetYear}'ye Kalan Süre: ${days} Gün ${String(hours).padStart(2,'0')}:${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+    }
+
+    /* ==========================================================================
+       5. MODÜL 1: DİJİTAL TOMBALA MANTIĞI
+       ========================================================================== */
+    const TOMBALA_PHRASES = {
+      1: "Tek başına bir numara!",
+      10: "On numara beş yıldız!",
+      13: "Uğurlu sayı on üç!",
+      22: "İki ördek yan yana!",
+      33: "İki üç yan yana!",
+      44: "Plaka Malatya, kırk dört!",
+      50: "Yarıladık bile, elli!",
+      66: "İki altı, altmış altı!",
+      77: "İki baston, yetmiş yedi!",
+      88: "Tombul sekizler, seksen sekiz!",
+      90: "Torbanın sonu, doksan!"
+    };
+
+    let tombalaBag = [];
+    let tombalaDrawn = [];
+    let tombalaVoice = true;
+    let tombalaAutoMark = false;
+    let autoDrawTimer = null;
+    let userBingoCards = [];
+
+    function initTombalaBoard() {
+      const board = document.getElementById('tombala-board');
+      if (!board) return;
+      board.innerHTML = '';
+      for (let i = 1; i <= 90; i++) {
+        const cell = document.createElement('div');
+        cell.className = 'board-num';
+        cell.id = 'board-num-' + i;
+        cell.textContent = i;
+        board.appendChild(cell);
+      }
+      resetTombala(false);
+      generateUserBingoCard();
+    }
+
+    function resetTombala(playSound = true) {
+      stopAutoDraw();
+      tombalaBag = Array.from({ length: 90 }, (_, i) => i + 1);
+      for (let i = tombalaBag.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [tombalaBag[i], tombalaBag[j]] = [tombalaBag[j], tombalaBag[i]];
+      }
+      tombalaDrawn = [];
+
+      document.getElementById('tombala-current-ball').textContent = '?';
+      document.getElementById('tombala-ball-phrase').textContent = 'Torbayı karıştırmaya hazır!';
+      document.getElementById('tombala-counter').textContent = 'Çekilen: 0 / 90';
+      document.getElementById('tombala-remaining').textContent = '90';
+      document.getElementById('tombala-recent').innerHTML = '';
+      document.getElementById('btn-draw-ball').disabled = false;
+
+      for (let i = 1; i <= 90; i++) {
+        const el = document.getElementById('board-num-' + i);
+        if (el) el.className = 'board-num';
+      }
+
+      if (userBingoCards.length > 0) {
+        userBingoCards.forEach(card => {
+          card.marked.clear();
+          card.cinko1 = false;
+          card.cinko2 = false;
+          card.tombala = false;
+        });
+        renderUserBingoCards();
+        document.getElementById('user-bingo-status').textContent = '';
+      }
+      if (playSound) SFX.click();
+    }
+
+    function drawTombalaNumber() {
+      if (tombalaBag.length === 0) {
+        stopAutoDraw();
+        showToast('Torbadaki 90 sayının tamamı çekildi!');
+        return;
+      }
+
+      const num = tombalaBag.pop();
+      tombalaDrawn.push(num);
+
+      const ballEl = document.getElementById('tombala-current-ball');
+      ballEl.textContent = num;
+      ballEl.classList.remove('pop');
+      void ballEl.offsetWidth;
+      ballEl.classList.add('pop');
+
+      document.getElementById('tombala-ball-phrase').textContent =
+        TOMBALA_PHRASES[num] || `${Math.floor((num - 1) / 10) * 10 + 1}-${Math.ceil(num / 10) * 10} aralığından ${num}!`;
+
+      document.getElementById('tombala-counter').textContent = `Çekilen: ${tombalaDrawn.length} / 90`;
+      document.getElementById('tombala-remaining').textContent = tombalaBag.length;
+
+      document.querySelectorAll('.board-num.latest').forEach(el => el.classList.remove('latest'));
+      const boardCell = document.getElementById('board-num-' + num);
+      if (boardCell) boardCell.classList.add('drawn', 'latest');
+
+      const recentWrap = document.getElementById('tombala-recent');
+      const lastFive = tombalaDrawn.slice(-5).reverse();
+      recentWrap.innerHTML = lastFive.map(n => `<div class="mini-ball">${n}</div>`).join('');
+
+      SFX.pop();
+      if (tombalaVoice) speakTurkishNumber(num);
+
+      if (tombalaAutoMark) {
+        autoMarkNumberOnUserCards(num);
+      }
+
+      if (tombalaBag.length === 0) {
+        document.getElementById('btn-draw-ball').disabled = true;
+        stopAutoDraw();
+      }
+    }
+
+    function speakTurkishNumber(num) {
+      if (!('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(String(num));
+        utter.lang = 'tr-TR';
+        utter.rate = 0.95;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function toggleTombalaVoice() {
+      tombalaVoice = !tombalaVoice;
+      document.getElementById('btn-voice-toggle').textContent =
+        tombalaVoice ? '🗣️ Sesli Okuma: Açık' : '🔇 Sesli Okuma: Kapalı';
+      SFX.click();
+    }
+
+    function toggleTombalaAutoMark() {
+      tombalaAutoMark = !tombalaAutoMark;
+      document.getElementById('btn-auto-mark').textContent =
+        tombalaAutoMark ? '🤖 Oto-İşaretleme: Açık' : '🤖 Oto-İşaretleme: Kapalı';
+      SFX.click();
+      if (tombalaAutoMark) {
+        tombalaDrawn.forEach(n => autoMarkNumberOnUserCards(n));
+        showToast('Çekilen sayılar kartlarda otomatik işaretleniyor!');
+      }
+    }
+
+    function autoMarkNumberOnUserCards(num) {
+      let changed = false;
+      userBingoCards.forEach((card, idx) => {
+        const exists = card.grid.some(row => row.includes(num));
+        if (exists && !card.marked.has(num)) {
+          card.marked.add(num);
+          checkUserBingoProgress(idx);
+          changed = true;
+        }
+      });
+      if (changed) renderUserBingoCards();
+    }
+
+    function toggleAutoDraw() {
+      if (autoDrawTimer) {
+        stopAutoDraw();
+        SFX.click();
+      } else {
+        drawTombalaNumber();
+        autoDrawTimer = setInterval(drawTombalaNumber, 5000);
+        document.getElementById('btn-auto-draw').textContent = '⏸️ Otomatik Durdur';
+      }
+    }
+
+    function stopAutoDraw() {
+      if (autoDrawTimer) {
+        clearInterval(autoDrawTimer);
+        autoDrawTimer = null;
+      }
+      const btn = document.getElementById('btn-auto-draw');
+      if (btn) btn.textContent = '▶️ Otomatik Çekim (5sn)';
+    }
+
+    function createSingleBingoMatrix() {
+      const grid = Array.from({ length: 3 }, () => Array(9).fill(null));
+      const colRanges = [
+        [1, 9], [10, 19], [20, 29], [30, 39], [40, 49],
+        [50, 59], [60, 69], [70, 79], [80, 90]
+      ];
+      const colNumbers = colRanges.map(([min, max]) => {
+        const arr = [];
+        for (let n = min; n <= max; n++) arr.push(n);
+        arr.sort(() => Math.random() - 0.5);
+        return arr;
+      });
+
+      const colCounts = Array(9).fill(1);
+      let remainingSlots = 6;
+      while (remainingSlots > 0) {
+        const c = Math.floor(Math.random() * 9);
+        if (colCounts[c] < 3) {
+          colCounts[c]++;
+          remainingSlots--;
+        }
+      }
+
+      const rowCounts = [0, 0, 0];
+      const colsOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8].sort((a, b) => colCounts[b] - colCounts[a]);
+
+      for (const c of colsOrder) {
+        const count = colCounts[c];
+        const availableRows = [0, 1, 2].filter(r => rowCounts[r] < 5);
+        availableRows.sort((a, b) => rowCounts[a] - rowCounts[b] + (Math.random() - 0.5));
+        const chosenRows = availableRows.slice(0, count).sort((a, b) => a - b);
+        const pickedNums = colNumbers[c].slice(0, count).sort((a, b) => a - b);
+
+        chosenRows.forEach((r, idx) => {
+          grid[r][c] = pickedNums[idx];
+          rowCounts[r]++;
+        });
+      }
+      return grid;
+    }
+
+    function generateUserBingoCard() {
+      SFX.click();
+      const countEl = document.getElementById('bingo-card-count');
+      const count = countEl ? parseInt(countEl.value, 10) : 2;
+      userBingoCards = [];
+      for (let i = 0; i < count; i++) {
+        userBingoCards.push({
+          label: `${i + 1}. Kart`,
+          grid: createSingleBingoMatrix(),
+          marked: new Set(),
+          cinko1: false,
+          cinko2: false,
+          tombala: false
+        });
+      }
+      document.getElementById('user-bingo-status').textContent = '';
+      renderUserBingoCards();
+    }
+
+    function renderUserBingoCards() {
+      const container = document.getElementById('user-bingo-grid');
+      if (!container) return;
+      container.innerHTML = '';
+
+      userBingoCards.forEach((card, cardIdx) => {
+        const box = document.createElement('div');
+        box.className = 'single-bingo-box';
+
+        const header = document.createElement('div');
+        header.className = 'flex-between';
+        header.style.fontSize = '0.85rem';
+        header.style.fontWeight = '700';
+        header.style.color = 'var(--gold-light)';
+        header.innerHTML = `
+          <span>🎟️ ${escapeHtml(card.label)}</span>
+          <span>İşaretli: ${card.marked.size} / 15</span>
+        `;
+        box.appendChild(header);
+
+        const gridDiv = document.createElement('div');
+        gridDiv.className = 'bingo-card-grid';
+
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 9; c++) {
+            const val = card.grid[r][c];
+            const cell = document.createElement('div');
+            if (val === null) {
+              cell.className = 'bingo-cell empty';
+            } else {
+              cell.className = 'bingo-cell number' + (card.marked.has(val) ? ' marked' : '');
+              cell.textContent = val;
+              cell.onclick = () => toggleUserBingoCell(cardIdx, val);
+            }
+            gridDiv.appendChild(cell);
+          }
+        }
+        box.appendChild(gridDiv);
+        container.appendChild(box);
+      });
+    }
+
+    function toggleUserBingoCell(cardIdx, num) {
+      const card = userBingoCards[cardIdx];
+      if (!card) return;
+      if (card.marked.has(num)) {
+        card.marked.delete(num);
+        SFX.click();
+      } else {
+        card.marked.add(num);
+        SFX.pop();
+        checkUserBingoProgress(cardIdx);
+      }
+      renderUserBingoCards();
+    }
+
+    function checkUserBingoProgress(cardIdx) {
+      const card = userBingoCards[cardIdx];
+      if (!card) return;
+      let completedRows = 0;
+      for (let r = 0; r < 3; r++) {
+        const rowNums = card.grid[r].filter(x => x !== null);
+        if (rowNums.every(n => card.marked.has(n))) {
+          completedRows++;
+        }
+      }
+      const statusEl = document.getElementById('user-bingo-status');
+      if (completedRows === 3 && !card.tombala) {
+        card.tombala = true;
+        statusEl.textContent = `🏆 ${card.label} TOMBALA YAPTI! TEBRİKLER! 🎆`;
+        celebrateBingo(`${card.label} TOMBALA! 🏆`);
+      } else if (completedRows === 2 && !card.cinko2) {
+        card.cinko2 = true;
+        statusEl.textContent = `🎊 ${card.label} 2. ÇİNKO Yaptı!`;
+        celebrateBingo(`${card.label} 2. ÇİNKO! 🎊`);
+      } else if (completedRows === 1 && !card.cinko1) {
+        card.cinko1 = true;
+        statusEl.textContent = `🎉 ${card.label} 1. ÇİNKO Yaptı!`;
+        celebrateBingo(`${card.label} 1. ÇİNKO! 🎉`);
+      }
+    }
+
+    function celebrateBingo(title) {
+      SFX.fanfare();
+      launchConfetti();
+      showToast(title);
+    }
+
+    /* ==========================================================================
+       6. MODÜL 2: YILBAŞI TABU MANTIĞI
+       ========================================================================== */
+    let tabuDeck = [];
+    let tabuTimeLeft = 60;
+    let tabuInterval = null;
+    let tabuRoundScore = 0;
+    let tabuPassesLeft = 3;
+
+    function refillTabuDeck() {
+      tabuDeck = [...TABU_CARDS].sort(() => Math.random() - 0.5);
+    }
+
+    function startTabuRound() {
+      if (tabuDeck.length === 0) refillTabuDeck();
+      tabuTimeLeft = parseInt(document.getElementById('tabu-duration').value, 10) || 60;
+      tabuRoundScore = 0;
+      tabuPassesLeft = 3;
+
+      document.getElementById('tabu-setup-panel').classList.add('hidden');
+      document.getElementById('tabu-summary-panel').classList.add('hidden');
+      document.getElementById('tabu-play-panel').classList.remove('hidden');
+
+      updateTabuUI();
+      showNextTabuCard();
+      SFX.success();
+
+      if (tabuInterval) clearInterval(tabuInterval);
+      tabuInterval = setInterval(() => {
+        tabuTimeLeft--;
+        updateTabuUI();
+        if (tabuTimeLeft <= 5 && tabuTimeLeft > 0) SFX.tick();
+        if (tabuTimeLeft <= 0) {
+          endTabuRound();
+        }
+      }, 1000);
+    }
+
+    function showNextTabuCard() {
+      if (tabuDeck.length === 0) refillTabuDeck();
+      const card = tabuDeck.pop();
+      document.getElementById('tabu-main-word').textContent = card.word;
+      document.getElementById('tabu-forbidden-words').innerHTML =
+        card.forbidden.map(w => `<li>${escapeHtml(w)}</li>`).join('');
+    }
+
+    function handleTabuAction(action) {
+      if (action === 'correct') {
+        tabuRoundScore++;
+        SFX.success();
+      } else if (action === 'tabu') {
+        tabuRoundScore--;
+        SFX.buzzer();
+      } else if (action === 'pass') {
+        if (tabuPassesLeft <= 0) return;
+        tabuPassesLeft--;
+        SFX.click();
+      }
+      updateTabuUI();
+      showNextTabuCard();
+    }
+
+    function updateTabuUI() {
+      const timerEl = document.getElementById('tabu-timer');
+      timerEl.textContent = tabuTimeLeft;
+      timerEl.classList.toggle('urgent', tabuTimeLeft <= 10);
+
+      document.getElementById('tabu-round-score').textContent = `Tur Puanı: ${tabuRoundScore}`;
+      document.getElementById('tabu-pass-left').textContent = `Pas Hakkı: ${tabuPassesLeft}`;
+      document.getElementById('btn-tabu-pass').disabled = tabuPassesLeft <= 0;
+    }
+
+    function endTabuRound() {
+      clearInterval(tabuInterval);
+      tabuInterval = null;
+      SFX.buzzer();
+
+      const teamId = document.getElementById('tabu-team-select').value;
+      const team = teams.find(t => t.id === teamId);
+      if (team && tabuRoundScore !== 0) {
+        updateTeamScore(team.id, tabuRoundScore);
+      }
+
+      document.getElementById('tabu-play-panel').classList.add('hidden');
+      document.getElementById('tabu-summary-panel').classList.remove('hidden');
+      document.getElementById('tabu-summary-text').textContent =
+        `${team ? team.name : 'Takım'} bu turda ${tabuRoundScore} puan topladı ve canlı skor tablosuna eklendi!`;
+    }
+
+    function resetTabuToSetup() {
+      SFX.click();
+      document.getElementById('tabu-summary-panel').classList.add('hidden');
+      document.getElementById('tabu-setup-panel').classList.remove('hidden');
+    }
+
+    /* ==========================================================================
+       7. MODÜL 3: SESSİZ SİNEMA & PANDOMİM
+       ========================================================================== */
+    let currentCharadesCat = 'all';
+    let charadesBlurred = false;
+    let charadesSeconds = 90;
+    let charadesTimerInt = null;
+
+    const CAT_LABELS = {
+      yesilcam: '🎬 Yeşilçam & Türk Sineması',
+      yabanci: '🍿 Yabancı Filmler & Diziler',
+      atasozu: '📜 Atasözleri & Deyimler',
+      eylem: '🤪 Komik Eylemler'
+    };
+
+    function setCharadesCategory(cat, btnEl) {
+      currentCharadesCat = cat;
+      document.querySelectorAll('#charades-categories .tab-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      nextCharadesCard();
+    }
+
+    function nextCharadesCard() {
+      SFX.pop();
+      let pool = [];
+      if (currentCharadesCat === 'all') {
+        Object.entries(CHARADES_DATA).forEach(([catKey, items]) => {
+          items.forEach(item => pool.push({ cat: catKey, text: item }));
+        });
+      } else {
+        pool = CHARADES_DATA[currentCharadesCat].map(item => ({ cat: currentCharadesCat, text: item }));
+      }
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      document.getElementById('charades-cat-badge').textContent = CAT_LABELS[chosen.cat];
+      const promptEl = document.getElementById('charades-prompt');
+      promptEl.textContent = chosen.text;
+      charadesBlurred = false;
+      promptEl.style.filter = 'none';
+    }
+
+    function toggleCharadesBlur() {
+      SFX.click();
+      charadesBlurred = !charadesBlurred;
+      document.getElementById('charades-prompt').style.filter = charadesBlurred ? 'blur(12px)' : 'none';
+    }
+
+    function toggleCharadesTimer() {
+      const btn = document.getElementById('btn-charades-timer');
+      if (charadesTimerInt) {
+        clearInterval(charadesTimerInt);
+        charadesTimerInt = null;
+        btn.textContent = '▶️ Sayacı Başlat';
+        SFX.click();
+      } else {
+        if (charadesSeconds <= 0) charadesSeconds = 90;
+        btn.textContent = '⏸️ Durdur';
+        SFX.click();
+        charadesTimerInt = setInterval(() => {
+          charadesSeconds--;
+          updateCharadesTimerDisplay();
+          if (charadesSeconds <= 5 && charadesSeconds > 0) SFX.tick();
+          if (charadesSeconds <= 0) {
+            clearInterval(charadesTimerInt);
+            charadesTimerInt = null;
+            btn.textContent = '🔄 Sıfırla (90sn)';
+            SFX.buzzer();
+            showToast('⏰ Sessiz Sinema süresi doldu!');
+          }
+        }, 1000);
+      }
+    }
+
+    function updateCharadesTimerDisplay() {
+      const m = String(Math.floor(charadesSeconds / 60)).padStart(2, '0');
+      const s = String(charadesSeconds % 60).padStart(2, '0');
+      document.getElementById('charades-timer-display').textContent = `⏱️ ${m}:${s}`;
+    }
+
+    /* ==========================================================================
+       8. MODÜL 4: KİM DAHA ÇOK & BİLGİ YARIŞMASI
+       ========================================================================== */
+    let mlPool = [];
+    let mlCount = 0;
+
+    function switchTriviaMode(mode) {
+      SFX.click();
+      document.getElementById('tab-mostlikely').classList.toggle('active', mode === 'mostlikely');
+      document.getElementById('tab-quiz').classList.toggle('active', mode === 'quiz');
+      document.getElementById('panel-mostlikely').classList.toggle('hidden', mode !== 'mostlikely');
+      document.getElementById('panel-quiz').classList.toggle('hidden', mode !== 'quiz');
+    }
+
+    function nextMostLikely() {
+      if (mlPool.length === 0) {
+        mlPool = [...MOST_LIKELY_PROMPTS].sort(() => Math.random() - 0.5);
+      }
+      mlCount++;
+      const q = mlPool.pop();
+      document.getElementById('ml-counter').textContent = `Oylama #${mlCount}`;
+      document.getElementById('ml-question').textContent = q;
+      SFX.pop();
+    }
+
+    let quizPool = [];
+    let currentQuizItem = null;
+    let quizAnswered = false;
+    let quizIndex = 0;
+
+    function initQuiz() {
+      quizPool = [...QUIZ_QUESTIONS].sort(() => Math.random() - 0.5);
+      quizIndex = 0;
+      nextQuizQuestion(false);
+    }
+
+    function nextQuizQuestion(playSound = true) {
+      if (quizPool.length === 0) {
+        quizPool = [...QUIZ_QUESTIONS].sort(() => Math.random() - 0.5);
+        quizIndex = 0;
+      }
+      quizIndex++;
+      quizAnswered = false;
+      currentQuizItem = quizPool.pop();
+
+      const mappedOptions = currentQuizItem.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === currentQuizItem.answer
+      })).sort(() => Math.random() - 0.5);
+
+      document.getElementById('quiz-progress').textContent = `Soru ${quizIndex} / ${QUIZ_QUESTIONS.length}`;
+      document.getElementById('quiz-question-text').textContent = currentQuizItem.q;
+      document.getElementById('quiz-feedback').textContent = '';
+
+      const grid = document.getElementById('quiz-options-grid');
+      const letters = ['A', 'B', 'C', 'D'];
+      grid.innerHTML = '';
+
+      mappedOptions.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt-btn';
+        btn.innerHTML = `<span style="color:var(--gold-light); margin-right:8px;">${letters[idx]})</span> ${escapeHtml(opt.text)}`;
+        btn.onclick = () => selectQuizAnswer(btn, opt.isCorrect, mappedOptions);
+        grid.appendChild(btn);
+      });
+
+      if (playSound) SFX.click();
+    }
+
+    function selectQuizAnswer(clickedBtn, isCorrect, mappedOptions) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const allBtns = document.querySelectorAll('#quiz-options-grid .quiz-opt-btn');
+      allBtns.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (mappedOptions[idx].isCorrect) btn.classList.add('correct');
+      });
+
+      const feedback = document.getElementById('quiz-feedback');
+      const teamId = document.getElementById('quiz-team-select').value;
+      const team = teams.find(t => t.id === teamId);
+
+      if (isCorrect) {
+        SFX.success();
+        if (team) updateTeamScore(team.id, 10);
+        feedback.style.color = '#2ec4b6';
+        feedback.textContent = `🎉 Doğru Cevap! ${team ? team.name + ' +10 puan kazandı!' : ''}`;
+      } else {
+        clickedBtn.classList.add('wrong');
+        SFX.buzzer();
+        feedback.style.color = '#ff758f';
+        feedback.textContent = '❌ Maalesef yanlış cevap! Doğru şık yeşil ile işaretlendi.';
+      }
+    }
+
+    /* ==========================================================================
+       9. MODÜL 5: 2027 DİLEK & TAHMİN KAPSÜLÜ
+       ========================================================================== */
+    function renderWishes() {
+      const wall = document.getElementById('wishes-wall');
+      wall.innerHTML = wishes.map(w => `
+        <div class="wish-note">
+          <div class="wish-note-author">
+            <span>✨ ${escapeHtml(w.name)}</span>
+            <button onclick="deleteWish('${w.id}')" style="background:none; border:none; color:#991b1b; cursor:pointer; font-weight:800;" title="Sil">✕</button>
+          </div>
+          <p style="font-size:0.95rem; line-height:1.45;">${escapeHtml(w.text)}</p>
+        </div>
+      `).join('');
+    }
+
+    function addWish(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('wish-name');
+      const textInput = document.getElementById('wish-text');
+      const name = nameInput.value.trim();
+      const text = textInput.value.trim();
+      if (!name || !text) return;
+
+      wishes.unshift({ id: 'w_' + Date.now(), name, text });
+      localStorage.setItem(STORAGE_KEY_WISHES, JSON.stringify(wishes));
+      nameInput.value = '';
+      textInput.value = '';
+      renderWishes();
+      SFX.success();
+      showToast('2027 dileğiniz kapsüle eklendi! 💌');
+    }
+
+    function deleteWish(id) {
+      wishes = wishes.filter(w => w.id !== id);
+      localStorage.setItem(STORAGE_KEY_WISHES, JSON.stringify(wishes));
+      renderWishes();
+      SFX.click();
+    }
+
+    function copyAllWishes() {
+      const summary = "🎄 AİLEMİZİN 2027 DİLEK & TAHMİN KAPSÜLÜ 🎄\n\n" +
+        wishes.map(w => `• ${w.name}: "${w.text}"`).join('\n');
+
+      const textarea = document.createElement('textarea');
+      textarea.value = summary;
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        SFX.success();
+        showToast('Tüm 2027 dilekleri panoya kopyalandı! 📋');
+      } catch (err) {
+        showToast('Kopyalama tamamlandı.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    /* ==========================================================================
+       10. MODÜL 6: DOĞRULUK MU CESARET Mİ?
+       ========================================================================== */
+    let truthPool = [];
+    let darePool = [];
+
+    function spinTruthDarePlayer() {
+      SFX.pop();
+      const chosen = teams[Math.floor(Math.random() * teams.length)];
+      const badge = document.getElementById('td-selected-player');
+      badge.textContent = `👉 Sıra Sende: ${chosen.name}`;
+    }
+
+    function drawTruthOrDare(type) {
+      SFX.pop();
+      const badge = document.getElementById('td-type-badge');
+      const promptEl = document.getElementById('td-prompt');
+
+      if (type === 'truth') {
+        if (truthPool.length === 0) truthPool = [...TRUTH_QUESTIONS].sort(() => Math.random() - 0.5);
+        badge.textContent = '💬 DOĞRULUK SORUSU';
+        badge.style.background = 'rgba(200, 29, 37, 0.35)';
+        promptEl.textContent = truthPool.pop();
+      } else {
+        if (darePool.length === 0) darePool = [...DARE_TASKS].sort(() => Math.random() - 0.5);
+        badge.textContent = '🔥 CESARET GÖREVİ';
+        badge.style.background = 'rgba(46, 196, 182, 0.28)';
+        promptEl.textContent = darePool.pop();
+      }
+    }
+
+    /* ==========================================================================
+       11. MODÜL 7: KELİME BOMBA!
+       ========================================================================== */
+    let wbPool = [];
+    let wbPassCounter = 0;
+    let wbTickTimer = null;
+    let wbExplodeTimer = null;
+
+    function nextWordBombPrompt() {
+      if (wbPool.length === 0) wbPool = [...WORD_BOMB_PROMPTS].sort(() => Math.random() - 0.5);
+      const item = wbPool.pop();
+      document.getElementById('wb-category').textContent = item.cat;
+      document.getElementById('wb-letter').textContent = `${item.letter} HARFİ`;
+    }
+
+    function startWordBomb() {
+      if (wbTickTimer) clearTimeout(wbTickTimer);
+      if (wbExplodeTimer) clearTimeout(wbExplodeTimer);
+
+      wbPassCounter = 0;
+      document.getElementById('wb-pass-count').textContent = 'Tur Sayısı: 0';
+      document.getElementById('wb-setup').classList.add('hidden');
+      document.getElementById('wb-exploded').classList.add('hidden');
+      document.getElementById('wb-active').classList.remove('hidden');
+
+      nextWordBombPrompt();
+      SFX.success();
+
+      const durationMs = (Math.floor(Math.random() * 26) + 20) * 1000;
+      const startTime = Date.now();
+
+      function scheduleTick() {
+        const elapsed = Date.now() - startTime;
+        if (elapsed >= durationMs) return;
+        SFX.tick();
+        const ratio = elapsed / durationMs;
+        const nextDelay = Math.max(180, Math.round(900 * (1 - ratio * 0.78)));
+        wbTickTimer = setTimeout(scheduleTick, nextDelay);
+      }
+      scheduleTick();
+
+      wbExplodeTimer = setTimeout(() => {
+        clearTimeout(wbTickTimer);
+        SFX.buzzer();
+        playTone(95, 0.55, 'sawtooth', 0.28, 0);
+        document.getElementById('wb-active').classList.add('hidden');
+        document.getElementById('wb-exploded').classList.remove('hidden');
+      }, durationMs);
+    }
+
+    function passWordBomb() {
+      wbPassCounter++;
+      document.getElementById('wb-pass-count').textContent = `Tur Sayısı: ${wbPassCounter}`;
+      nextWordBombPrompt();
+      SFX.pop();
+    }
+
+    /* ==========================================================================
+       12. MODÜL 8: ÇİZ BAKALIM! (DİJİTAL PICTIONARY)
+       ========================================================================== */
+    let picCanvas, picCtx;
+    let isDrawing = false;
+    let brushColor = '#14213d';
+    let canvasHistory = [];
+    let picWordsPool = [];
+    let currentPicWord = '';
+    let picSeconds = 60;
+    let picTimerInt = null;
+
+    function initDrawCanvas() {
+      picCanvas = document.getElementById('draw-canvas');
+      if (!picCanvas) return;
+      picCtx = picCanvas.getContext('2d');
+      resizeDrawCanvas();
+      nextPicWord(false);
+
+      const getPos = (e) => {
+        const rect = picCanvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      };
+
+      const startDraw = (e) => {
+        e.preventDefault();
+        isDrawing = true;
+        saveCanvasSnapshot();
+        const pos = getPos(e);
+        picCtx.beginPath();
+        picCtx.moveTo(pos.x, pos.y);
+      };
+
+      const moveDraw = (e) => {
+        if (!isDrawing) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        picCtx.lineWidth = parseInt(document.getElementById('pic-brush-size').value, 10) || 8;
+        picCtx.lineCap = 'round';
+        picCtx.lineJoin = 'round';
+        picCtx.strokeStyle = brushColor;
+        picCtx.lineTo(pos.x, pos.y);
+        picCtx.stroke();
+      };
+
+      const stopDraw = () => { isDrawing = false; };
+
+      picCanvas.addEventListener('mousedown', startDraw);
+      picCanvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', stopDraw);
+
+      picCanvas.addEventListener('touchstart', startDraw, { passive: false });
+      picCanvas.addEventListener('touchmove', moveDraw, { passive: false });
+      picCanvas.addEventListener('touchend', stopDraw);
+    }
+
+    function resizeDrawCanvas() {
+      if (!picCanvas) return;
+      const rect = picCanvas.getBoundingClientRect();
+      if (rect.width === 0) return;
+      picCanvas.width = rect.width;
+      picCanvas.height = 360;
+      picCtx.fillStyle = '#fffcf2';
+      picCtx.fillRect(0, 0, picCanvas.width, picCanvas.height);
+      canvasHistory = [];
+    }
+
+    function saveCanvasSnapshot() {
+      if (!picCanvas) return;
+      if (canvasHistory.length > 15) canvasHistory.shift();
+      canvasHistory.push(picCanvas.toDataURL());
+    }
+
+    function undoCanvas() {
+      SFX.click();
+      if (canvasHistory.length === 0) {
+        clearCanvas(false);
+        return;
+      }
+      const img = new Image();
+      img.onload = () => {
+        picCtx.clearRect(0, 0, picCanvas.width, picCanvas.height);
+        picCtx.drawImage(img, 0, 0);
+      };
+      img.src = canvasHistory.pop();
+    }
+
+    function clearCanvas(playSound = true) {
+      if (!picCtx) return;
+      saveCanvasSnapshot();
+      picCtx.fillStyle = '#fffcf2';
+      picCtx.fillRect(0, 0, picCanvas.width, picCanvas.height);
+      if (playSound) SFX.click();
+    }
+
+    function setBrushColor(color, btn) {
+      brushColor = color;
+      document.querySelectorAll('#pic-colors .swatch-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      SFX.click();
+    }
+
+    function nextPicWord(playSound = true) {
+      if (picWordsPool.length === 0) picWordsPool = [...PICTIONARY_WORDS].sort(() => Math.random() - 0.5);
+      currentPicWord = picWordsPool.pop();
+      document.getElementById('pic-secret-word').textContent = '•••••• (Sadece çizen kişi baksın!)';
+      clearCanvas(false);
+      if (playSound) SFX.pop();
+    }
+
+    function revealPicWord() {
+      SFX.click();
+      const el = document.getElementById('pic-secret-word');
+      el.textContent = currentPicWord;
+      setTimeout(() => {
+        el.textContent = '•••••• (Süre işliyor, çizmeye devam!)';
+      }, 3000);
+    }
+
+    function togglePicTimer() {
+      const btn = document.getElementById('btn-pic-timer');
+      if (picTimerInt) {
+        clearInterval(picTimerInt);
+        picTimerInt = null;
+        btn.textContent = '▶️ Süreyi Başlat';
+        SFX.click();
+      } else {
+        if (picSeconds <= 0) picSeconds = 60;
+        btn.textContent = '⏸️ Durdur';
+        SFX.click();
+        picTimerInt = setInterval(() => {
+          picSeconds--;
+          document.getElementById('pic-timer-display').textContent = `⏱️ ${picSeconds} sn`;
+          if (picSeconds <= 5 && picSeconds > 0) SFX.tick();
+          if (picSeconds <= 0) {
+            clearInterval(picTimerInt);
+            picTimerInt = null;
+            btn.textContent = '🔄 Sıfırla (60sn)';
+            SFX.buzzer();
+            showToast(`⏰ Süre bitti! Kelime: ${currentPicWord}`);
+          }
+        }, 1000);
+      }
+    }
+
+    /* ==========================================================================
+       13. MODÜL 9: KÖSTEBEK KİM? (GİZLİ MEKAN OYUNU)
+       ========================================================================== */
+    let spyTotalPlayers = 4;
+    let spyCurrentIndex = 0;
+    let spyIndex = 0;
+    let spyLocation = '';
+    let spyTimerInt = null;
+
+    function startSpyGame() {
+      SFX.success();
+      spyTotalPlayers = parseInt(document.getElementById('spy-player-count').value, 10) || 4;
+      spyCurrentIndex = 0;
+      spyIndex = Math.floor(Math.random() * spyTotalPlayers);
+      spyLocation = SPY_LOCATIONS[Math.floor(Math.random() * SPY_LOCATIONS.length)];
+
+      document.getElementById('spy-setup-panel').classList.add('hidden');
+      document.getElementById('spy-discuss-panel').classList.add('hidden');
+      document.getElementById('spy-pass-panel').classList.remove('hidden');
+      prepareSpyPassScreen();
+    }
+
+    function prepareSpyPassScreen() {
+      document.getElementById('spy-turn-badge').textContent = `${spyCurrentIndex + 1}. Oyuncu Sırası (${spyTotalPlayers} Kişi)`;
+      const box = document.getElementById('spy-card-box');
+      box.classList.remove('is-spy');
+      document.getElementById('spy-card-title').textContent = `${spyCurrentIndex + 1}. Oyuncu Hazır mı?`;
+      document.getElementById('spy-card-desc').textContent = 'Diğerleri ekrana bakmıyorken aşağıdaki butona basarak gizli rolünü gör.';
+      document.getElementById('btn-spy-show').classList.remove('hidden');
+      document.getElementById('btn-spy-next').classList.add('hidden');
+    }
+
+    function revealCurrentSpyRole() {
+      SFX.pop();
+      const box = document.getElementById('spy-card-box');
+      const title = document.getElementById('spy-card-title');
+      const desc = document.getElementById('spy-card-desc');
+
+      if (spyCurrentIndex === spyIndex) {
+        box.classList.add('is-spy');
+        title.textContent = '🕵️ SEN KÖSTEBEKSİN!';
+        desc.textContent = 'Mekanı bilmiyorsun! Diğerlerinin sorularına verdiği cevaplardan mekanı anlamaya çalış ve yakalanma!';
+      } else {
+        title.textContent = `📍 Mekan: ${spyLocation}`;
+        desc.textContent = 'Sen masum bir vatandaşsın. Köstebeğe mekanı belli etmeden diğerlerinin mekanı bildiğini doğrula!';
+      }
+
+      document.getElementById('btn-spy-show').classList.add('hidden');
+      const nextBtn = document.getElementById('btn-spy-next');
+      nextBtn.classList.remove('hidden');
+      nextBtn.textContent = spyCurrentIndex + 1 >= spyTotalPlayers ? '🚀 Sorguyu Başlat!' : '🙈 Gizle & Sonraki Oyuncuya Geç →';
+    }
+
+    function nextSpyPlayer() {
+      SFX.click();
+      spyCurrentIndex++;
+      if (spyCurrentIndex >= spyTotalPlayers) {
+        startSpyDiscussion();
+      } else {
+        prepareSpyPassScreen();
+      }
+    }
+
+    function startSpyDiscussion() {
+      document.getElementById('spy-pass-panel').classList.add('hidden');
+      document.getElementById('spy-discuss-panel').classList.remove('hidden');
+      document.getElementById('spy-revealed-answer').classList.add('hidden');
+
+      let secs = 180;
+      const timerEl = document.getElementById('spy-timer');
+      timerEl.textContent = '03:00';
+      if (spyTimerInt) clearInterval(spyTimerInt);
+      spyTimerInt = setInterval(() => {
+        secs--;
+        const m = String(Math.floor(secs / 60)).padStart(2, '0');
+        const s = String(secs % 60).padStart(2, '0');
+        timerEl.textContent = `${m}:${s}`;
+        if (secs <= 0) {
+          clearInterval(spyTimerInt);
+          SFX.buzzer();
+          showToast('⏰ Sorgu süresi bitti! Oylama zamanı!');
+        }
+      }, 1000);
+    }
+
+    function revealSpyOutcome() {
+      SFX.fanfare();
+      const box = document.getElementById('spy-revealed-answer');
+      box.classList.remove('hidden');
+      box.innerHTML = `<strong>🕵️ Köstebek:</strong> ${spyIndex + 1}. Oyuncu idi!<br><strong>📍 Gizli Mekan:</strong> ${escapeHtml(spyLocation)}`;
+    }
+
+    function resetSpyGame() {
+      SFX.click();
+      if (spyTimerInt) clearInterval(spyTimerInt);
+      document.getElementById('spy-discuss-panel').classList.add('hidden');
+      document.getElementById('spy-pass-panel').classList.add('hidden');
+      document.getElementById('spy-setup-panel').classList.remove('hidden');
+    }
+
+    /* ==========================================================================
+       14. MODÜL 10: ŞARKIYI TAMAMLA & MIRILDAN
+       ========================================================================== */
+    let songMode = 'lyrics';
+    let songPool = [];
+    let currentSong = null;
+
+    function setSongMode(mode) {
+      songMode = mode;
+      document.getElementById('tab-song-lyrics').classList.toggle('active', mode === 'lyrics');
+      document.getElementById('tab-song-hum').classList.toggle('active', mode === 'hum');
+      nextSongCard(true);
+    }
+
+    function nextSongCard(playSound = true) {
+      if (songPool.length === 0) songPool = [...SONG_CARDS].sort(() => Math.random() - 0.5);
+      currentSong = songPool.pop();
+
+      const badge = document.getElementById('song-mode-badge');
+      const artist = document.getElementById('song-artist');
+      const prompt = document.getElementById('song-prompt');
+      const ansBox = document.getElementById('song-answer-box');
+      ansBox.classList.add('hidden');
+
+      if (songMode === 'lyrics') {
+        badge.textContent = '📝 Sözleri Tamamla Modu';
+        artist.textContent = `Sanatçı: ${currentSong.artist}`;
+        prompt.textContent = `"${currentSong.prompt}"`;
+        ansBox.textContent = `Devamı: "${currentSong.answer}" (${currentSong.title})`;
+      } else {
+        badge.textContent = '🎶 Mırıldanarak Anlat (Söz Söylemek Yasak!)';
+        artist.textContent = 'Sadece anlatıcı görsün ve La-La-La diyerek mırıldansın!';
+        prompt.textContent = `${currentSong.artist} - ${currentSong.title}`;
+        ansBox.textContent = `İpucu Sözler: "${currentSong.prompt}"`;
+      }
+      if (playSound) SFX.pop();
+    }
+
+    function toggleSongAnswer() {
+      SFX.click();
+      document.getElementById('song-answer-box').classList.toggle('hidden');
+    }
+
+    /* ==========================================================================
+       15. MODÜL 11: BEN KİMİM? (ALNINA KOY)
+       ========================================================================== */
+    let headsupCat = 'unlu';
+    let headsupPool = [];
+    let headsupScore = 0;
+    let headsupSeconds = 60;
+    let headsupTimerInt = null;
+
+    function setHeadsupCategory(cat, btn) {
+      headsupCat = cat;
+      document.querySelectorAll('#headsup-cats .tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      SFX.click();
+    }
+
+    function startHeadsupRound() {
+      headsupPool = [...HEADSUP_DATA[headsupCat]].sort(() => Math.random() - 0.5);
+      headsupScore = 0;
+      headsupSeconds = 60;
+
+      document.getElementById('headsup-setup').classList.add('hidden');
+      document.getElementById('headsup-summary').classList.add('hidden');
+      document.getElementById('headsup-play').classList.remove('hidden');
+      document.getElementById('headsup-score-badge').textContent = 'Doğru Sayısı: 0';
+      document.getElementById('headsup-timer').textContent = '⏱️ 60 sn';
+
+      nextHeadsupWord();
+      SFX.success();
+
+      if (headsupTimerInt) clearInterval(headsupTimerInt);
+      headsupTimerInt = setInterval(() => {
+        headsupSeconds--;
+        document.getElementById('headsup-timer').textContent = `⏱️ ${headsupSeconds} sn`;
+        if (headsupSeconds <= 5 && headsupSeconds > 0) SFX.tick();
+        if (headsupSeconds <= 0) {
+          endHeadsupRound();
+        }
+      }, 1000);
+    }
+
+    function nextHeadsupWord() {
+      if (headsupPool.length === 0) {
+        headsupPool = [...HEADSUP_DATA[headsupCat]].sort(() => Math.random() - 0.5);
+      }
+      document.getElementById('headsup-word').textContent = headsupPool.pop();
+    }
+
+    function handleHeadsupAction(isCorrect) {
+      if (isCorrect) {
+        headsupScore++;
+        document.getElementById('headsup-score-badge').textContent = `Doğru Sayısı: ${headsupScore}`;
+        SFX.success();
+      } else {
+        SFX.click();
+      }
+      nextHeadsupWord();
+    }
+
+    function endHeadsupRound() {
+      clearInterval(headsupTimerInt);
+      headsupTimerInt = null;
+      SFX.buzzer();
+      document.getElementById('headsup-play').classList.add('hidden');
+      document.getElementById('headsup-summary').classList.remove('hidden');
+      const totalPts = headsupScore * 2;
+      document.getElementById('headsup-summary-text').textContent =
+        `Harika! ${headsupScore} doğru tahmin ile toplam +${totalPts} puan kazandınız!`;
+    }
+
+    function awardHeadsupPoints(teamId, teamName) {
+      const pts = headsupScore * 2;
+      if (pts > 0) {
+        updateTeamScore(teamId, pts);
+        showToast(`${teamName} +${pts} puan kazandı! 🎉`);
+      } else {
+        showToast('Bu turda 0 puan toplandı.');
+      }
+      resetHeadsupToSetup();
+    }
+
+    function resetHeadsupToSetup() {
+      SFX.click();
+      document.getElementById('headsup-summary').classList.add('hidden');
+      document.getElementById('headsup-setup').classList.remove('hidden');
+    }
+
+    /* ==========================================================================
+       16. MODÜL 12: ÇARKIFELEK KELİME OYUNU
+       ========================================================================== */
+    const TR_ALPHABET = ['A','B','C','Ç','D','E','F','G','Ğ','H','I','İ','J','K','L','M','N','O','Ö','P','R','S','Ş','T','U','Ü','V','Y','Z'];
+    const TR_VOWELS = ['A','E','I','İ','O','Ö','U','Ü'];
+
+    let wheelAngle = 0;
+    let isWheelSpinning = false;
+    let wofPool = [];
+    let wofCurrentPhrase = '';
+    let wofCurrentCategory = '';
+    let wofRevealedLetters = new Set();
+    let wofUsedLetters = new Set();
+    let wofCanPickConsonant = false;
+    let wofCurrentSpinValue = 0;
+    let wofTurnBank = 0;
+    let wofSolved = false;
+
+    function initWofRound(playSound = true) {
+      if (playSound) SFX.click();
+      if (wofPool.length === 0) {
+        wofPool = [...WOF_PUZZLES].sort(() => Math.random() - 0.5);
+      }
+      const item = wofPool.pop();
+      wofCurrentPhrase = item.phrase.toLocaleUpperCase('tr-TR');
+      wofCurrentCategory = item.category;
+      wofRevealedLetters = new Set();
+      wofUsedLetters = new Set();
+      wofCanPickConsonant = false;
+      wofCurrentSpinValue = 0;
+      wofTurnBank = 0;
+      wofSolved = false;
+
+      document.getElementById('wof-category').textContent = `📌 ${wofCurrentCategory}`;
+      document.getElementById('wof-guess-input').value = '';
+      updateWofBankUI();
+      setWofStatus('Sıradaki takım çarkı çevirsin! 🎡');
+      renderWofBoard();
+      renderWofKeyboard();
+      drawFortuneWheel();
+    }
+
+    function updateWofBankUI() {
+      document.getElementById('wof-turn-bank').textContent = `Tur Kasası: ${wofTurnBank} Puan`;
+    }
+
+    function setWofStatus(msg) {
+      document.getElementById('wof-status-msg').textContent = msg;
+    }
+
+    function renderWofBoard() {
+      const board = document.getElementById('wof-puzzle-board');
+      board.innerHTML = '';
+      const words = wofCurrentPhrase.split(' ');
+      words.forEach(word => {
+        const wordDiv = document.createElement('div');
+        wordDiv.className = 'wof-word';
+        for (const ch of word) {
+          const tile = document.createElement('div');
+          const isLetter = TR_ALPHABET.includes(ch);
+          const isShown = !isLetter || wofSolved || wofRevealedLetters.has(ch);
+          tile.className = 'wof-tile' + (isShown ? ' revealed' : '');
+          tile.textContent = isShown ? ch : '';
+          wordDiv.appendChild(tile);
+        }
+        board.appendChild(wordDiv);
+      });
+    }
+
+    function renderWofKeyboard() {
+      const kb = document.getElementById('wof-keyboard');
+      kb.innerHTML = '';
+      TR_ALPHABET.forEach(letter => {
+        const isVowel = TR_VOWELS.includes(letter);
+        const btn = document.createElement('button');
+        btn.className = 'wof-key' + (isVowel ? ' vowel' : '');
+        btn.textContent = letter;
+
+        if (wofSolved || wofUsedLetters.has(letter)) {
+          btn.disabled = true;
+        } else if (isVowel) {
+          btn.disabled = wofTurnBank < 15;
+          btn.title = 'Sesli harf satın al (-15 Kasa Puanı)';
+        } else {
+          btn.disabled = !wofCanPickConsonant;
+        }
+
+        btn.onclick = () => handleWofLetterPick(letter);
+        kb.appendChild(btn);
+      });
+    }
+
+    function advanceWofTeam() {
+      const sel = document.getElementById('wheel-team-select');
+      if (!sel || teams.length <= 1) return;
+      const idx = teams.findIndex(t => t.id === sel.value);
+      if (idx !== -1) {
+        sel.value = teams[(idx + 1) % teams.length].id;
+      }
+    }
+
+    function drawFortuneWheel() {
+      const canvas = document.getElementById('wheel-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const radius = cx - 4;
+      const sliceAngle = (2 * Math.PI) / WHEEL_SLICES.length;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      WHEEL_SLICES.forEach((slice, i) => {
+        const start = i * sliceAngle - Math.PI / 2;
+        const end = start + sliceAngle;
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radius, start, end);
+        ctx.closePath();
+        ctx.fillStyle = slice.color;
+        ctx.fill();
+        ctx.strokeStyle = '#ffd166';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(start + sliceAngle / 2);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#fffcf2';
+        ctx.font = 'bold 13px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(slice.label, radius - 14, 5);
+        ctx.restore();
+      });
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, 22, 0, 2 * Math.PI);
+      ctx.fillStyle = '#f5b700';
+      ctx.fill();
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    }
+
+    function spinFortuneWheel() {
+      if (isWheelSpinning || wofSolved) return;
+      if (wofCanPickConsonant) {
+        showToast('Önce klavyeden bir ünsüz harf seçin!');
+        return;
+      }
+
+      isWheelSpinning = true;
+      SFX.click();
+
+      const btn = document.getElementById('btn-spin-wheel');
+      btn.disabled = true;
+      setWofStatus('🎡 Çark dönüyor...');
+
+      const extraSpins = 5 + Math.floor(Math.random() * 4);
+      const randomDeg = Math.floor(Math.random() * 360);
+      wheelAngle += extraSpins * 360 + randomDeg;
+
+      const canvas = document.getElementById('wheel-canvas');
+      canvas.style.transform = `rotate(${wheelAngle}deg)`;
+
+      let ticks = 0;
+      const tickInt = setInterval(() => {
+        ticks++;
+        SFX.tick();
+        if (ticks > 15) clearInterval(tickInt);
+      }, 220);
+
+      setTimeout(() => {
+        isWheelSpinning = false;
+        btn.disabled = false;
+
+        const normalizedDeg = (360 - (wheelAngle % 360)) % 360;
+        const sliceDeg = 360 / WHEEL_SLICES.length;
+        const winningIdx = Math.floor(normalizedDeg / sliceDeg) % WHEEL_SLICES.length;
+        const slice = WHEEL_SLICES[winningIdx];
+
+        if (slice.type === 'bankrupt') {
+          SFX.buzzer();
+          wofTurnBank = 0;
+          wofCanPickConsonant = false;
+          updateWofBankUI();
+          advanceWofTeam();
+          setWofStatus('💥 İFLAS! Tur kasası sıfırlandı, sıra diğer takıma geçti.');
+        } else if (slice.type === 'pass') {
+          SFX.buzzer();
+          wofCanPickConsonant = false;
+          advanceWofTeam();
+          setWofStatus('⏭️ PAS! Sıra diğer takıma geçti.');
+        } else {
+          SFX.pop();
+          wofCurrentSpinValue = slice.value;
+          wofCanPickConsonant = true;
+          setWofStatus(`✨ ${slice.value} PUAN geldi! Şimdi bir ünsüz harf seçin.`);
+        }
+        renderWofKeyboard();
+      }, 4050);
+    }
+
+    function handleWofLetterPick(letter) {
+      if (wofSolved || wofUsedLetters.has(letter)) return;
+      const isVowel = TR_VOWELS.includes(letter);
+
+      if (isVowel) {
+        if (wofTurnBank < 15) {
+          showToast('Sesli harf almak için kasada en az 15 puan olmalı!');
+          return;
+        }
+        wofTurnBank -= 15;
+        updateWofBankUI();
+      } else {
+        if (!wofCanPickConsonant) return;
+        wofCanPickConsonant = false;
+      }
+
+      wofUsedLetters.add(letter);
+      const matches = [...wofCurrentPhrase].filter(ch => ch === letter).length;
+
+      if (matches > 0) {
+        SFX.success();
+        wofRevealedLetters.add(letter);
+        if (!isVowel) {
+          const earned = matches * wofCurrentSpinValue;
+          wofTurnBank += earned;
+          updateWofBankUI();
+          setWofStatus(`✅ Süper! ${matches} adet "${letter}" var (+${earned} Puan). Tekrar çevirebilir veya tahmin edebilirsiniz!`);
+        } else {
+          setWofStatus(`✅ ${matches} adet "${letter}" açıldı! Çarkı çevirebilir veya tahmin edebilirsiniz.`);
+        }
+        renderWofBoard();
+        checkWofAutoComplete();
+      } else {
+        SFX.buzzer();
+        advanceWofTeam();
+        setWofStatus(`❌ Maalesef "${letter}" harfi yok! Sıra diğer takıma geçti.`);
+      }
+      renderWofKeyboard();
+    }
+
+    function checkWofAutoComplete() {
+      const allRevealed = [...wofCurrentPhrase].every(ch => !TR_ALPHABET.includes(ch) || wofRevealedLetters.has(ch));
+      if (allRevealed && !wofSolved) {
+        completeWofPuzzle(false);
+      }
+    }
+
+    function submitWofFullGuess() {
+      if (wofSolved) return;
+      const input = document.getElementById('wof-guess-input');
+      const guess = input.value.trim().toLocaleUpperCase('tr-TR');
+      if (!guess) return;
+
+      if (guess === wofCurrentPhrase) {
+        completeWofPuzzle(true);
+      } else {
+        SFX.buzzer();
+        wofCanPickConsonant = false;
+        advanceWofTeam();
+        renderWofKeyboard();
+        setWofStatus('❌ Tahmin yanlış! Sıra diğer takıma geçti.');
+      }
+    }
+
+    function completeWofPuzzle(withBonus) {
+      wofSolved = true;
+      wofCanPickConsonant = false;
+      renderWofBoard();
+      renderWofKeyboard();
+      SFX.fanfare();
+      launchConfetti();
+
+      const totalEarned = wofTurnBank + (withBonus ? 25 : 0);
+      const teamId = document.getElementById('wheel-team-select').value;
+      const team = teams.find(t => t.id === teamId);
+      if (team && totalEarned > 0) {
+        updateTeamScore(team.id, totalEarned);
+      }
+      setWofStatus(`🏆 TEBRİKLER! ${team ? team.name : 'Takım'} bulmacayı çözdü ve +${totalEarned} puan kazandı!`);
+    }
+
+    function revealWofSolution() {
+      SFX.click();
+      wofSolved = true;
+      wofCanPickConsonant = false;
+      renderWofBoard();
+      renderWofKeyboard();
+      setWofStatus(`👁️ Çözüm: ${wofCurrentPhrase}`);
+    }
+
+    /* ==========================================================================
+       17. YARDIMCI EFEKTLER (KAR, KONFETİ, TOAST, GÜVENLİK)
+       ========================================================================== */
+    function initSnowfall() {
+      const container = document.getElementById('snow-container');
+      const flakes = ['❄', '❅', '❆', '•'];
+      for (let i = 0; i < 32; i++) {
+        const span = document.createElement('span');
+        span.className = 'snowflake';
+        span.textContent = flakes[i % flakes.length];
+        span.style.left = Math.random() * 100 + 'vw';
+        span.style.fontSize = (Math.random() * 12 + 10) + 'px';
+        span.style.animationDuration = (Math.random() * 8 + 7) + 's';
+        span.style.animationDelay = (Math.random() * -12) + 's';
+        container.appendChild(span);
+      }
+    }
+
+    function launchConfetti() {
+      const colors = ['#f5b700', '#ef233c', '#2ec4b6', '#ffffff', '#ffd166'];
+      for (let i = 0; i < 45; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.top = '-12px';
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        piece.style.animationDuration = (Math.random() * 1.5 + 1.8) + 's';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 3200);
+      }
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      box.textContent = msg;
+      box.classList.add('show');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => box.classList.remove('show'), 2800);
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    /* Başlangıç Kurulumu */
+    window.addEventListener('DOMContentLoaded', () => {
+      registerPwaManifest();
+      initSnowfall();
+      renderScoreboard();
+      syncTeamSelectors();
+      initTombalaBoard();
+      nextCharadesCard();
+      nextMostLikely();
+      initQuiz();
+      renderWishes();
+      initDrawCanvas();
+      nextSongCard(false);
+      updateNewYearCountdown();
+      setInterval(updateNewYearCountdown, 1000);
+      window.addEventListener('resize', resizeDrawCanvas);
+    });
+  </script>
+</body>
+</html>
