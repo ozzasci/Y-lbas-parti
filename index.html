@@ -2402,11 +2402,11 @@
             <span class="live-badge"><span class="live-dot"></span> CANLI YAYIN</span>
             <div>
               <h2 style="color:#fff;">Kim Yılbaşı Milyoneri Olmak İster?</h2>
-              <span style="color:#bae6fd; font-size:0.85rem;">120 Soruluk Tekrarsız Maraton Havuzu • Müzik & Sahne Videolu Yarışma</span>
+              <span style="color:#bae6fd; font-size:0.85rem;">250 Soruluk Tekrarsız Maraton Havuzu • Müzik & Sahne Videolu Yarışma</span>
             </div>
           </div>
           <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-            <span class="badge-info" id="mil-pool-status" title="Her yeni yarışmada farklı sorular seçilir">📚 Kalan Yeni Soru: 120/120</span>
+            <span class="badge-info" id="mil-pool-status" title="Her yeni yarışmada farklı sorular seçilir">📚 Kalan Yeni Soru: 250/250</span>
             <button id="btn-mil-ai" class="btn btn-gold btn-sm" onclick="generateAiMillionaireQuestions()">
               🤖 AI Güncel Soru Üret
             </button>
@@ -2418,240 +2418,478 @@
         <div id="mil-setup-panel" style="max-width:600px; margin:16px auto; text-align:center;">
           <h3 style="color:var(--gold-light); font-size:1.4rem; margin-bottom:6px;">Yarışmacı Koltuğuna Kim Oturuyor?</h3>
           <p style="color:#cbd5e1; font-size:0.9rem; margin-bottom:12px;">
-            Maraton zorluk seviyesinde hazırlanan 120 soruluk havuzdan her yarışmada daha önce sorulmamış 12 yeni soru gelir!
+            Maraton zorluk seviyesinde hazırlanan 250 soruluk Genel Kültür ve Tarih havuzundan her yarışmada daha önce sorulmamış 12 yeni soru gelir!
           </p>
 
-          <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
-            <select id="mil-team-select" class="festive-input" style="width:auto;"></select>
-            <input type="text" id="mil-player-name" class="festive-input" style="max-width:210px;" placeholder="Yarışmacı Adı (İsteğe bağlı)" maxlength="22" />
-            <span class="badge-info" style="display:inline-flex; align-items:center; padding:8px 14px;">
-              ⏱️ 1-7. Soru: 30sn | 8-12. Soru: 3dk + 60sn
-            </span>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
+            <div>
+              <label style="font-size:0.8rem; color:#bae6fd; display:block; margin-bottom:4px;">Yarışacak Takım:</label>
+              <select id="mil-team-select" class="festive-input"></select>
+            </div>
+            <div>
+              <label style="font-size:0.8rem; color:#bae6fd; display:block; margin-bottom:4px;">Yarışmacı Adı:</label>
+              <input type="text" id="mil-player-name" class="festive-input" placeholder="Örn: Oğuz" maxlength="24" />
+            </div>
           </div>
 
-          <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
-            <label class="photo-upload-badge" style="padding:7px 14px; font-size:0.82rem;">
-              📸 Sunucu Fotoğrafı Yükle
-              <input type="file" accept="image/*" class="hidden" onchange="handleMilPhotoUpload(event, 'host')" />
-            </label>
-            <label class="photo-upload-badge" style="padding:7px 14px; font-size:0.82rem;">
-              🤳 Yarışmacı Fotoğrafı Yükle
-              <input type="file" accept="image/*" class="hidden" onchange="handleMilPhotoUpload(event, 'player')" />
-            </label>
+          <div style="margin-bottom:10px;">
+            <span style="font-size:0.82rem; color:#bae6fd; display:block; margin-bottom:6px;">Yarışmacı Avatarı Seçin veya Gerçek Fotoğraf Yükleyin:</span>
+            <div class="avatar-picker-row" id="mil-avatar-picker">
+              <button type="button" class="avatar-choice selected" onclick="selectMilAvatar('🧑‍💼', this)">🧑‍💼</button>
+              <button type="button" class="avatar-choice" onclick="selectMilAvatar('👩‍🎤', this)">👩‍🎤</button>
+              <button type="button" class="avatar-choice" onclick="selectMilAvatar('🧙‍♂️', this)">🧙‍♂️</button>
+              <button type="button" class="avatar-choice" onclick="selectMilAvatar('🦸‍♀️', this)">🦸‍♀️</button>
+              <button type="button" class="avatar-choice" onclick="selectMilAvatar('🎅', this)">🎅</button>
+              <button type="button" class="avatar-choice" onclick="selectMilAvatar('🦊', this)">🦊</button>
+              <button type="button" class="avatar-choice" onclick="selectMilAvatar('🤖', this)">🤖</button>
+              <button type="button" class="avatar-choice" onclick="selectMilAvatar('👑', this)">👑</button>
+            </div>
+            <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:8px;">
+              <label class="photo-upload-badge">
+                📸 Sunucu Fotoğrafı Seç
+                <input type="file" accept="image/*" class="hidden" onchange="handleMilPhotoUpload(event, 'host')" />
+              </label>
+              <label class="photo-upload-badge">
+                🤳 Yarışmacı Fotoğrafı Seç
+                <input type="file" accept="image/*" class="hidden" onchange="handleMilPhotoUpload(event, 'player')" />
+              </label>
+            </div>
           </div>
 
-          <div style="font-size:0.85rem; color:#bae6fd;">Veya Hazır Sahne Avatarını Seç:</div>
-          <div class="avatar-picker-row" id="mil-avatar-picker">
-            <button class="avatar-choice selected" onclick="selectMilAvatar('🧑‍💼', this)">🧑‍💼</button>
-            <button class="avatar-choice" onclick="selectMilAvatar('👩‍🎤', this)">👩‍🎤</button>
-            <button class="avatar-choice" onclick="selectMilAvatar('🧙‍♂️', this)">🧙‍♂️</button>
-            <button class="avatar-choice" onclick="selectMilAvatar('🦸‍♀️', this)">🦸‍♀️</button>
-            <button class="avatar-choice" onclick="selectMilAvatar('🎅', this)">🎅</button>
-            <button class="avatar-choice" onclick="selectMilAvatar('🦊', this)">🦊</button>
-            <button class="avatar-choice" onclick="selectMilAvatar('🤖', this)">🤖</button>
-            <button class="avatar-choice" onclick="selectMilAvatar('👑', this)">👑</button>
-          </div>
-
-          <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:10px;">
-            <button class="btn btn-pine" onclick="playMillionaireIntroTheme()">
-              🎺 Giriş Müziğini Çal
-            </button>
-            <button class="btn btn-gold btn-lg" onclick="startMillionaireShow()">
-              🎬 CANLI YAYINI BAŞLAT
-            </button>
-            <button class="btn btn-pine btn-sm" onclick="resetMillionaireUsedHistory()" title="Çözülen soru geçmişini sıfırla">
-              ↺ Havuzu Sıfırla
-            </button>
+          <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:16px;">
+            <button class="btn btn-pine" onclick="playMillionaireIntroTheme()">🎺 Giriş Müziğini Çal</button>
+            <button class="btn btn-gold btn-lg" onclick="startMillionaireShow()">🎬 Canlı Yayını Başlat!</button>
+            <button class="btn btn-pine btn-sm" onclick="resetMillionaireUsedHistory()" title="Çözülen soru geçmişini sıfırla">↺ Havuzu Sıfırla</button>
           </div>
         </div>
 
-        <!-- Aktif Stüdyo Sahnesi -->
+        <!-- Canlı Yayın Oyun Ekranı -->
         <div id="mil-play-panel" class="hidden">
-          <div class="joker-bar">
-            <div id="mil-heartbeat-box" class="heartbeat-badge">
+          <div class="flex-between" style="margin-bottom:10px;">
+            <span class="badge-info" id="mil-current-prize-label">Garanti Ödül: 0 Puan</span>
+            <div class="heartbeat-badge" id="mil-heartbeat-box">
               <span class="heartbeat-icon">💓</span>
               <span id="mil-timer-text">30 sn</span>
             </div>
-            <button id="joker-5050" class="joker-btn" onclick="useMilJoker('5050')">🌓 50:50 Yarı Yarıya</button>
-            <button id="joker-audience" class="joker-btn" onclick="useMilJoker('audience')">📊 Seyirciye Sor</button>
-            <button id="joker-phone" class="joker-btn" onclick="useMilJoker('phone')">📞 Telefon Jokeri</button>
-            <button class="btn btn-crimson btn-sm" onclick="walkAwayMillionaire()">💰 Ödülle Çekil</button>
+            <button class="btn btn-crimson btn-sm" onclick="walkAwayMillionaire()">💰 Çekil & Puanı Al</button>
           </div>
 
           <div class="studio-arena">
-            <div class="studio-seat speaking" id="mil-host-seat">
-              <div class="avatar-circle" id="mil-host-avatar" style="background:radial-gradient(circle at 30% 30%, #f5b700, #991b1b);">🎙️</div>
-              <div style="font-weight:800; color:var(--gold-light); font-size:0.95rem;">Sunucu Kenan</div>
-              <label class="photo-upload-badge" title="Sunucu fotoğrafını değiştir">
-                📷 Fotoğraf Değiştir
+            <!-- Sol Koltuk: Sunucu -->
+            <div class="studio-seat speaking">
+              <div class="avatar-circle" id="mil-host-avatar">🎙️</div>
+              <div style="font-weight:800; color:var(--gold-light);">Sunucu Kenan</div>
+              <label class="photo-upload-badge" style="margin-top:4px;">
+                📸 Fotoğraf Değiştir
                 <input type="file" accept="image/*" class="hidden" onchange="handleMilPhotoUpload(event, 'host')" />
               </label>
-              <div class="host-speech-bubble" id="mil-host-speech">
-                "Hoş geldiniz! Büyük ödüle giden 12 soruluk maraton başlıyor!"
-              </div>
+              <div class="host-speech-bubble" id="mil-host-speech">"Hoş geldiniz! Hazırsanız ilk sorumuzla başlayalım."</div>
             </div>
 
+            <!-- Orta: 12 Basamaklı Ödül Merdiveni -->
             <div class="money-ladder" id="mil-money-ladder"></div>
 
-            <div class="studio-seat" id="mil-player-seat">
+            <!-- Sağ Koltuk: Yarışmacı -->
+            <div class="studio-seat">
               <div class="avatar-circle" id="mil-contestant-avatar">🧑‍💼</div>
-              <div style="font-weight:800; color:#38bdf8; font-size:0.95rem;" id="mil-contestant-label">Yarışmacı</div>
-              <label class="photo-upload-badge" title="Yarışmacı fotoğrafını değiştir">
-                📷 Fotoğraf Değiştir
+              <div style="font-weight:800; color:#38bdf8;" id="mil-contestant-label">Yarışmacı</div>
+              <label class="photo-upload-badge" style="margin-top:4px;">
+                🤳 Fotoğraf Değiştir
                 <input type="file" accept="image/*" class="hidden" onchange="handleMilPhotoUpload(event, 'player')" />
               </label>
-              <div style="font-size:0.78rem; color:var(--gold-light); margin-top:4px;" id="mil-current-prize-label">Garanti: 0 Puan</div>
-              <div class="host-speech-bubble" id="mil-contestant-speech">
-                "Hazırım, soruyu görelim!"
-              </div>
+              <div class="host-speech-bubble" id="mil-contestant-speech">"Hazırım, heyecanlıyım!"</div>
             </div>
           </div>
 
+          <!-- 3 Klasik Joker -->
+          <div class="joker-bar">
+            <button id="joker-5050" class="joker-btn" onclick="useMilJoker('5050')">🌓 50:50 Yarı Yarıya</button>
+            <button id="joker-audience" class="joker-btn" onclick="useMilJoker('audience')">👥 Seyirciye Sor</button>
+            <button id="joker-phone" class="joker-btn" onclick="useMilJoker('phone')">📞 Telefon Jokeri</button>
+          </div>
+
+          <!-- Medya Alanı (Müzik veya Canlı Sahne Videosu) -->
           <div id="mil-media-container" class="millionaire-media-box hidden">
             <canvas id="mil-video-canvas" width="520" height="150" class="hidden"></canvas>
             <div id="mil-audio-panel" class="hidden" style="padding:12px; text-align:center;">
-              <div style="font-size:0.85rem; color:#38bdf8; margin-bottom:6px;" id="mil-audio-hint">🎵 Müzik Sorusu: Dinleyin ve sanatçıyı/şarkıyı bulun!</div>
               <button id="btn-mil-play-audio" class="btn btn-success btn-sm" onclick="playMillionaireAudio()">
                 🎧 Şarkı Kesitini Dinle (10 sn)
               </button>
             </div>
           </div>
 
+          <!-- Soru ve Şıklar -->
           <div class="mil-question-box" id="mil-question-text">Soru yükleniyor...</div>
           <div class="mil-options-grid" id="mil-options-grid"></div>
         </div>
 
-        <div id="mil-end-panel" class="hidden" style="text-align:center; padding:24px 12px;">
-          <div style="font-size:3.5rem; margin-bottom:8px;">🏆</div>
-          <h3 id="mil-end-title" style="font-size:1.8rem; color:var(--gold-light); margin-bottom:8px;">Tebrikler!</h3>
-          <p id="mil-end-desc" style="font-size:1.1rem; color:#e2e8f0; margin-bottom:18px;"></p>
+        <!-- Yarışma Sonu Ekranı -->
+        <div id="mil-end-panel" class="hidden" style="text-align:center; padding:24px 10px;">
+          <h3 id="mil-end-title" style="font-size:1.8rem; color:var(--gold-light); margin-bottom:8px;">🎉 Tebrikler!</h3>
+          <p id="mil-end-desc" style="font-size:1.15rem; margin-bottom:18px;"></p>
           <button class="btn btn-gold btn-lg" onclick="resetMillionaireToSetup()">🔄 Yeni Yarışmacı Al</button>
         </div>
       </div>
     </section>
 
-    <!-- Alt Telif Hakkı & Künye Bilgisi -->
-    <footer style="margin-top:36px; padding-top:18px; border-top:1px solid rgba(245,183,0,0.22); text-align:center; color:var(--text-muted); font-size:0.85rem;">
-      <div>🎄 <strong>Yılbaşı Parti Paketi 2027</strong> — Aile Boyu İnteraktif Eğlence Merkezi</div>
-      <div style="margin-top:4px; opacity:0.8;">© 2026-2027 Tüm Hakları Saklıdır • MIT Lisansı ile Açık Kaynak Paylaşıma Uygundur</div>
+    <!-- Alt Telif Hakkı Bilgisi -->
+    <footer style="text-align:center; margin-top:36px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.1); color:var(--text-muted); font-size:0.82rem;">
+      <div>🎄 <strong>Yılbaşı Parti Paketi 2027</strong> · Aile Boyu Eğlence & Yarışma Merkezi</div>
+      <div style="margin-top:4px; opacity:0.8;">© 2026–2027 Tüm Hakları Saklıdır · MIT Açık Kaynak Lisansı</div>
     </footer>
   </div>
 
-  <!-- Ekrana Yansıtma Yardım Modalı -->
+  <!-- Ekrana Yansıtma Rehberi Modalı -->
   <div class="modal-backdrop" id="cast-modal">
     <div class="modal-box">
       <div class="flex-between" style="margin-bottom:12px;">
-        <h3 style="color:var(--gold-light); font-size:1.3rem;">📡 TV & Büyük Ekrana Yansıt</h3>
+        <h3 style="color:var(--gold-light); font-size:1.3rem;">📡 Televizyona / Büyük Ekrana Yansıtma</h3>
         <button class="btn btn-pine btn-sm" onclick="closeCastModal()">✕</button>
       </div>
-      <p style="font-size:0.92rem; color:var(--cream); margin-bottom:12px;">
-        Uygulama otomatik olarak <strong>Tam Ekran TV Modu</strong>'na geçirildi! Kablosuz olarak televizyona aktarmak için cihazınıza göre şu adımı izleyin:
+      <p style="font-size:0.92rem; color:var(--text-muted); margin-bottom:14px;">
+        <strong>📺 TV Büyük Ekran Modu</strong> ve <strong>Tam Ekran</strong> görünümü etkinleştirildi! Görüntüyü televizyonunuza aktarmak için cihazınıza uygun adımı kullanın:
       </p>
-      <div style="background:rgba(9,21,18,0.85); border:1px solid var(--border-gold); border-radius:12px; padding:12px; font-size:0.86rem; color:var(--text-muted); display:flex; flex-direction:column; gap:8px; margin-bottom:16px;">
-        <div>🖥️ <strong>Bilgisayar (Chrome / Edge):</strong> Sağ üstteki <code>⋮</code> menüsünden <strong>Yayınla (Cast)</strong> seçeneğine tıklayıp TV'nizi seçin.</div>
-        <div>📱 <strong>Android Telefon:</strong> Üst bildirim panelini aşağı çekip <strong>Smart View / Ekran Yansıtma</strong> butonuna dokunun.</div>
-        <div>🍎 <strong>iPhone / iPad:</strong> Denetim Merkezi'nden <strong>Ekran Yansıtma (AirPlay)</strong> simgesine dokunun.</div>
-      </div>
+      <ul style="list-style:none; display:flex; flex-direction:column; gap:10px; font-size:0.9rem; margin-bottom:18px;">
+        <li style="background:rgba(255,255,255,0.07); padding:10px 12px; border-radius:10px;">
+          <strong>💻 Bilgisayar (Chrome / Edge):</strong> Sağ üstteki <em>Üç Nokta (⋮) → Kaydet ve Paylaş → Yayınla (Cast)</em> seçeneğinden TV'nizi seçin.
+        </li>
+        <li style="background:rgba(255,255,255,0.07); padding:10px 12px; border-radius:10px;">
+          <strong>📱 Android Telefon / Tablet:</strong> Üst bildirim panelini aşağı çekip <em>Smart View / Ekran Yansıtma / Yayınla</em> butonuna dokunun.
+        </li>
+        <li style="background:rgba(255,255,255,0.07); padding:10px 12px; border-radius:10px;">
+          <strong>🍎 iPhone / iPad:</strong> Denetim Merkezi'ni açıp <em>Ekran Yansıtma (AirPlay)</em> simgesinden Apple TV veya Smart TV'nizi seçin.
+        </li>
+      </ul>
       <div class="flex-between">
-        <button class="btn btn-pine btn-sm" onclick="exitFullscreenCast()">Tam Ekrandan Çık</button>
-        <button class="btn btn-gold btn-sm" onclick="closeCastModal()">Anladım, Başlayalım! 🎉</button>
+        <button class="btn btn-crimson btn-sm" onclick="exitFullscreenCast()">Tam Ekrandan Çık</button>
+        <button class="btn btn-gold" onclick="closeCastModal()">Anladım, Oyuna Dön</button>
       </div>
     </div>
   </div>
 
-  <!-- Takım / Oyuncu Düzenleme Modalı -->
+  <!-- Takım & Oyuncu Yönetimi Modalı -->
   <div class="modal-backdrop" id="team-modal">
     <div class="modal-box">
       <div class="flex-between" style="margin-bottom:14px;">
         <h3 style="color:var(--gold-light); font-size:1.35rem;">🏆 Takımlar & Oyuncular</h3>
         <button class="btn btn-pine btn-sm" onclick="closeTeamModal()">✕</button>
       </div>
-      <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">
-        Aile bireylerini veya yarışma takımlarını ekleyin/düzenleyin. Tüm oyunlarda puanlar buraya işlenir.
+      <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:12px;">
+        Aile bireylerini tek tek ya da takım halinde ekleyin. Tüm oyunlardaki puanlar burada toplanır.
       </p>
-
       <div style="display:flex; gap:8px; margin-bottom:14px;">
-        <input type="text" id="new-team-input" class="festive-input" placeholder="Yeni takım veya kişi adı..." maxlength="24" />
-        <button class="btn btn-gold" onclick="addTeam()">Ekle</button>
+        <input type="text" id="new-team-input" class="festive-input" placeholder="Yeni takım veya oyuncu adı..." maxlength="24" />
+        <button class="btn btn-gold" onclick="addTeam()">+ Ekle</button>
       </div>
-
-      <div id="modal-teams-list" style="display:flex; flex-direction:column; gap:8px; max-height:260px; overflow-y:auto; margin-bottom:16px;"></div>
-
-      <div class="flex-between">
-        <button class="btn btn-pine btn-sm" onclick="setDefaultTeams()">Varsayılan (Takım A & B)</button>
-        <button class="btn btn-success btn-sm" onclick="closeTeamModal()">Tamam</button>
+      <div id="modal-teams-list" style="display:flex; flex-direction:column; gap:8px; max-height:260px; overflow-y:auto;"></div>
+      <div style="margin-top:16px; text-align:right;">
+        <button class="btn btn-pine btn-sm" onclick="setDefaultTeams()">Varsayılan 2 Takıma Dön</button>
+        <button class="btn btn-success" onclick="closeTeamModal()">Tamam</button>
       </div>
     </div>
   </div>
 
-  <!-- Bildirim Toast -->
+  <!-- Toast Bildirim Kutusu -->
   <div id="toast-box">Bildirim</div>
 
   <script>
     /* ==========================================================================
-       1. VERİ HAVUZLARI (TÜRKÇE ZENGİN İÇERİK)
+       1. OYUN VERİ HAVUZLARI (TÜRKÇE ZENGİN İÇERİK)
        ========================================================================== */
     const TABU_CARDS = [
-      { word: "YILBAŞI AĞACI", forbidden: ["Çam", "Süs", "Işık", "Hediye", "Kozalak"] },
+      { word: "YILBAŞI AĞACI", forbidden: ["Çam", "Süs", "Işık", "Yeşil", "Hediye"] },
+      { word: "TOMBALA", forbidden: ["Sayı", "Torba", "Çinko", "Kart", "Yılbaşı"] },
       { word: "NOEL BABA", forbidden: ["Sakal", "Kırmızı", "Geyik", "Hediye", "Baca"] },
-      { word: "TOMBALA", forbidden: ["Çinko", "Kart", "Torba", "Sayı", "Yılbaşı"] },
+      { word: "KESTANE", forbidden: ["Soba", "Kebap", "Kış", "Kabuk", "Çizmek"] },
       { word: "HAVAI FİŞEK", forbidden: ["Gökyüzü", "Patlamak", "Işık", "Gece", "Renkli"] },
-      { word: "GERİ SAYIM", forbidden: ["On", "Saat", "Gece Yarısı", "Saniye", "Sıfır"] },
-      { word: "KESTANE", forbidden: ["Soba", "Kış", "Kebap", "Çizmek", "Kabuk"] },
-      { word: "KARDAN ADAM", forbidden: ["Havuç", "Atkı", "Kış", "Soğuk", "Kartopu"] },
-      { word: "MİLLİ PİYANGO", forbidden: ["Bilet", "İkramiye", "Çekiliş", "Amorti", "Para"] },
-      { word: "MANDALİNA", forbidden: ["Turuncu", "Portakal", "Kış", "C Vitamini", "Kabuk"] },
-      { word: "KAR TANESİ", forbidden: ["Beyaz", "Kış", "Gökyüzü", "Soğuk", "Kristal"] },
-      { word: "KOKİNA", forbidden: ["Çiçek", "Kırmızı", "Yılbaşı", "Yeşil", "Diken"] },
-      { word: "SESSİZ SİNEMA", forbidden: ["Anlatmak", "Film", "Konuşmak", "Hareket", "Tahmin"] },
-      { word: "BOZA", forbidden: ["Tarçın", "Leblebi", "Kış", "İçecek", "Vefa"] },
-      { word: "SALEP", forbidden: ["Sıcak", "Tarçın", "Süt", "Kış", "İçecek"] },
-      { word: "KARTOPU", forbidden: ["Savaş", "Yuvarlak", "Beyaz", "Atmak", "Soğuk"] },
-      { word: "HEDİYE PAKETİ", forbidden: ["Kutu", "Kurdele", "Sürpriz", "Açmak", "Vermek"] },
-      { word: "ŞÖMİNE", forbidden: ["Ateş", "Odun", "Isınmak", "Baca", "Ev"] },
-      { word: "TAKVİM", forbidden: ["Gün", "Ay", "Yıl", "Duvar", "Tarih"] },
-      { word: "KONFETİ", forbidden: ["Kağıt", "Renkli", "Patlamak", "Parti", "Kutlama"] },
-      { word: "KIZAK", forbidden: ["Kar", "Kaymak", "Geyik", "Kış", "Dağ"] },
-      { word: "HABABAM SINIFI", forbidden: ["İnek Şaban", "Mahmut Hoca", "Okul", "Kemal Sunal", "Film"] },
-      { word: "KARAGÖZ VE HACİVAT", forbidden: ["Gölge", "Oyun", "Perde", "Ramazan", "Bursa"] },
-      { word: "TÜRK KAHVESİ", forbidden: ["Fincan", "Fal", "Telce", "Köpük", "Cezve"] },
-      { word: "ÇAYDANLIK", forbidden: ["Demlik", "Su", "Kaynamak", "Çay", "Ocak"] },
-      { word: "BAKLAVA", forbidden: ["Fıstık", "Şerbet", "Yufka", "Tatlı", "Antep"] },
-      { word: "MANTI", forbidden: ["Hamur", "Yoğurt", "Sarımsak", "Kayseri", "Kaşık"] },
-      { word: "KAPADOKYA", forbidden: ["Balon", "Peri Bacaları", "Nevşehir", "Turist", "Taş"] },
-      { word: "GALATA KULESİ", forbidden: ["İstanbul", "Hezarfen", "Uçmak", "Karaköy", "Tarihi"] },
-      { word: "ASTRONOT", forbidden: ["Uzay", "Ay", "Roket", "Kıyafet", "Yerçekimi"] },
-      { word: "PUSULA", forbidden: ["Yön", "Kuzey", "İğne", "Harita", "Bulmak"] },
-      { word: "BUKALEMUN", forbidden: ["Renk", "Değiştirmek", "Sürüngen", "Hayvan", "Kertenkele"] },
-      { word: "PENGUEN", forbidden: ["Kutup", "Kuş", "Uçmak", "Siyah", "Beyaz"] },
-      { word: "SİHİRBAZ", forbidden: ["Şapka", "Tavşan", "Numara", "İllüzyon", "Değnek"] },
+      { word: "KARDAN ADAM", forbidden: ["Havuç", "Kış", "Kar", "Atkı", "Soğuk"] },
+      { word: "GERİ SAYIM", forbidden: ["On", "Sıfır", "Saat", "Gece Yarısı", "Saniye"] },
+      { word: "MİLLİ PİYANGO", forbidden: ["Bilet", "Çekiliş", "İkramiye", "Amorti", "Para"] },
+      { word: "KOKİNA", forbidden: ["Çiçek", "Kırmızı", "Yılbaşı", "Diken", "Buket"] },
+      { word: "MANDALİNA", forbidden: ["Turuncu", "Kış", "Meyve", "Portakal", "Kabuk"] },
+      { word: "BOZA", forbidden: ["Leblebi", "Tarçın", "Kış", "İçecek", "Vefa"] },
+      { word: "SALEP", forbidden: ["Tarçın", "Sıcak", "Süt", "Kış", "İçecek"] },
+      { word: "KARAOKE", forbidden: ["Şarkı", "Mikrofon", "Söylemek", "Müzik", "Eğlence"] },
+      { word: "HABABAM SINIFI", forbidden: ["Kemal Sunal", "İnek Şaban", "Mahmut Hoca", "Okul", "Film"] },
+      { word: "TÜRK KAHVESİ", forbidden: ["Fincan", "Fal", "Telce", "Köpük", "Su"] },
+      { word: "MANTI", forbidden: ["Yoğurt", "Sarımsak", "Hamur", "Kayseri", "Kıyma"] },
+      { word: "BAKLAVA", forbidden: ["Antep", "Fıstık", "Şerbet", "Tatlı", "Yufka"] },
+      { word: "ŞÖMİNE", forbidden: ["Ateş", "Odun", "Isınmak", "Baca", "Kış"] },
+      { word: "ELMA ŞEKERİ", forbidden: ["Kırmızı", "Çubuk", "Tatlı", "Lunapark", "Çocuk"] },
+      { word: "PAZARLIK", forbidden: ["Fiyat", "İndirim", "Alışveriş", "Para", "Esnaf"] },
+      { word: "NİNNİ", forbidden: ["Bebek", "Uyumak", "Şarkı", "Anne", "Beşik"] },
       { word: "PİJAMA", forbidden: ["Uyumak", "Gece", "Yatak", "Kıyafet", "Rahat"] },
-      { word: "ALARM", forbidden: ["Saat", "Sabah", "Uyanmak", "Ses", "Ertelemek"] },
-      { word: "ŞEMSİYE", forbidden: ["Yağmur", "Islanmak", "Açmak", "Rüzgar", "Su"] },
-      { word: "KUMBARA", forbidden: ["Para", "Biriktirmek", "Bozuk", "Kırmak", "Kutu"] },
-      { word: "DÜRBÜN", forbidden: ["Uzak", "Bakmak", "Göz", "Yakınlaştırmak", "Mercek"] },
-      { word: "HAMAK", forbidden: ["Ağaç", "Sallanmak", "Yatmak", "Yaz", "İp"] },
-      { word: "KARAVAN", forbidden: ["Araba", "Tatil", "Ev", "Yolculuk", "Kamp"] },
-      { word: "TİYATRO", forbidden: ["Sahne", "Oyuncu", "Perde", "Alkış", "Oyun"] },
-      { word: "ORKESTRA", forbidden: ["Müzik", "Şef", "Enstrüman", "Konser", "Keman"] },
-      { word: "MİKROFON", forbidden: ["Ses", "Şarkı", "Konuşmak", "Sahne", "Karaoke"] },
-      { word: "FOTOĞRAF MAKİNESİ", forbidden: ["Çekmek", "Anı", "Poz", "Flaş", "Objektif"] },
-      { word: "BAVUL", forbidden: ["Valiz", "Seyahat", "Kıyafet", "Tatil", "Tekerlek"] },
-      { word: "YASTIK", forbidden: ["Baş", "Yatak", "Uyumak", "Yorgan", "Yumuşak"] },
-      { word: "AYNA", forbidden: ["Bakmak", "Yansıma", "Cam", "Kendini", "Görmek"] },
-      { word: "KİBRİT", forbidden: ["Ateş", "Çakmak", "Kutu", "Yakmak", "Çöp"] },
-      { word: "TERMOS", forbidden: ["Sıcak", "Soğuk", "Çay", "Kahve", "Saklamak"] },
-      { word: "PİKNİK", forbidden: ["Orman", "Mangal", "Çayır", "Sepet", "Hafta Sonu"] },
-      { word: "KARAOKE", forbidden: ["Şarkı", "Mikrofon", "Söylemek", "Müzik", "Sözler"] },
-      { word: "DEFİNE", forbidden: ["Hazine", "Harita", "Altın", "Kazmak", "Sandık"] },
-      { word: "TELESKOP", forbidden: ["Yıldız", "Uzay", "Gezegen", "Bakmak", "Gece"] },
-      { word: "KÖPRÜ", forbidden: ["Boğaz", "Geçmek", "Nehir", "İki Yaka", "Araba"] },
-      { word: "ÇALAR SAAT", forbidden: ["Zil", "Sabah", "Uyanmak", "Zaman", "Komodin"] },
-      { word: "YELKENLİ", forbidden: ["Deniz", "Rüzgar", "Tekne", "Gemi", "Kaptan"] },
-      { word: "MÜZE", forbidden: ["Tarih", "Eser", "Gezmek", "Sanat", "Tablo"] },
-      { word: "BİSİKLET", forbidden: ["Pedal", "İki Teker", "Sürmek", "Gidon", "Kask"] },
-      { word: "DONDURMA", forbidden: ["Külah", "Yaz", "Soğuk", "Maraş", "Yalamak"] },
-      { word: "AKVARYUM", forbidden: ["Balık", "Su", "Cam", "Yüzmek", "Fanus"] }
+      { word: "GÖKKUŞAĞI", forbidden: ["Yağmur", "Güneş", "Renk", "Yedi", "Gökyüzü"] },
+      { word: "PUSULA", forbidden: ["Yön", "Kuzey", "İğne", "Harita", "Kaybolmak"] },
+      { word: "KUMBARA", forbidden: ["Para", "Biriktirmek", "Bozuk", "Domuz", "Banka"] },
+      { word: "TELEFERİK", forbidden: ["Dağ", "Uludağ", "Kablo", "Kayak", "Yüksek"] },
+      { word: "TAVLA", forbidden: ["Zar", "Pul", "Mars", "Kapı", "Oyun"] },
+      { word: "SİMİT", forbidden: ["Susam", "Çay", "Kahvaltı", "Fırın", "Yuvarlak"] },
+      { word: "KÖSTEBEK", forbidden: ["Toprak", "Kazmak", "Kör", "Hayvan", "Tünel"] },
+      { word: "BUKALEMUN", forbidden: ["Renk", "Değiştirmek", "Kertenkele", "Sürüngen", "Gizlenmek"] },
+      { word: "ASTRONOT", forbidden: ["Uzay", "Ay", "Roket", "Kıyafet", "NASA"] },
+      { word: "PERİ BACALARI", forbidden: ["Kapadokya", "Nevşehir", "Balon", "Taş", "Ürgüp"] },
+      { word: "GALATA KULESİ", forbidden: ["İstanbul", "Hezarfen", "Beyoğlu", "Manzara", "Tarihi"] },
+      { word: "KIZ KULESİ", forbidden: ["Üsküdar", "Boğaz", "Deniz", "İstanbul", "Efsane"] },
+      { word: "PAMUKKALE", forbidden: ["Denizli", "Traverten", "Beyaz", "Su", "Termal"] },
+      { word: "DANSÖZ", forbidden: ["Oryantal", "Göbek", "Kıvırmak", "Zil", "Yılbaşı"] },
+      { word: "KAR KÜRESİ", forbidden: ["Sallamak", "Cam", "Hediyelik", "Kış", "İçinde"] },
+      { word: "YASTIK SAVAŞI", forbidden: ["Yatak", "Tüy", "Vurmak", "Oyun", "Eğlence"] },
+      { word: "ÇAYDANLIK", forbidden: ["Demlik", "Su", "Kaynamak", "Ocak", "İnce Belli"] },
+      { word: "İSKAMBİL", forbidden: ["Kağıt", "Kupa", "Maça", "Joker", "Oyun"] }
+    ];
+
+    /* 250 SORULUK MARATON & GERÇEK MİLYONER ZORLUK SEVİYESİ HAVUZU (GENEL KÜLTÜR, GENEL TARİH & AUZEF TARİH) */
+    let MILLIONAIRE_QUESTIONS = [
+      /* ==================== KADEME 1 (1-4. SORULAR: GENEL KÜLTÜR & MÜZİK/VİDEO - 84 SORU) ==================== */
+      { tier: 1, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Semicenk Düşer Aklıma", q: "Dinlediğiniz 'Düşer Aklıma' şarkısıyla son yılların en çok dinlenen Türkçe pop hitlerinden birine imza atan sanatçı kimdir?", options: ["Semicenk", "Mert Demir", "Emir Can İğrek", "Buray"], answer: 0 },
+      { tier: 1, type: "video", scene: "orbit", category: "Video Sahne Sorusu 🎬", q: "Ekrandaki Güneş sistemi animasyonunda kendi ekseni etrafında dönüşünü Güneş etrafındaki dolanma süresinden daha uzun sürede tamamlayan gezegen hangisidir?", options: ["Venüs", "Mars", "Merkür", "Jüpiter"], answer: 0 },
+      { tier: 1, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Zeynep Bastık Lan", q: "Dinlediğiniz 'Lan' şarkısının söz ve müziği hangi sanatçıya aittir?", options: ["Mabel Matiz", "Edis", "Oğuzhan Koç", "Emir Can İğrek"], answer: 0 },
+      { tier: 1, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "KÖFN Bi Tek Ben Anlarım", q: "Dinlediğiniz 'Bi' Tek Ben Anlarım' parçasını seslendiren ve Salman Tin ile Bilge Kağan Etil'den oluşan ikili hangisidir?", options: ["KÖFN", "Madrigal", "Dedublüman", "İkilem"], answer: 0 },
+      { tier: 1, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Simge Aşkın Olayım", q: "Dinlediğiniz 'Aşkın Olayım' şarkısının söz ve müziği hangi sanatçıya aittir?", options: ["Onurr (Onur Özdemir)", "Sezen Aksu", "Ersay Üner", "Mabel Matiz"], answer: 0 },
+      { tier: 1, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Madrigal Seni Dert Etmeler", q: "Dinlediğiniz 'Seni Dert Etmeler' şarkısıyla geniş kitlelere ulaşan Kocaeli çıkışlı müzik grubu hangisidir?", options: ["Madrigal", "Mor ve Ötesi", "Dolu Kadehi Ters Tut", "Pinhani"], answer: 0 },
+      { tier: 1, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Edis Martılar", q: "Dinlediğiniz 'Martılar' şarkısını seslendiren ve Londra doğumlu olan Türk pop yıldızı kimdir?", options: ["Edis", "Murat Boz", "Buray", "Oğuzhan Koç"], answer: 0 },
+      { tier: 1, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Sefo Bilmem Mi", q: "Dinlediğiniz 'Bilmem Mi?' şarkısını seslendiren Samsunlu rap/pop sanatçısı kimdir?", options: ["Sefo", "Çakal", "Lvbel C5", "Blok3"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Denizin dalgasız ve durgun olma hali nasıl tanımlanır?", options: ["Çarşaf gibi", "Süt liman", "Ayna gibi", "Cam gibi"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Yeni belediye olacak bir beldenin nüfusu en az kaç kişi olmalıdır?", options: ["5000", "3000", "7500", "10000"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Hangi yönetmenin 'Karanlık Dünya' isimli filmi, Anadolu'daki ekinleri cılız, köylüleri fakir gösterdiği gerekçesiyle sansürlenmiştir?", options: ["Metin Erksan", "Ömer Lütfi Akad", "Yılmaz Güney", "Atıf Yılmaz"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Ernesto Che Guevara'nın tıp eğitimi aldığı yıllarda, tatil için gittiği Güney Amerika seyahatini konu alan film hangisidir?", options: ["Motosiklet Günlüğü", "İnce Kırmızı Hat", "Che", "Çöl Aslanı"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Üzerinde yalnızca 'G' harfi olan araç plakaları ne tür plakalardır?", options: ["Geçici", "Görevli", "Gümrük", "Genelkurmay"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Müştak Bey'in Kumru Hanım'la evliliğini konu alan, İbrahim Şinâsi'nin tiyatro türündeki eserinin adı nedir?", options: ["Şair Evlenmesi", "Yazar Nişanlanması", "Vatan Yahut Silistre", "Çok Bilen Çok Yanılır"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "NASA'nın 50. yılında, 'Kuzey Yıldızı'na yolladığı 'Across the Universe' adlı şarkı hangi gruba aittir?", options: ["The Beatles", "Pink Floyd", "Queen", "Rolling Stones"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "80'li yıllarda popüler olan, evde film seyretmek için kiralanan video kasetlerin formatının adı neydi?", options: ["Betamax", "16mm", "Blu-ray", "LaserDisc"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Brahms'a ait 5 bölümden oluşan en ünlü orkestra/piyano eseri serisinin adı nedir?", options: ["Macar Dansları", "Slav Dansları", "Dört Mevsim", "Kuğu Gölü"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "İçi kıyma ve cevizli bir harçla hazırlanan, kalın olarak sarılıp dışı galeta unuyla kaplanan börek hangi isimle anılır?", options: ["Avcı", "Bahçıvan", "Paçanga", "Sigara"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "8 adet ipten, uzun tek bir parça ip çıkartabilmek için kaç kez uç uca bağlamanız gerekir?", options: ["7", "6", "8", "9"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Hangisi Melih Cevdet Anday'ın 'Şinanay' adlı şiirinde, ada vapurunda olduğu söylenen seyyar satıcılardan biri değildir?", options: ["Mısırcı", "Gazozcu", "Simitçi", "Kahveci"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Özellikle 2000'li yılların başında hangi ülkedeki aileler çocukları İngilizceyi daha iyi telaffuz etsinler diye çocuklarını dil ameliyatı ettirmişlerdir?", options: ["Güney Kore", "Meksika", "Japonya", "Brezilya"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Orucun mazeretsiz bozulması durumunda, tutulması gereken 'kefaret orucu' kaç gündür?", options: ["60", "7", "30", "90"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "'Cibinlik' sözcüğünde geçen 'cibin'in anlamı hangisidir?", options: ["Sinek", "Gölge", "Toz", "Rüzgar"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Eskiden yaygın olarak kullanılan, içine sadaka bırakılan ve insanların ihtiyaçları kadar aldıkları, üst tarafı oyulmuş taşlara ne ad verilirdi?", options: ["Sadaka taşı", "Mihenk taşı", "Musalla taşı", "Binek taşı"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "'Red Kit' adlı çizgi romandaki şaşkın köpeğin adı nedir?", options: ["Rin Tin Tin", "Düldül", "Lassi", "Çomar"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Yer çekimi yasasına göre, aynı anda, aynı mesafeden bırakılan bir elma ile bir karpuzdan hangisi yere önce düşer?", options: ["Aynı anda düşerler", "Elma düşer", "Karpuz düşer", "Rüzgara göre değişir"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Arapçadan dilimize geçen 'künye' kelimesinin kökeninin anlamı nedir?", options: ["Lakap", "Kütük", "Soy", "Mühür"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Pembe ve beyaz renkte açan, Japon bahçelerinde sıkça görülen, Japonların 'Sakura' dediği çiçek hangi ağacın çiçeğidir?", options: ["Kiraz", "Erik", "Şeftali", "Elma"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Tatlılarda kullanılan hoş kokulu vanilya çubukları ne renktir?", options: ["Kahverengi", "Yeşil", "Sarı", "Beyaz"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Yazın ve kışın başkenti değişen Cemmu ve Keşmir eyaleti hangi ülkededir?", options: ["Hindistan", "Kanada", "Avustralya", "Güney Afrika"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "1994'te 240 mil ötede kalp krizi geçiren kardeşine ehliyeti olmadığı için arabayla gidemeyen Alvin Straight, hangi araçla 6 haftada gidebilmiştir?", options: ["Çim biçme makinesi", "Biçerdöver", "Bisiklet", "Traktör"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "'Bremen Mızıkacıları' masalında üst üste duran hayvanlardan hangisi en üsttedir?", options: ["Horoz", "Kedi", "Köpek", "Eşek"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Evliya Çelebi 'Seyahatname' kitabında anlattığı gezilerine nereden başlamıştır?", options: ["İstanbul", "Edirne", "Bursa", "Kütahya"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "'Chateaubriand' ne tür bir Fransız yemeğidir?", options: ["Et yemeği", "Tatlı", "Çorba", "Salata"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Genellikle gelinliklerin içine kabarık görüntü vermesi için konulan giysiye ne ad verilir?", options: ["Tarlatan", "Klapa", "Korse", "Jüpon"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Tüm dünyadaki toplam dev panda nüfusu yaklaşık ne kadardır?", options: ["2000-3000 arası", "2-3 arası", "200-300 arası", "20.000-30.000 arası"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "'Monte Kristo Kontu' ve 'Üç Silahşörler' romanlarıyla tanınan, yazar olan oğluna da kendi adını veren 'Baba' lakaplı yazar kimdir?", options: ["Alexandre Dumas", "Cervantes", "Victor Hugo", "Balzac"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Rus Çarı Petro, Batılılaşma reformları kapsamında insanlardan hangisi için vergi almıştır?", options: ["Sakal", "Rozet", "Şapka", "Çizme"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "İstanbul'da bir hastaneye de adını veren 'etfal'in kelime anlamı hangisidir?", options: ["Çocuklar", "Yaşlılar", "Gaziler", "Anneler"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Bir insanın eşinin kayınvalidesi kendisinin nesi olur?", options: ["Annesi", "Görümce", "Teyzesi", "Eltisi"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "'Hayatta en hakiki mürşit ilimdir' sözündeki 'mürşit' ne anlama gelmektedir?", options: ["Kılavuz", "Zenginlik", "Güç", "Hedef"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Hangi harf, Tetris oyununda düşen parçalar arasında yer almaz?", options: ["M", "L", "T", "Z"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "'Kuzey ve kuzgun' gibi kelimelerde de geçen 'kuz'un Eski Türkçede anlamı nedir?", options: ["Gölge", "Zirve", "Buz", "Gece"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Dilimize Farsçadan geçen 'abdest', 'derdest' kelimelerindeki 'dest'in anlamı nedir?", options: ["El", "Su", "Yüz", "Ayak"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "1974'te II. Ramses'in mumyası bozulunca, Paris'e incelenmesi için yollanırken pasaportunda meslek bölümünde 'Ölü' ibaresinin yanında ne yazıyordu?", options: ["Kral", "Mimar", "Firavun", "Rahip"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Kâğıt boyutu olarak A3 ile A4 arasındaki ilişki hangisidir?", options: ["A3, A4'ün iki katıdır", "A4, A3'ün iki katıdır", "İkisi aynı boyuttadır", "A3, A4'ün dört katıdır"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Bir albümde Mevlana'nın bir şiirinin çevirisini okuyan dünyaca ünlü sanatçı kimdir?", options: ["Madonna", "Rachid Taha", "Sting", "Björk"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Fizikte, enerjinin maddeye dönüşmesini sağladığı düşünülen 'Higgs parçacığı'nın diğer adı nedir?", options: ["Tanrı parçacığı", "Işık parçacığı", "Kara madde", "Atom çekirdeği"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "'Euro' para biriminde yer alan en yüksek banknot değeri nedir?", options: ["500", "200", "100", "1000"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Nüfus cüzdanlarına kaç yaşından sonra fotoğraf konulması zorunludur?", options: ["15", "18", "12", "7"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "'Gözleri Tamamen Kapalı' ve 'Shining' filmlerinin yönetmeni kimdir?", options: ["Stanley Kubrick", "David Fincher", "Alfred Hitchcock", "Martin Scorsese"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Yeni doğan tüm bebekler hangi notayla ağlarlar?", options: ["La", "Si", "Do", "Sol"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Sinemaya uyarlanan 'Gol Kralı' ve 'Zübük' romanları hangi yazara aittir?", options: ["Aziz Nesin", "Kemal Tahir", "Orhan Kemal", "Rıfat Ilgaz"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Margaret Thatcher'ın lakabı olan 'Demir Leydi' aynı zamanda hangi yapının takma adıdır?", options: ["Eyfel Kulesi", "Big Ben", "Özgürlük Heykeli", "Kolezyum"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "'Arşe, yastık ve reçine' adında araçlar kullanan biri hangi enstrümanı çalıyordur?", options: ["Keman", "Gitar", "Piyano", "Flüt"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "II. Dünya Savaşı'nda keşif pilotluğu yapan ve savaşta hayatını kaybeden, 'Küçük Prens' kitabının yazarı kimdir?", options: ["Antoine de Saint-Exupery", "Guy de Maupassant", "Jules Verne", "Albert Camus"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Muhammed Ali'nin boks sporuna başlama sebebi nedir?", options: ["Bisikletinin çalınması", "Yemek sırasında önüne geçilmesi", "Okulda kavga etmesi", "Babasının zorlaması"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Resmî adı Cabo Verde Cumhuriyeti olan ülke Türkçede hangi adla da bilinir?", options: ["Yeşil Burun Cumhuriyeti", "Pembe Çene Sultanlığı", "Mavi Koy Adaları", "Altın Sahil"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Anlamı 'bilgi aşkı' olan bilim dalı hangisidir?", options: ["Felsefe", "Astronomi", "Sosyoloji", "Psikoloji"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "'Ardından' anlamında kullanılan 'akabinde' kelimesindeki 'akab', vücudun hangi bölümü anlamına gelir?", options: ["Topuk", "Dirsek", "Diz", "Bilek"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "'Dünyanın Yarısı' adıyla anılan tarihi İran şehri hangisidir?", options: ["İsfahan", "Tahran", "Şiraz", "Tebriz"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Kütüphanenizde Sait Faik Abasıyanık'ın tüm kitaplarının olduğunu hangi sözle ifade edersiniz?", options: ["Külliyat", "Tezhip", "Antoloji", "Fihrist"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Hangi ikili, klasik edebiyatın ünlü aşıkları arasında yer almaz?", options: ["Othello ve Dulcinea", "Elizabeth ve Darcy", "Romeo ve Juliet", "Leyla ve Mecnun"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Özel hizmet vermek için kiralanan uçakların adı olan ancak tarifesiz uçuşlar için de kullanılan terim nedir?", options: ["Charter", "Katamaran", "Transfer", "Transit"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "'İşitme testi' yaptırmanız gerekiyorsa hastanenin hangi bölümünden randevu alırsınız?", options: ["Odyoloji", "Radyoloji", "Üroloji", "Nöroloji"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Havalimanındaki yoğunluk nedeniyle uçağın havada tur atmasına ne ad verilir?", options: ["Holding", "Pushback", "Take-off", "Boarding"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Yüz ölçümü bakımından dünyanın en küçük ülkesi hangisidir?", options: ["Vatikan", "Monako", "San Marino", "Malta"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Türkiye'de, siyasi partilerin kapatma davalarını kim açar?", options: ["Yargıtay Cumhuriyet Başsavcılığı", "Anayasa Mahkemesi", "Danıştay", "Adalet Bakanlığı"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "2014 yılında, Alfonso Cuaron'un 'En İyi Yönetmen' seçildiği, yedi dalda Oscar alan film hangisidir?", options: ["Gravity", "Mavi Yasemin", "Birdman", "Interstellar"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Standart bir iskambil destesinde toplamda kaç adet çift sayı bulunur?", options: ["20", "16", "12", "24"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "II. Dünya Savaşı yıllarında metal bulmanın zorluğu nedeniyle Oscar Ödülleri hangisinden yapılmıştır?", options: ["Alçı", "Mum", "Ahşap", "Bronz"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Lev Tolstoy hangisi sırasında Rus ordusunda topçu subayı olarak görev yapmıştır?", options: ["Kırım Savaşı", "II. Dünya Savaşı", "I. Dünya Savaşı", "Napolyon Savaşları"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Harman savurmakta kullanılan, çatal biçiminde, tahtadan tarım aracına Türkçede verilen ad hangisidir?", options: ["Yaba", "Saban", "Tırmık", "Orak"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Hangisi diğerlerinden farklı bir familyaya aittir?", options: ["Kereviz", "Domates", "Patlıcan", "Biber"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Güneydoğu Asya'da, tarihsel ve kültürel yakınlığı olan ülkelerin oluşturduğu coğrafi bölge hangisidir?", options: ["Hindiçini", "Orta Doğu", "Balkanlar", "İskandinavya"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Elektronik posta gönderirken kullanılan 'CC'nin açılımı nedir?", options: ["Karbon kopya", "Kesin kopya", "Gizli kopya", "Kısa kopya"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "İçecek olarak tüketilen maden suyu ve soda arasındaki belirleyici fark hangisidir?", options: ["Mineral oranı", "Karbondioksit miktarı", "Şeker oranı", "Asitlik süresi"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Simyacı Hennig Brand'ın, 1669'da, altın yapmak için kendi idrarını kaynatırken bulduğu elementin adı nedir?", options: ["Fosfor", "İyot", "Kükürt", "Çinko"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Bir kareden kesilmiş geometrik biçimlerdeki 7 adet parçayı bir araya getirerek şekil oluşturmaya çalışılan eski Çin bulmacasının adı nedir?", options: ["Tangram", "Sudoku", "Rubik", "Kakuro"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Arapçadan dilimize geçen 'inziva' kelimesinin kökeninin anlamı nedir?", options: ["Köşe", "Çadır", "Avlu", "Kapı"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "'Yapabilirler çünkü yapabileceklerini düşünüyorlar' sözü hangi Romalı şaire aittir?", options: ["Vergilius", "Thales", "Sokrates", "Platon"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "'New York Üçlemesi', 'Yanılsamalar Kitabı' ve 'Timbuktu' kitaplarının yazarı kimdir?", options: ["Paul Auster", "J. D. Salinger", "Ernest Hemingway", "George Orwell"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "James Ritty adlı mucidin, bir gemi yolculuğunda pervanenin devir sayısını ölçen makineden esinlenerek 1883'te geliştirdiği cihaz nedir?", options: ["Yazar kasa", "Vantilatör", "Taksimetre", "Kronometre"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Dev dalgaları ve güçlü rüzgârlarıyla zorlu ve tehlikeli bir geçit olan, Antarktika ve Güney Amerika arasında yer alan boğaz hangisidir?", options: ["Drake Boğazı", "Piri Reis Boğazı", "Macellan Boğazı", "Cebelitarık Boğazı"], answer: 0 },
+
+      /* ==================== KADEME 2 (5-8. SORULAR: GENEL TARİH & MARATON - 83 SORU) ==================== */
+      { tier: 2, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Mert Demir Ateşe Düştüm", q: "Dinlediğiniz 'Ateşe Düştüm' şarkısının sözlerinde Mert Demir'e eşlik eden ve aynı zamanda şarkının ortak söz yazarı olan sanatçı kimdir?", options: ["Mela Bedel", "Melike Şahin", "Zeynep Bastık", "Güneş"], answer: 0 },
+      { tier: 2, type: "video", scene: "wave", category: "Video Sahne Sorusu 🎬", q: "Ekrandaki dalga grafiğinde, bir dalganın ardışık iki tepe noktası arasındaki yatay mesafeye fizikte ne ad verilir?", options: ["Dalga Boyu (Lambda)", "Genlik (Amplitüd)", "Periyot", "Frekans"], answer: 0 },
+      { tier: 2, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Emir Can İğrek Ali Cabbar", q: "Dinlediğiniz 'Ali Cabbar' türkü/şarkı formundaki eser hangi şehrimizin bir köyünde yaşanan gerçek bir hikayeden esinlenilmiştir?", options: ["Tekirdağ", "Kırklareli", "Edirne", "Çanakkale"], answer: 0 },
+      { tier: 2, type: "video", scene: "bosphorus", category: "Video Sahne Sorusu 🎬", q: "İstanbul Boğazı'nın Karadeniz girişine en yakın konumda bulunan ve 2016 yılında hizmete açılan üçüncü köprünün adı nedir?", options: ["Yavuz Sultan Selim Köprüsü", "Fatih Sultan Mehmet Köprüsü", "15 Temmuz Şehitler Köprüsü", "Osmangazi Köprüsü"], answer: 0 },
+      { tier: 2, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Tarkan Kuzu Kuzu", q: "Dinlediğiniz 'Kuzu Kuzu' şarkısının yer aldığı ve 2001 yılında yayımlanan Tarkan albümünün adı nedir?", options: ["Karma", "Ölürüm Sana", "Dudu", "Aacayipsin"], answer: 0 },
+      { tier: 2, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Dedublüman Belki", q: "Dinlediğiniz 'Belki' şarkısıyla milyonlarca dinlenmeye ulaşan Dedublüman grubu hangi Karadeniz ilimizde kurulmuştur?", options: ["Trabzon", "Rize", "Samsun", "Ordu"], answer: 0 },
+      { tier: 2, type: "video", scene: "orbit", category: "Video Sahne Sorusu 🎬", q: "Güneş sistemindeki gezegenler arasında eksen eğikliği yaklaşık 98 derece olduğu için yörüngesinde adeta 'yan yatmış bir varil gibi' yuvarlanarak dönen gezegen hangisidir?", options: ["Uranüs", "Neptün", "Satürn", "Merkür"], answer: 0 },
+      { tier: 2, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Melike Şahin Diva Yorgun", q: "Dinlediğiniz 'Diva Yorgun' şarkısını seslendiren Melike Şahin, solo kariyerinden önce hangi ünlü psikedelik rock grubunun solistliğini yapmıştır?", options: ["Baba Zula", "Altın Gün", "Gaye Su Akyol", "Lalalar"], answer: 0 },
+      { tier: 2, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Duman Seni Kendime Sakladım", q: "Dinlediğiniz 'Seni Kendime Sakladım' albümüne adını veren Duman şarkısı kaç yılında yayımlanmıştır?", options: ["2005", "1999", "2002", "2009"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Orta Asya'da kurulan ve tarihte bilinen ilk teşkilatlı Türk devleti hangisidir?", options: ["Asya Hun Devleti", "Göktürk Kağanlığı", "Uygur Kağanlığı", "Karahanlılar"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Türk adını siyasi bir devlet adı olarak kullanan ilk Türk devleti hangisidir?", options: ["Göktürk Kağanlığı", "Asya Hun Devleti", "Avrupa Hun Devleti", "Gazneliler"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Yerleşik hayata geçerek tarım ve mimari eserler bırakan ilk Türk devleti hangisidir?", options: ["Uygurlar", "Kırgızlar", "Avarlar", "Kıpçaklar"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Anadolu'nun kapılarını Türklere açan ve 1071 yılında gerçekleşen savaş hangisidir?", options: ["Malazgirt Savaşı", "Miryokefalon Savaşı", "Pasinler Savaşı", "Dandanakan Savaşı"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Anadolu'nun kesin olarak Türk yurdu haline geldiği 1176 tarihli savaş hangisidir?", options: ["Miryokefalon Savaşı", "Malazgirt Savaşı", "Kösedağ Savaşı", "Yassıçemen Savaşı"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Osmanlı Devleti'nde ilk düzenli ordu olan 'Yaya ve Müsellem' teşkilatı kimin döneminde kuruldu?", options: ["Orhan Bey", "Osman Bey", "I. Bayezid", "II. Mehmed"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Osmanlı Devleti'ne en uzun süre (46 yıl) padişahlık yapan hükümdar kimdir?", options: ["Kanuni Sultan Süleyman", "Fatih Sultan Mehmed", "II. Abdülhamid", "IV. Mehmed"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "1538 yılında Barbaros Hayreddin Paşa komutasındaki Osmanlı donanmasının Haçlı donanmasını yendiği deniz zaferi hangisidir?", options: ["Preveze Deniz Savaşı", "İnebahtı Deniz Savaşı", "Cerbe Deniz Savaşı", "Çeşme Baskını"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Milli Mücadele'de 'Milletin bağımsızlığını yine milletin azim ve kararı kurtaracaktır' maddesinin yer aldığı belge hangisidir?", options: ["Amasya Genelgesi", "Erzurum Kongresi", "Sivas Kongresi", "Havza Genelgesi"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Yeni Türk Devleti'nin bağımsızlığının uluslararası alanda tescil edildiği barış antlaşması hangisidir?", options: ["Lozan Barış Antlaşması", "Mudanya Ateşkes Antlaşması", "Ankara Antlaşması", "Gümrü Antlaşması"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "İlk Türk yazılı belgeleri olan Orhun Abideleri hangi devlet dönemine aittir?", options: ["II. Göktürk (Kutluk) Kağanlığı", "Asya Hun Devleti", "Uygur Kağanlığı", "Türgişler"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "İslamiyet'i resmi din olarak kabul eden ilk büyük Türk-İslam devleti hangisidir?", options: ["Karahanlılar", "Gazneliler", "Büyük Selçuklu Devleti", "Tolunoğulları"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Büyük Selçuklu Devleti'nin resmen kurulduğu ve Gaznelileri yendiği 1040 tarihli savaş hangisidir?", options: ["Dandanakan Savaşı", "Pasinler Savaşı", "Katvan Savaşı", "Malazgirt Savaşı"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Osmanlı Devleti'nin Balkanlar'da ele geçirdiği ilk toprak parçası olan kale hangisidir?", options: ["Çimpe Kalesi", "Edirne Kalesi", "Belgrad Kalesi", "Kilitbahir Kalesi"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Osmanlı Devleti'nde 1718 Pasarofça Antlaşması ile başlayıp 1730 Patrona Halil İsyanı ile sona eren barış ve yenileşme dönemi nedir?", options: ["Lale Devri", "Tanzimat Dönemi", "Fetret Devri", "İstibdat Dönemi"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "1839 yılında Gülhane Parkı'nda okunarak Osmanlı'da anayasal sürece geçişin ilk adımı sayılan ferman hangisidir?", options: ["Tanzimat Fermanı", "Islahat Fermanı", "Sened-i İttifak", "Kanun-i Esasi"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "TBMM'nin uluslararası alanda imzaladığı ilk siyasi antlaşma hangisidir?", options: ["Gümrü Antlaşması", "Moskova Antlaşması", "Kars Antlaşması", "Lozan Antlaşması"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Türk kadınlarına milletvekili seçme ve seçilme hakkı hangi yıl verilmiştir?", options: ["1934", "1930", "1933", "1926"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "1936 yılında imzalanan ve Türkiye'nin İstanbul ile Çanakkale Boğazları üzerindeki tam egemenliğini sağlayan sözleşme hangisidir?", options: ["Montrö Boğazlar Sözleşmesi", "Lozan Antlaşması", "Sadabat Paktı", "Balkan Antantı"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Tarihte bilinen ilk yazılı antlaşma olan Kadeş Antlaşması hangi iki devlet arasında imzalanmıştır?", options: ["Hititler ve Mısırlılar", "Sümerler ve Babiller", "Asurlular ve Urartular", "Lidyalılar ve Persler"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Parayı icat ederek takas usulüne son veren ve Sardes merkezli kurulan İlk Çağ uygarlığı hangisidir?", options: ["Lidyalılar", "Frigler", "İyonlar", "Urartular"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Çivi yazısını icat ederek tarihi devirleri başlatan Mezopotamya uygarlığı hangisidir?", options: ["Sümerler", "Akadlar", "Babiller", "Elamlar"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Eski Türk devletlerinde devlet işlerinin görüşülüp karara bağlandığı meclise ne ad verilirdi?", options: ["Kurultay (Toy)", "Divan-ı Hümayun", "İhtiyarlar Meclisi", "Senato"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "751 yılında Abbasiler ile Çinliler arasında yapılan ve Türklerin kitleler halinde İslamiyet'i kabul etmesine zemin hazırlayan savaş hangisidir?", options: ["Talas Savaşı", "Nihavend Savaşı", "Kadisiye Savaşı", "Sıffin Savaşı"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Mısır'da kurulan ilk Türk-İslam devleti hangisidir?", options: ["Tolunoğulları", "İhşidiler (Akşitler)", "Eyyubiler", "Memlükler"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "1187 Hıttin Savaşı ile Kudüs'ü Haçlılardan geri alan ünlü komutan ve devlet kurucusu kimdir?", options: ["Selahaddin Eyyubi", "Nureddin Zengi", "Sultan Baybars", "Kılıç Arslan"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Anadolu Selçuklu Devleti'nin Moğollara yenilerek dağılma sürecine girdiği 1243 tarihli savaş hangisidir?", options: ["Kösedağ Savaşı", "Yassıçemen Savaşı", "Katvan Savaşı", "Ankara Savaşı"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "1402 Ankara Savaşı'nda Yıldırım Bayezid'in Timur'a esir düşmesiyle Osmanlı Devleti'nde başlayan 11 yıllık taht kavgaları dönemine ne ad verilir?", options: ["Fetret Devri", "Duraklama Devri", "Lale Devri", "Tanzimat Devri"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Osmanlı Devleti'nde devşirme sistemiyle toplanan Hristiyan çocukların yetiştirilip devlet adamı yapıldığı saray okuluna ne ad verilir?", options: ["Enderun Mektebi", "Medrese", "Lonca", "Darülfünun"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Osmanlı toprak sisteminde, savaşta yararlılık gösteren askerlere ve devlet görevlilerine hizmet karşılığı verilen dirlik topraklarına ne ad verilir?", options: ["Tımar", "Vakıf", "Mülk", "Yurtluk"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "1517 Ridaniye Savaşı sonucunda Memlük Devleti'ne son vererek halifeliği Osmanlı'ya getiren padişah kimdir?", options: ["Yavuz Sultan Selim", "Kanuni Sultan Süleyman", "II. Bayezid", "Fatih Sultan Mehmed"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "1526 yılında Macar ordusunun yaklaşık iki saatte imha edildiği ve Macaristan'ın Osmanlı hakimiyetine girdiği meydan savaşı hangisidir?", options: ["Mohaç Meydan Muharebesi", "Çaldıran Savaşı", "Mercidabık Savaşı", "Haçova Savaşı"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Osmanlı Devleti'nin Batı'da topraklarına toprak kattığı son antlaşma hangisidir?", options: ["Bucaş Antlaşması (1672)", "Karlofça Antlaşması (1699)", "Zitvatorok Antlaşması (1606)", "Küçük Kaynarca Antlaşması (1774)"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Osmanlı Devleti'nin Batı'da büyük çapta ilk kez toprak kaybettiği ve Gerileme Dönemi'ni başlatan 1699 tarihli antlaşma hangisidir?", options: ["Karlofça Antlaşması", "Pasarofça Antlaşması", "Belgrad Antlaşması", "Ziştovi Antlaşması"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "1774 Küçük Kaynarca Antlaşması ile Osmanlı Devleti'nden ayrılarak bağımsız olan ve ilk kez halkı Müslüman bir toprağın elden çıkmasına yol açan yer neresidir?", options: ["Kırım", "Mora", "Cezayir", "Mısır"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Osmanlı tarihinde padişahın yetkilerini ilk kez sınırlandıran ve 1808'de ayanlarla imzalanan belge hangisidir?", options: ["Sened-i İttifak", "Tanzimat Fermanı", "Islahat Fermanı", "Kanun-i Esasi"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Yeniçeri Ocağı'nın II. Mahmud tarafından 1826 yılında kaldırılması olayına tarihte ne ad verilir?", options: ["Vaka-i Hayriye", "Vaka-i Vakvakiye", "31 Mart Vakası", "Edirne Vakası"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Türk tarihinin ilk yazılı anayasası olan Kanun-i Esasi hangi yıl ilan edilmiştir?", options: ["1876", "1839", "1856", "1908"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Osmanlı Devleti'nin Kuzey Afrika'daki son toprak parçası olan Trablusgarp hangi antlaşma ile İtalya'ya bırakılmıştır?", options: ["Uşi (Ouchy) Antlaşması", "Bükreş Antlaşması", "Londra Antlaşması", "Atina Antlaşması"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Osmanlı Devleti'nin I. Dünya Savaşı'ndan çekildiğini bildiren ve 30 Ekim 1918'de imzalanan ateşkes antlaşması hangisidir?", options: ["Mondros Ateşkes Antlaşması", "Mudanya Ateşkes Antlaşması", "Sevr Antlaşması", "Brest-Litovsk Antlaşması"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Milli Mücadele döneminde ilk kez milli sınırlardan (Misak-ı Milli temelleri) ve manda-himayenin reddedileceğinden söz edilen kongre hangisidir?", options: ["Erzurum Kongresi", "Sivas Kongresi", "Balıkesir Kongresi", "Alaşehir Kongresi"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Anadolu'daki tüm milli cemiyetlerin 'Anadolu ve Rumeli Müdafaa-i Hukuk Cemiyeti' adı altında birleştirildiği kongre hangisidir?", options: ["Sivas Kongresi", "Erzurum Kongresi", "Pozantı Kongresi", "Nazilli Kongresi"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "TBMM'nin varlığını ve Misak-ı Milli'yi tanıyan ilk büyük Avrupa devleti hangisidir?", options: ["Sovyet Rusya", "Fransa", "İngiltere", "İtalya"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Kurtuluş Savaşı'nın askeri safhasını sona erdiren ve Doğu Trakya ile İstanbul'un savaş yapılmadan kurtarılmasını sağlayan antlaşma hangisidir?", options: ["Mudanya Ateşkes Antlaşması", "Lozan Barış Antlaşması", "Ankara Antlaşması", "Kars Antlaşması"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Saltanatın kaldırılması hangi tarihte gerçekleşmiştir?", options: ["1 Kasım 1922", "29 Ekim 1923", "3 Mart 1924", "23 Nisan 1920"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Halifeliğin kaldırılması, Tevhid-i Tedrisat Kanunu ve Şeriye ve Evkaf Vekaleti'nin kaldırılması hangi tarihte kabul edilmiştir?", options: ["3 Mart 1924", "29 Ekim 1923", "1 Kasım 1922", "17 Şubat 1926"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Cumhuriyet tarihinin ilk muhalefet partisi hangisidir?", options: ["Terakkiperver Cumhuriyet Fırkası", "Serbest Cumhuriyet Fırkası", "Demokrat Parti", "Millet Partisi"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "17 Şubat 1926'da kabul edilen ve hukuk birliğini sağlayarak kadın-erkek eşitliğini güvence altına alan kanun hangisidir?", options: ["Türk Medeni Kanunu", "Ceza Kanunu", "Ticaret Kanunu", "Soyadı Kanunu"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Hatay Cumhuriyeti'nin kendi meclis kararıyla Türkiye'ye katıldığı yıl hangisidir?", options: ["1939", "1938", "1936", "1923"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "II. Dünya Savaşı'nda Almanya'nın Sovyetler Birliği'ne başlattığı büyük askeri harekatın kod adı nedir?", options: ["Barbarossa Harekatı", "Normandiya Çıkarması", "Overlord Harekatı", "Deniz Aslanı Harekatı"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "1945 yılında düzenlenen ve II. Dünya Savaşı sonrası dünya düzeni ile Birleşmiş Milletler'in temellerinin atıldığı konferans hangisidir?", options: ["Yalta Konferansı", "Münih Konferansı", "Paris Barış Konferansı", "Bandung Konferansı"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Soğuk Savaş döneminde ABD'nin Avrupa ülkelerine ekonomik yardım sağlamak amacıyla başlattığı planın adı nedir?", options: ["Marshall Planı", "Schuman Planı", "Molotov Planı", "Balfour Deklarasyonu"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Türkiye'nin Kuzey Atlantik Antlaşması Örgütü'ne (NATO) üye olduğu yıl hangisidir?", options: ["1952", "1949", "1955", "1960"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "1974 Kıbrıs Barış Harekatı sırasında Türkiye Cumhuriyeti Başbakanı kimdi?", options: ["Bülent Ecevit", "Süleyman Demirel", "Necmettin Erbakan", "Turgut Özal"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "1789 Fransız İhtilali'nin başlamasına simge olan ve Paris halkı tarafından basılan hapishane hangisidir?", options: ["Bastille Hapishanesi", "Versay Sarayı", "Louvre", "Alcatraz"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "1815 Viyana Kongresi ile Avrupa'da monarşileri korumayı amaçlayan ve Avusturya Başbakanı'nın adıyla anılan sistem nedir?", options: ["Metternich Sistemi", "Bismarck Sistemi", "Versay Düzeni", "Kıta Ablukası"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "I. Dünya Savaşı'nı başlatan kıvılcım olan, Avusturya-Macaristan Veliahdı Arşidük Franz Ferdinand'ın suikasta uğradığı şehir hangisidir?", options: ["Saraybosna", "Belgrad", "Viyana", "Budapeşte"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "1929 Dünya Ekonomik Bunalımı (Kara Perşembe) hangi ülkenin borsasının çökmesiyle başlamıştır?", options: ["ABD (New York Borsası)", "İngiltere (Londra Borsası)", "Almanya (Frankfurt Borsası)", "Fransa (Paris Borsası)"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "11. yüzyılda Yusuf Has Hacib tarafından kaleme alınan ve ideal devlet yönetimi ile siyaset felsefesini anlatan Türk-İslam siyasetnamesi hangisidir?", options: ["Kutadgu Bilig", "Divanü Lügati't-Türk", "Atabetü'l-Hakayık", "Siyasetname"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Büyük Selçuklu Veziri Nizamülmülk tarafından Batınilik faaliyetlerine karşı ilmi mücadele yürütmek amacıyla Bağdat'ta açılan yükseköğretim kurumu hangisidir?", options: ["Nizamiye Medreseleri", "Yağıbasan Medresesi", "Sahn-ı Seman", "Karatay Medresesi"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "1648 yılında imzalanarak Otuz Yıl Savaşları'nı sona erdiren ve modern uluslararası ilişkilerde 'egemen ulus-devlet' anlayışının başlangıcı sayılan antlaşma hangisidir?", options: ["Westphalia Barışı", "Utrecht Antlaşması", "Augsburg Barışı", "Nantes Fermanı"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "1720 yılında Paris'e elçi olarak gönderilen ve kaleme aldığı 'Fransa Sefaretnamesi' ile Osmanlı'nın Batı'ya açılan ilk penceresini oluşturan devlet adamı kimdir?", options: ["Yirmisekiz Çelebi Mehmed Efendi", "İbrahim Müteferrika", "Koca Ragıp Paşa", "Ahmed Resmi Efendi"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Tarih metodolojisinde olayların geçtiği dönemin şartları göz önünde bulundurulmadan bugünün değer yargılarıyla değerlendirilmesi hatasına ne ad verilir?", options: ["Anakronizm (Tarih Yanılgısı)", "Kronoloji", "Paleografya", "Epigrafi"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Eski yazıların ve alfabelerin okunmasını, zaman ve mekan bakımından incelenmesini sağlayan tarihe yardımcı bilim dalı hangisidir?", options: ["Paleografya", "Nümizmatik", "Heraldik", "Diplomatik"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Hititlerde kralın yanında yönetimde söz sahibi olan, fermanlara mührünü basabilen ve elçileri kabul edebilen kraliçeye ne ad verilirdi?", options: ["Tavananna", "Pankuş", "Labarna", "Anal"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "1215 yılında İngiltere Kralı Yurtsuz John'a soylular tarafından imzalatılan ve kralın yetkilerini ilk kez kısıtlayan tarihi belge hangisidir?", options: ["Magna Carta Libertatum", "Haklar Bildirgesi (Bill of Rights)", "İnsan ve Yurttaş Hakları Bildirisi", "Habeas Corpus"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "1 Temmuz 1926'da yürürlüğe giren ve Türk kara sularında yolcu ve yük taşıma hakkını yalnızca Türk vatandaşlarına ve gemilerine tanıyan kanun hangisidir?", options: ["Kabotaj Kanunu", "Teşvik-i Sanayi Kanunu", "Aşar Vergisinin Kaldırılması", "Varlık Vergisi"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "1934 yılında Türkiye, Yunanistan, Yugoslavya ve Romanya arasında Almanya ve İtalya'nın yayılmacı politikalarına karşı kurulan bölgesel ittifak hangisidir?", options: ["Balkan Antantı", "Sadabat Paktı", "Küçük Antant", "Bağdat Paktı"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "1937 yılında Türkiye, İran, Irak ve Afganistan arasında Tahran'da imzalanan doğu sınırları güvenlik paktı hangisidir?", options: ["Sadabat Paktı", "Balkan Antantı", "CENTO", "Ankara Paktı"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "1955 yılında Endonezya'da toplanan ve Soğuk Savaş bloklarının dışında kalan 'Bağlantısızlar Hareketi'nin temelini atan konferans hangisidir?", options: ["Bandung Konferansı", "Kahire Konferansı", "Potsdam Konferansı", "San Francisco Konferansı"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Osmanlı diplomatiğinde, padişahın ferman ve beratlarının başına çekilen ve hükümdarın adı ile unvanını içeren stilize imzaya ne ad verilir?", options: ["Tuğra", "Pençe", "Mühür", "Ferman"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Osmanlı Devleti'nde taşra yönetiminde adli ve idari işlerden sorumlu olup aynı zamanda bulunduğu kazanın belediye ve noterlik görevlerini de yürüten görevli kimdir?", options: ["Kadı", "Subaşı", "Beylerbeyi", "Muhtesip"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Osmanlı merkez teşkilatında Divan-ı Hümayun'da yazışmalardan sorumlu olan ve örfi hukuk kurallarını (kanunnameleri) çok iyi bilen Kalemiye sınıfı üyesi kimdir?", options: ["Nişancı", "Defterdar", "Kazasker", "Reisülküttab"], answer: 0 },
+      { tier: 2, type: "text", category: "Genel Tarih", q: "Osmanlı Devleti'nin Rumeli'deki fetihlerinde gayrimüslim halka karşı uyguladığı hoşgörü, himaye ve gönül alma politikasına literatürde ne ad verilir?", options: ["İstimalet Politikası", "İskan Politikası", "Devşirme Usulü", "Millet Sistemi"], answer: 0 },
+
+      /* ==================== KADEME 3 (9-12. SORULAR: AUZEF AKADEMİK TARİH & FİNAL - 83 SORU) ==================== */
+      { tier: 3, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Barış Manço Yaz Dostum", q: "Dinlediğiniz 'Yaz Dostum' şarkısının da yer aldığı ve Barış Manço'nun 1988 yılında çıkardığı kült albümün adı nedir?", options: ["Ful Aksesuar '88 Manço: Sahibinden İhtiyaçtan", "Sözüm Meclisten Dışarı", "24 Ayar", "Darısı Başınıza"], answer: 0 },
+      { tier: 3, type: "video", scene: "bosphorus", category: "Video Sahne Sorusu 🎬", q: "1973 yılında açılan Boğaziçi Köprüsü'nün (15 Temmuz Şehitler Köprüsü) mühendislik tasarımını gerçekleştiren İngiliz firma hangisidir?", options: ["Freeman Fox & Partners", "Arup Group", "Foster + Partners", "Balfour Beatty"], answer: 0 },
+      { tier: 3, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Sezen Aksu Gidiyorum", q: "Dinlediğiniz 'Gidiyorum' şarkısının bestecisi ve Sezen Aksu'nun 1989 tarihli 'Sezen Aksu Söylüyor' albümünün müzik direktörü olan usta müzisyen kimdir?", options: ["Onno Tunç", "Atilla Özdemiroğlu", "Garo Mafyan", "Aykut Gürel"], answer: 0 },
+      { tier: 3, type: "video", scene: "wave", category: "Video Sahne Sorusu 🎬", q: "Kuantum fiziğinde bir parçacığın konumunun ve momentumunun aynı anda tam bir kesinlikle ölçülemeyeceğini ifade eden 'Belirsizlik İlkesi' kime aittir?", options: ["Werner Heisenberg", "Erwin Schrödinger", "Max Planck", "Niels Bohr"], answer: 0 },
+      { tier: 3, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Cem Karaca Tamirci Çırağı", q: "Dinlediğiniz 'Tamirci Çırağı' şarkısını Cem Karaca hangi orkestra eşliğinde 1975 yılında plak olarak yayımlamıştır?", options: ["Dervişan", "Moğollar", "Apaşlar", "Kardaşlar"], answer: 0 },
+      { tier: 3, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Zeki Müren Şimdi Uzaklardasın", q: "Dinlediğiniz 'Şimdi Uzaklardasın' adlı Suzinak makamındaki eseri Zeki Müren kaç yaşındayken bestelemiştir?", options: ["19 yaşında", "28 yaşında", "35 yaşında", "15 yaşında"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Akademik Tarih", q: "1931'den 1952'ye kadar Türkiye'de Yahudi toplumunun liderliği nasıl yürütülmüştür?", options: ["Vekil hahambaşılar", "Seçilmiş bir hahambaşı", "Devlet tarafından atanan yetkililer", "Sivil bir meclis"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Akademik Tarih", q: "Lozan Konferansı'ndaki tartışmalarda Rum Patrikhanesi'nin İstanbul'da kalmaya devam etmesi hangi şarta bağlanmıştı?", options: ["Patrikhanenin siyasi yetkilerinden arındırılarak sadece dinî işlerle ilgilenmesi", "Patrikhanenin yetkilerinin Yunanistan'a devredilmesi", "Patrikhaneye yeni yetkiler verilmesi", "Patrikhanenin tamamen kapatılması"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Akademik Tarih", q: "Hahambaşı Vekili Moşe Bejerano, Avrupa'nın azınlık tanımına karşı çıkarak aşağıdakilerden hangisini savunmuştur?", options: ["O dönemki azınlık hukuku söylemlerinin Millî Mücadele aleyhine kullanılmak istendiğini", "Türk hükümetinin Musevilere baskı yaptığını", "Musevilerin azınlık olarak kabul edilmesi gerektiğini", "Musevilerin Avrupalılarla iş birliği yapması gerektiğini"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Akademik Tarih", q: "Türk Ortodoks Patrikhanesi'nin kurulma girişimi, hangi dinî topluluğun etkisinden kurtulmak amacıyla desteklenmiştir?", options: ["İstanbul Rum Patrikhanesi", "Anglikan Kilisesi", "Ermeni Kilisesi", "Latin Kilisesi"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Akademik Tarih", q: "'İttihatçıların Hahambaşısı' olarak da bilinen, Birinci Dünya Savaşı sırasında devlet adına çeşitli diplomatik görüşmeler yürütmüş olan hahambaşı kimdir?", options: ["Haim Nahum", "İshak Haleva", "İlyas Şakir", "Moşe Bejerano"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Akademik Tarih", q: "Cumhuriyet döneminde Yahudi aydınları arasında Türkleşme politikalarını savunan ünlü isim aşağıdakilerden hangisidir?", options: ["Moiz Kohen (Tekin Alp)", "İshak Haleva", "Haim Moşe Bejerano", "Haim Nahum"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Akademik Tarih", q: "Sultan Abdülaziz'in tahttan indirildiği 1876 askeri darbesini planlayan 'dörtlü cunta' içinde hangi devlet adamı yer almamıştır?", options: ["Keçecizade Fuat Paşa", "Hasan Hayrullah Efendi", "Mütercim Rüştü Paşa", "Midhat Paşa"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Akademik Tarih", q: "1853-56 Kırım Harbi sürecinde Osmanlı Donanması'nın karşılaştığı ve İngiliz Elçisi Stratford Canning'in 'Tanrıya şükürler olsun savaş başlıyor' dediği felaket hangisidir?", options: ["Sinop Baskını", "Çeşme Baskını", "İnebahtı Baskını", "Sivastopol Baskını"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Akademik Tarih", q: "Mısır İsyanı esnasında Rusya ile ittifak amacıyla imzalanan 8 Temmuz 1833 tarihli Hünkar İskelesi Antlaşması, hangi uluslararası sorunun büyümesine neden olmuştur?", options: ["Boğazlar", "Adalar", "Süveyş", "Mülteciler"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Akademik Tarih", q: "Sultan II. Abdülhamit döneminde Osmanlı Ordusu'nun 1897'deki Dömeke Zaferi'yle hangi Balkan ülkesi ağır bir yenilgiye uğratılmıştır?", options: ["Yunanistan", "Arnavutluk", "Sırbistan", "Karadağ"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Akademik Tarih", q: "Tanzimat Fermanı ile birlikte 1844 yılından itibaren tutulan 'Temettüat Defterleri' hangi amaçla oluşturulmuştur?", options: ["Emlak ve arazi sayımı", "Seçmen sayısının belirlenmesi", "Vakıf binalarının sayımı", "Eğitimli vatandaşların belirlenmesi"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Akademik Tarih", q: "Sultan Abdülhamit'in tahta çıkışı sonrası 1878 yılında gerçekleşen ve Çırağan Vakası olarak tarihe geçen olayda Ali Suavi'nin hedefi nedir?", options: ["Sultan V. Murat'ı kaçırıp tahta çıkarmak", "Sadrazam Mithat Paşa'yı hedef almak", "Sultan Abdülaziz'i tekrar tahta çıkarmak", "Sultan V. Murat'a suikast düzenlemek"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Akademik Tarih", q: "Sultan III. Selim tahta geçtikten sonra devam eden savaşlar sürecinde, 11 Temmuz 1789 tarihinde, İsveç ile ittifak yapılarak hangi ülke iki cephe arasında bırakılmıştır?", options: ["Rusya", "İngiltere", "Norveç", "Avusturya"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Akademik Tarih", q: "Tarih araştırmalarında başucu kaynaklardan biri olan ve 1983'te 3 cilt hâlinde basılan Osmanlı Tarih Deyimleri ve Terimleri Sözlüğü'nün yazarı kimdir?", options: ["Mehmet Zeki Pakalın", "Yusuf Hikmet Bayur", "Enver Ziya Karal", "İlber Ortaylı"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Akademik Tarih", q: "Sultan III. Selim, Osmanlı'da devleti temsil eden kırmızı-beyaz ay yıldızlı resmî bayrak hakkında 1793 tarihinde hangi düzenlemeyi yapmıştır?", options: ["Bayrağın ölçütlerine standart getirilmesi", "Bayrağın direklere çekilmesinin kural hâline getirilmesi", "Bayrak üretiminin şahıslar tarafından yapılması", "Bayrağa rozet konulması"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Akademik Tarih", q: "Türk Tarih Kurumu tarafından çıkarılmaya başlanıp günümüzde de yayını devam eden uluslararası bilimsel dergi aşağıdakilerden hangisidir?", options: ["Belleten", "Resimli Tarih Mecmuası", "Türk Yurdu", "Güney-Doğu Avrupa Araştırmaları"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Akademik Tarih", q: "Sultan Abdülaziz'in 1867'deki Avrupa seyahati hakkındaki aşağıdaki hangi tespit doğrudur?", options: ["Barışçıl amaçlarla Avrupa'ya yapılan ilk ve son seyahattir.", "Dış borç alımı için seyahate çıkılmıştır.", "Seyahatin tamamı kara yolu ile yapılmıştır.", "Mülteciler sorununun çözümü amaçlıdır."], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Akademik Tarih", q: "Sultan II. Abdülhamit'in Doğu Anadolu, Trablusgarp ve Yemen'de hem devletin gücünü hissettirmek hem de güvenliği sağlamak amacıyla oluşturduğu gayri nizami askeri yapı hangisidir?", options: ["Hamidiye Alayları", "Redif Alayları", "Sıhhiye Alayları", "Ertuğrul Alayı"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Akademik Tarih", q: "Osmanlı'da büyük kaosların yaşandığı 1876 yılı içinde hangi üç padişah sırasıyla tahta çıkmıştır?", options: ["Abdülaziz - V. Murat - II. Abdülhamit", "Abdülaziz - II. Abdülhamit - Mehmet Vahidettin", "Abdülmecit - Abdülaziz - II. Abdülhamit", "Abdülaziz - II. Abdülhamit - Mehmet Reşat"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Akademik Tarih", q: "1881 yılında kurulan Yıldız Mahkemesi hangi olayı soruşturmuştur?", options: ["Abdülaziz'in ölümü", "II. Abdülhamit'e suikast", "V. Murat'ın borçları", "Çırağan Vakası"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Akademik Tarih", q: "Osmanlı tarihinin 1774'ten başlayarak Yeniçeri Ocağı'nın kaldırıldığı 1826'ya kadar olan dönem olaylarını 12 ciltte aktaran meşhur vakanüvis ve devlet adamı kimdir?", options: ["Ahmet Cevdet Paşa", "Mustafa Naima Efendi", "Ahmet Vasıf Efendi", "Yusuf Kamil Paşa"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Akademik Tarih", q: "Osmanlı'da telgraf ilk defa hangi dönemde kullanılmıştır?", options: ["Kırım Harbi", "93 Harbi", "II. Meşrutiyet", "Nizam-ı Cedit"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Akademik Tarih", q: "Tanzimat Dönemi'nde çıkan bütün kanun ve nizamlar hangi eserde toplanmıştır?", options: ["Düstur", "Mecmua", "Nevsal", "Salname"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Akademik Tarih", q: "Sultan Abdülaziz'e darbe yapan cuntada olan Serasker Hüseyin Avni Paşa, darbeden kısa süre sonra 1876 yılında hangi olay sonucu öldürülmüştür?", options: ["Çerkez Hasan Vakası", "Edirne Vakası", "Softalar İsyanı", "Vaka-i Vakvakiye"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Akademik Tarih", q: "Türk tarihi alanında önemli çalışmaları bulunan Yusuf Hikmet Bayur'un 10 ciltlik kaynak eseri hangisidir?", options: ["Türk İnkılâp Tarihi", "Devletlerarası Hukuk ve Siyasi Tarih", "Osmanlı Medeniyeti Tarihi", "Mufassal Osmanlı Tarihi"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı İktisat", q: "Ceyb-i hümayun hazinesinin adı hangi padişah döneminde Hazine-i Hassa olarak değiştirilmiştir?", options: ["Abdülmecid", "II. Abdülhamid", "II. Mahmud", "III. Selim"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı İktisat", q: "Osmanlı Devleti'nde gümrüğün çıktığı yerde alınması prensibini getiren Mahreç Nizamnamesi kaç yılında düzenlenmiştir?", options: ["1857", "1855", "1859", "1856"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı İktisat", q: "Un, ekmek, arpa, koyun, yağ, bal vb. maddelerin miri fiyattan bedeli ödenerek kadılar tarafından toplanıp belli menzillerde bulundurulmasını gerektiren mükellefiyet hangisidir?", options: ["İştira", "Cihadiyye", "Nuzul", "Sürsat"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı İktisat", q: "Osmanlı Devleti kendi topraklarında ticaret yapma hakkını ilk hangi devlete ve ne zaman vermiştir?", options: ["Cenevizliler - 1352", "Venedikliler - 1380", "Hollanda - 1612", "İngiltere - 1580"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı İktisat", q: "Sipahilerin tımarları dâhilindeki reayanın kızlarının evlenmeleri sırasında damattan aldıkları vergi hangisidir?", options: ["Arus", "Haraç", "İspenç", "Bive"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı İktisat", q: "Altın ve gümüş paranın bir arada basıldığı para sistemine iktisat tarihinde ne ad verilir?", options: ["Bimetalizm", "Mecidiye", "Mahbub", "Tağşiş"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı İktisat", q: "II. Mahmud döneminde ödediği berat harcı karşılığında aldığı imtiyazla dış ticaret yapma hakkına sahip olan Müslüman tüccara ne ad verilirdi?", options: ["Hayriye Tüccarı", "Müslüman Tüccar", "Avrupa Tüccarı", "Avrupalı Tüccar"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı İktisat", q: "Sulamayı kendi imkânlarıyla sağlayan çiftçiler veya bahçecilerin yarı öşür (%5) vergi ödedikleri topraklara Osmanlı Devleti'nde ne ad verilirdi?", options: ["Suğla", "Sulak", "Bahçe", "Tarla"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı İktisat", q: "Malikâne sisteminin mali bir politika olarak kabul edilip yaygın hale getirilmesi hangi tarihten itibaren gerçekleşmiştir?", options: ["1695", "1700", "1690", "1711"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı İktisat", q: "Osmanlı gümrük rejiminde transit gümrüğüne aşağıdakilerden hangisi denilmektedir?", options: ["Müruriye", "Sınır gümrüğü", "İltizam", "Avarız"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı İktisat", q: "Osmanlı Devleti'nin dış ticaretinde söz sahibi ahidnameli devletler tüccarına ne ad verilirdi?", options: ["Müstemin", "Müstecir", "Avrupalı tüccar", "Avrupa tüccarı"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı İktisat", q: "İktisadî ilişkilerde oluşan dengeleri muhafaza etme ve eski dengeye dönme iradesinin hâkim olduğu Osmanlı iktisadî ilkesi hangisidir?", options: ["Gelenekçilik", "Fiskalizm", "Kapitalizm", "Provizyonizm"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı İktisat", q: "Hazinenin gelirlerinin ve harcamalarının günlük olarak kayıtlarının tutulduğu büroya verilen isim hangisidir?", options: ["Büyük Ruznamçe", "Mukataa", "Küçük Ruznamçe", "Salyane"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı İktisat", q: "Osmanlı Saraylarının buz ve kar ihtiyacını sağlayan idare hangisidir?", options: ["Karhane İdaresi", "Hububat Anbarı", "Matbah-ı Amire", "Istabl-ı Amire"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı İktisat", q: "Hazineye ait gelirleri mümkün olduğu kadar yüksek düzeye çıkarmaya çalışmak ve ulaştığı düzeyin altına inmesini engellemek Osmanlı Devleti'nin hangi temel iktisadi ilkesidir?", options: ["Fiskalizm", "Tradisyonalizm", "Kapitalizm", "Gelenekçilik"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı İktisat", q: "Resmini ödeyerek gümrüklerden geçirilen mallardan tekrar vergi alınmaması için sahiplerine verilen resmi belgenin adı nedir?", options: ["Eda tezkiresi", "Hazine tezkiresi", "Borç tezkiresi", "Sadaret tezkiresi"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı İktisat", q: "Mukataaların ömür boyu satılmak yerine hisselere bölünerek sehm denilen hisse senetlerine göre satılması yöntemine ne ad verilir?", options: ["Esham", "Kaime", "Malikane", "Emanet"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı Teşkilat", q: "Divan toplantılarının yapılmasının ardından alınan kararların padişaha sunulduğu mekâna verilen isim hangisidir?", options: ["Arz Odası", "Bağdat Köşkü", "Hırka-i Saadet Dairesi", "Babüssaade"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı Teşkilat", q: "Mucidinin Matrakçı Nasuh olduğu ileri sürülen ve ferman, berat gibi padişaha ait belgelerle mühimme defterlerinde kullanılan yazı türü hangisidir?", options: ["Divani", "Muhakkak", "Nesih", "Rıka"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı Teşkilat", q: "Kılıç kuşanma merasimi Osmanlı padişahları için nerede yapılırdı?", options: ["Eyüp Sultan Türbesi", "Babüssaade", "Ayasofya", "Topkapı Sarayı"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı Teşkilat", q: "Medreseden mezun olan ilmiye mensuplarının göreve atanıncaya kadar geçen staj döneminde uygulanan kuralları belirleyen sisteme ne ad verilir?", options: ["Mülazemet", "Malikane", "Fetva", "Kanun-ı ilmiye"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı Teşkilat", q: "Kaptanpaşa (Cezayir-i Bahr-i Sefid) eyaletine bağlı sancakların idarecilerine sancak beyi yerine kullanılan unvan hangisidir?", options: ["Derya beyi", "Kaptan beyliği", "Alay beyi", "Koca başı"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı Teşkilat", q: "Osmanlı Devleti'nde seyyid ve şeriflerin işlerini takip etmek ve davalarına bakmak için kurulan teşkilat hangisidir?", options: ["Nakibüleşraf", "Şeyhülislam", "Kadıasker", "Reisülulema"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı Teşkilat", q: "Siyakat yazısı Osmanlı Devleti'nde hangi tür evraklarda kullanılmıştır?", options: ["Tapu-Maliye", "Divan-ı Hümayun", "İrade-Hatt-ı Hümayun", "Kaime-Şukka"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı Teşkilat", q: "XVI. asrın ikinci yarısından itibaren ortaya çıkan, minyatürde sade zemin ve anlatımla gerçekçiliğin yansıtıldığı klasik üslûbun en önemli ustası kimdir?", options: ["Nakkaş Osman", "Matrakçı Nasuh", "Abdullah Nakkaş", "Sinan Bey"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı Teşkilat", q: "Osmanlı Devleti'nde 'hanedanın en yaşlı ve aklı başında üyesinin tahta çıkması' usulü (Ekber ve Erşed) hangi tarihten itibaren uygulanmaya başlanmıştır?", options: ["1617", "1717", "1453", "1685"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı Teşkilat", q: "Kılıç kuşanma merasiminin yapılması için hayırlı gün ve saati tespit eden görevliye verilen ad nedir?", options: ["Müneccimbaşı", "Müsahib", "Muvakkit", "Darüssaade Ağası"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Sömürgecilik", q: "20. yüzyılın hemen başında Kongo'nun ihracatında ilk sırada yer alan ürün aşağıdakilerden hangisidir?", options: ["Kauçuk", "Fildişi", "Altın", "Bakır"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Sömürgecilik", q: "'Hristiyanlık, ticaret ve uygarlık' sloganının savunucusu olan ve ismi Afrika'da köleliğe karşı çıkışıyla özdeşleşen seyyah kimdir?", options: ["David Livingstone", "John Hanning Speke", "Carl Peters", "Richard F. Burton"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Sömürgecilik", q: "Bugün Tayland sınırlarında azınlık olarak yaşamlarını sürdürmekte olan Patani Müslümanları hangi antlaşma sonucunda bu ülkenin hâkimiyetine bırakılmışlardır?", options: ["1909 Bankok Antlaşması", "1824 Londra Antlaşması", "1850 Tientsin Antlaşması", "1842 Nankin Antlaşması"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Sömürgecilik", q: "Avrupalılar tarafından uzun süredir konumu tespit edilmeye çalışılan Nijer Nehri'ne ulaşmayı başaran İskoç seyyah kimdir?", options: ["Mungo Park", "Henry Nicholls", "Joseph Banks", "John Ledyard"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Sömürgecilik", q: "19. yüzyılın sonlarında Çinhindi Yarımadası'nda İngiltere ile Fransa arasında tampon bölge hâline getirilen ülke hangisidir?", options: ["Tayland (Siam)", "Vietnam", "Myanmar (Burma)", "Laos"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Sömürgecilik", q: "II. Leopold Kongosu'nda yerel halk üzerinde kurulan baskı ve işkenceyi ilk fark eden ve buna karşı uluslararası insan hakları mücadelesini örgütleyen kişi kimdir?", options: ["Edmund Dene Morel", "Joseph Conrad", "Adam Hochschild", "Roger Casement"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Sömürgecilik", q: "Portekizliler Hint Okyanusu'nda ticaret yapan gemilere 'cartaz' adı verilen belgelerden alma zorunluluğu getirerek neyin ticareti üzerinde tekel oluşturmaya çalışmışlardır?", options: ["Baharat", "Kumaş", "Şeker", "Köle"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Sömürgecilik", q: "İngiliz Doğu Hindistan Şirketi aşağıdaki hangi savaşta elde ettiği galibiyet sonucunda Bengal'in tamamına hâkim olmuştur?", options: ["Plasi (Plassey) Savaşı", "Sih Savaşları", "Yedi Yıl Savaşları", "1857 Hindistan Bağımsızlık Savaşı"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı Diplomasi", q: "1856 yılından itibaren modern protokol kurallarının uygulandığı Dolmabahçe Sarayı'nda elçi kabulleri hangi salonda yapılmaktaydı?", options: ["Muayene Salonu", "Sünnet Odası", "Camlı Köşk", "Mavi Salon"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı Diplomasi", q: "İlk Londra daimi elçisi olan Yusuf Agah Efendi'nin Sırkatibi Mahmut Raif Efendi tarafından kaleme alınan sefaretname, Türkçe dışındaki hangi dille yazılmıştır?", options: ["Fransızca", "Latince", "Almanca", "Arapça"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı Diplomasi", q: "Kırım'ın statüsüne dair 21 Mart 1779 tarihinde Rusya ile imzalanan diplomatik metin aşağıdakilerden hangisidir?", options: ["Aynalıkavak Tenkihnamesi", "Gülistan Antlaşması", "Kütahya Tenkihnamesi", "Küçük Kaynarca Antlaşması"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı Diplomasi", q: "1856 Paris antlaşmasına delege olarak katılan Paris Sefiri Mehmet Cemil Bey, hangi diplomat kökenli devlet adamının oğludur?", options: ["Mustafa Reşit Paşa", "Keçecizade Fuat Paşa", "Mehmet Namık Paşa", "Mahmut Nedim Paşa"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı Diplomasi", q: "Rusya ile imzalanan 1918 tarihli Brest-Litovsk Antlaşması ile 'elviye-i selase' denilen hangi vilayetler Osmanlı'ya iade edilmiştir?", options: ["Batum-Ardahan-Kars", "Manastır-Selanik-Kosova", "Kars-Van-Erzincan", "Edirne-Kırklareli-Lüleburgaz"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı Diplomasi", q: "1811 tarihinde İran'a gönderilen Yasincizade Seyyit Abdülvehhap Efendi maiyetindeki Bozoklu Osman Şakir Efendi'nin kaleme aldığı 'Musavver İran Sefaretnâmesi'nin ayırt edici özelliği nedir?", options: ["Renkli ve resimli olması", "İran seçimleri hakkında bilgi vermesi", "İran petrolleri hakkında bilgi vermesi", "Ceylan derisine yazılmış olması"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı Diplomasi", q: "Osmanlı diplomasi uygulamasında kara yolu ile gelip Osmanlı sınırından giren elçilik heyetlerini karşılamak üzere tayin edilen görevli kimdir?", options: ["Mihmandar", "Balyos", "Kişizade", "Beylikçi"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı Diplomasi", q: "Osmanlı diplomasi tarihinde 1699 Karlofça Antlaşması müzakerelerinde gösterdiği başarı ile reisülküttapların dış politikada ağırlıklarının artmasını sağlayan devlet adamı kimdir?", options: ["Rami Mehmet Paşa", "Keçecizade Mehmet Fuat Paşa", "Mustafa Reşit Paşa", "Baltacı Mehmet Paşa"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı Diplomasi", q: "Osmanlı'da sürekli diplomasiye geçiş sonrası ilk daimi elçi Yusuf Agâh Efendi'ye 1793'te İngiliz elçisinin sahip olduğu büyükelçi rütbesinin verilmesiyle diplomaside ilk defa hangi esas uygulanmıştır?", options: ["Mütekabiliyet", "Eman", "Ahidname", "Teşrifat"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı Diplomasi", q: "Diplomasi tarihi bakımından önemli olan ve Türk Tarih Kurumu tarafından basılan 'Osmanlı Sefirleri ve Sefaretnâmeleri' adlı eserin yazarı kimdir?", options: ["Faik Reşit Unat", "İlber Ortaylı", "Enver Ziya Karal", "Carter V. Findley"], answer: 0 },
+      { tier: 3, type: "text", category: "AUZEF Osmanlı Diplomasi", q: "Osmanlı'da Hariciye Teşrifatçılığı 1846'da kurulduktan sonra büyükelçi statüsünde olmak üzere ilk protokol 1847'de İstanbul'a gelen hangi büyükelçiliğe uygulanmıştır?", options: ["Papalık", "Portekiz", "Amerika", "Venedik"], answer: 0 }
     ];
 
     const CHARADES_DATA = {
@@ -3104,135 +3342,6 @@
       { step: 10, pts: 400, label: "400 Puan", safe: false },
       { step: 11, pts: 650, label: "650 Puan", safe: false },
       { step: 12, pts: 1000, label: "1.000 PUAN 👑", safe: true }
-    ];
-
-    /* 120 SORULUK MARATON & GERÇEK MİLYONER ZORLUK SEVİYESİ HAVUZU (3 Kademe x 40 Soru) */
-    let MILLIONAIRE_QUESTIONS = [
-      /* ==================== KADEME 1 (1-4. SORULAR: ORTA-ÜST GENEL KÜLTÜR & GÜNCEL - 40 SORU) ==================== */
-      { tier: 1, type: "text", category: "Güncel & Teknoloji", q: "Üretken yapay zeka sistemlerinin temelini oluşturan 'Transformer' mimarisi hangi teknoloji şirketinin araştırmacıları tarafından 2017'de yayımlanan makaleyle tanıtılmıştır?", options: ["Google", "OpenAI", "Microsoft", "IBM"], answer: 0 },
-      { tier: 1, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Semicenk Düşer Aklıma", q: "Dinlediğiniz 'Düşer Aklıma' şarkısıyla son yılların en çok dinlenen Türkçe pop hitlerinden birine imza atan sanatçı kimdir?", options: ["Semicenk", "Mert Demir", "Emir Can İğrek", "Buray"], answer: 0 },
-      { tier: 1, type: "video", scene: "orbit", category: "Video Sahne Sorusu 🎬", q: "Ekrandaki Güneş sistemi animasyonunda kendi ekseni etrafında dönüşünü Güneş etrafındaki dolanma süresinden daha uzun sürede tamamlayan gezegen hangisidir?", options: ["Venüs", "Mars", "Merkür", "Jüpiter"], answer: 0 },
-      { tier: 1, type: "text", category: "Uzay & Bilim", q: "Türkiye'nin ilk astronotu Alper Gezeravcı'nın Uluslararası Uzay İstasyonu'nda (ISS) gerçekleştirdiği bilimsel görev kaç gün sürmüştür?", options: ["21 gün", "14 gün", "30 gün", "10 gün"], answer: 0 },
-      { tier: 1, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Zeynep Bastık Lan", q: "Dinlediğiniz 'Lan' şarkısının söz ve müziği hangi sanatçıya aittir?", options: ["Mabel Matiz", "Edis", "Oğuzhan Koç", "Emir Can İğrek"], answer: 0 },
-      { tier: 1, type: "text", category: "Kültür & Sanat", q: "İstiklal Marşı'mızın günümüzde çalınan resmi bestesi Osman Zeki Üngör'e aittir. 1924-1930 yılları arasında çalınan ilk resmi bestesi ise kime aitti?", options: ["Ali Rıfat Çağatay", "Cemal Reşit Rey", "Ahmet Adnan Saygun", "Zeki Üngör"], answer: 0 },
-      { tier: 1, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "KÖFN Bi Tek Ben Anlarım", q: "Dinlediğiniz 'Bi' Tek Ben Anlarım' parçasını seslendiren ve Salman Tin ile Bilge Kağan Etil'den oluşan ikili hangisidir?", options: ["KÖFN", "Madrigal", "Dedublüman", "İkilem"], answer: 0 },
-      { tier: 1, type: "text", category: "Spor & Güncel", q: "2024 Paris Olimpiyatları'nda atıcılık 10m havalı tabanca karma takım kategorisinde Şevval İlayda Tarhan ile birlikte gümüş madalya kazanan milli sporcumuz kimdir?", options: ["Yusuf Dikeç", "İsmail Keleş", "Mete Gazoz", "Ömer Akgün"], answer: 0 },
-      { tier: 1, type: "text", category: "Coğrafya", q: "Türkiye'de hem Karadeniz'e hem de Marmara Denizi'ne kıyısı bulunan illerimiz hangileridir?", options: ["İstanbul, Kocaeli ve Kırklareli", "Sadece İstanbul ve Kocaeli", "İstanbul, Tekirdağ ve Sakarya", "Kocaeli, Sakarya ve Düzce"], answer: 0 },
-      { tier: 1, type: "text", category: "Edebiyat", q: "Türk edebiyatında 'Toplumcu Gerçekçi' çizginin öncülerinden Sabahattin Ali'nin Almanya yıllarından izler taşıyan ve Raif Efendi'nin hikayesini anlatan romanı hangisidir?", options: ["Kürk Mantolu Madonna", "Kuyucaklı Yusuf", "İçimizdeki Şeytan", "Değirmen"], answer: 0 },
-      { tier: 1, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Simge Aşkın Olayım", q: "Dinlediğiniz 'Aşkın Olayım' şarkısının söz ve müziği hangi sanatçıya aittir?", options: ["Onurr (Onur Özdemir)", "Sezen Aksu", "Ersay Üner", "Mabel Matiz"], answer: 0 },
-      { tier: 1, type: "text", category: "Tarih", q: "Türkiye Büyük Millet Meclisi tarafından 'Gazi' unvanı ve 'Mareşal' rütbesi Mustafa Kemal Atatürk'e hangi zaferin ardından verilmiştir?", options: ["Sakarya Meydan Muharebesi", "Büyük Taarruz", "II. İnönü Muharebesi", "Çanakkale Zaferi"], answer: 0 },
-      { tier: 1, type: "text", category: "Gastronomi & Kültür", q: "Türk kahvesi 2013 yılında UNESCO tarafından hangi listeye dahil edilerek uluslararası kültürel miras tescili almıştır?", options: ["Somut Olmayan Kültürel Miras Listesi", "Dünya Doğa Mirası Listesi", "Tehlike Altındaki Miraslar Listesi", "Dünya Belleği Programı"], answer: 0 },
-      { tier: 1, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Madrigal Seni Dert Etmeler", q: "Dinlediğiniz 'Seni Dert Etmeler' şarkısıyla geniş kitlelere ulaşan Kocaeli çıkışlı müzik grubu hangisidir?", options: ["Madrigal", "Mor ve Ötesi", "Dolu Kadehi Ters Tut", "Pinhani"], answer: 0 },
-      { tier: 1, type: "text", category: "Sinema", q: "Rıfat Ilgaz'ın aynı adlı eserinden uyarlanan ve 1975 yılında Ertem Eğilmez tarafından yönetilen 'Hababam Sınıfı' filminde 'Kel Mahmut' karakterini kim canlandırmıştır?", options: ["Münir Özkul", "Şener Şen", "Halit Akçatepe", "Sıtkı Akçatepe"], answer: 0 },
-      { tier: 1, type: "text", category: "Bilim", q: "Atmosfer basıncını ölçmek için kullanılan ve cıvalı modelini 1643 yılında Evangelista Torricelli'nin icat ettiği ölçüm cihazı hangisidir?", options: ["Barometre", "Termometre", "Higrometre", "Anemometre"], answer: 0 },
-      { tier: 1, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Edis Martılar", q: "Dinlediğiniz 'Martılar' şarkısını seslendiren ve Londra doğumlu olan Türk pop yıldızı kimdir?", options: ["Edis", "Murat Boz", "Buray", "Oğuzhan Koç"], answer: 0 },
-      { tier: 1, type: "text", category: "Coğrafya", q: "Avrupa ve Asya kıtalarını birbirinden ayıran doğal sınırlar arasında aşağıdaki dağ sıralarından hangisi yer alır?", options: ["Ural Dağları ve Kafkas Dağları", "Alpler ve Pireneler", "Karpatlar ve Balkan Dağları", "Apeninler ve İskandinav Dağları"], answer: 0 },
-      { tier: 1, type: "text", category: "Spor", q: "Modern futbol kurallarına göre kaleci hariç bir takımın maçı sürdürebilmesi için sahada bulunması gereken minimum oyuncu sayısı kaçtır?", options: ["7", "8", "9", "6"], answer: 0 },
-      { tier: 1, type: "text", category: "Teknoloji", q: "İnternet sitelerinde cihazlar arası veri alışverişini şifreleyerek güvenli hale getiren SSL/TLS sertifikasının güncel ve yaygın kullanılan sürümü hangisidir?", options: ["TLS 1.3", "HTTP 1.0", "POP3", "Telnet"], answer: 0 },
-      { tier: 1, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Sefo Bilmem Mi", q: "Dinlediğiniz 'Bilmem Mi?' şarkısını seslendiren Samsunlu rap/pop sanatçısı kimdir?", options: ["Sefo", "Çakal", "Lvbel C5", "Blok3"], answer: 0 },
-      { tier: 1, type: "text", category: "Kültür", q: "Geleneksel Türk gölge oyunu Karagöz ve Hacivat'ta oyunun oynatıldığı beyaz perdeye ne ad verilir?", options: ["Ayna (Küşteri Meydanı)", "Hayal Perdesi", "Orta Oyunu", "Meddah Kürsüsü"], answer: 0 },
-      { tier: 1, type: "text", category: "Coğrafya", q: "Türkiye'nin en doğusu ile en batısı arasındaki yerel saat farkı yaklaşık kaç dakikadır?", options: ["76 dakika", "60 dakika", "90 dakika", "45 dakika"], answer: 0 },
-      { tier: 1, type: "text", category: "Edebiyat", q: "Antoine de Saint-Exupéry'nin dünya klasiği 'Küçük Prens' kitabında Küçük Prens'in yaşadığı ve üç yanardağı ile bir gülü bulunan gezegenin adı nedir?", options: ["B-612 Asteroiti", "X-104 Gezegeni", "Alfa Centauri", "Proxima B"], answer: 0 },
-      { tier: 1, type: "text", category: "Bilim", q: "İnsan gözünün ışığa duyarlı hücrelerinin bulunduğu ve görüntünün ters olarak oluştuğu göz tabakası hangisidir?", options: ["Retina (Ağ Tabaka)", "Kornea", "İris", "Göz Merceği"], answer: 0 },
-      { tier: 1, type: "text", category: "Tarih", q: "Osmanlı Devleti'nde ilk resmi gazete olan 'Takvim-i Vekayi' hangi padişah döneminde çıkarılmıştır?", options: ["II. Mahmud", "Abdülmecid", "III. Selim", "II. Abdülhamid"], answer: 0 },
-      { tier: 1, type: "text", category: "Sinema", q: "2020 Oscar Ödülleri'nde 'En İyi Film' ödülünü kazanarak bu kategoride ödül alan İngilizce dışındaki ilk film olan Güney Kore yapımı eser hangisidir?", options: ["Parazit (Parasite)", "İhtiyar Delikanlı (Oldboy)", "Ayrılma Kararı", "Minari"], answer: 0 },
-      { tier: 1, type: "text", category: "Sanat", q: "Ünlü ressam Osman Hamdi Bey'in 1906 yılında tamamladığı ve Pera Müzesi'nde sergilenen dünyaca ünlü tablosu hangisidir?", options: ["Kaplumbağa Terbiyecisi", "Silah Taciri", "Kur'an Okuyan Kız", "Mimozalı Kadın"], answer: 0 },
-      { tier: 1, type: "text", category: "Coğrafya", q: "Kuzey Yarımküre'de kış gündönümü olan 21 Aralık tarihinde Türkiye'de en uzun gecenin yaşandığı ilimiz hangisidir?", options: ["Sinop", "Hatay", "Edirne", "Iğdır"], answer: 0 },
-      { tier: 1, type: "text", category: "Genel Kültür", q: "Uluslararası telefon kodu '+90' olan Türkiye'nin internet alan adı uzantısı '.tr' hangi kurum tarafından yönetilmektedir?", options: ["BTK (TRABİS)", "TÜBİTAK", "TRT", "ASELSAN"], answer: 0 },
-      { tier: 1, type: "text", category: "Müzik & Tarih", q: "Batı klasik müziğinde işitme yetisini tamamen kaybetmesine rağmen 9. Senfoni'yi besteleyen Alman besteci kimdir?", options: ["Ludwig van Beethoven", "Wolfgang Amadeus Mozart", "Johann Sebastian Bach", "Franz Schubert"], answer: 0 },
-      { tier: 1, type: "text", category: "Bilim", q: "Periyodik tabloda atom numarası 1 olan ve evrende en bol bulunan element hangisidir?", options: ["Hidrojen", "Helyum", "Karbon", "Oksijen"], answer: 0 },
-      { tier: 1, type: "text", category: "Coğrafya", q: "Dünyanın en uzun kara sınırına sahip iki ülkesi hangileridir?", options: ["ABD ve Kanada", "Rusya ve Çin", "Arjantin ve Şili", "Brezilya ve Peru"], answer: 0 },
-      { tier: 1, type: "text", category: "Spor", q: "Satrançta 'Rok' hamlesi hangi iki taş arasında yapılır?", options: ["Şah ve Kale", "Şah ve Vezir", "Vezir ve Kale", "Şah ve Fil"], answer: 0 },
-      { tier: 1, type: "text", category: "Edebiyat", q: "Yusuf Atılgan'ın 'Aylak Adam' romanının başkahramanının adı nedir?", options: ["C.", "Zebercet", "Raif", "Turgut"], answer: 0 },
-      { tier: 1, type: "text", category: "Tarih", q: "Kurtuluş Savaşı sırasında Ankara'da açılan ilk Türkiye Büyük Millet Meclisi binası günümüzde hangi isimle müze olarak hizmet vermektedir?", options: ["Kurtuluş Savaşı Müzesi", "Cumhuriyet Müzesi", "Etnografya Müzesi", "Anadolu Medeniyetleri Müzesi"], answer: 0 },
-      { tier: 1, type: "text", category: "Güncel Teknoloji", q: "Türkiye'nin yerli otomobili Togg'un Gemlik'teki teknoloji kampüsünde batarya üretimi için ortaklık kurduğu küresel enerji şirketi hangisidir?", options: ["Farasis Energy", "CATL", "Panasonic", "LG Chem"], answer: 0 },
-      { tier: 1, type: "text", category: "Bilim", q: "Güneş tutulması Ay'ın hangi evresinde gerçekleşir?", options: ["Yeni Ay", "Dolunay", "İlk Dördün", "Son Dördün"], answer: 0 },
-      { tier: 1, type: "text", category: "Kültür", q: "Mevlana Celaleddin Rumi'nin vefat gecesini 'Düğün Gecesi' anlamında ifade eden kavram hangisidir?", options: ["Şeb-i Arus", "Sema", "Mesnevi", "Vuslat"], answer: 0 },
-      { tier: 1, type: "text", category: "Coğrafya", q: "Akdeniz'i Atlas Okyanusu'na bağlayan dar su geçidinin adı nedir?", options: ["Cebelitarık Boğazı", "Süveyş Kanalı", "Hürmüz Boğazı", "Babülmendep Boğazı"], answer: 0 },
-
-      /* ==================== KADEME 2 (5-8. SORULAR: MARATON ZORLUK SEVİYESİ - 40 SORU) ==================== */
-      { tier: 2, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Mert Demir Ateşe Düştüm", q: "Dinlediğiniz 'Ateşe Düştüm' şarkısının sözlerinde Mert Demir'e eşlik eden ve aynı zamanda şarkının ortak söz yazarı olan sanatçı kimdir?", options: ["Mela Bedel", "Melike Şahin", "Zeynep Bastık", "Güneş"], answer: 0 },
-      { tier: 2, type: "video", scene: "wave", category: "Video Sahne Sorusu 🎬", q: "Ekrandaki dalga grafiğinde, bir dalganın ardışık iki tepe noktası arasındaki yatay mesafeye fizikte ne ad verilir?", options: ["Dalga Boyu (Lambda)", "Genlik (Amplitüd)", "Periyot", "Frekans"], answer: 0 },
-      { tier: 2, type: "text", category: "Spor & Tarih", q: "EURO 2024 son 16 turunda Avusturya'ya karşı 57. saniyede attığı golle Avrupa Şampiyonası eleme turları tarihinin en erken golünü atan milli futbolcumuz kimdir?", options: ["Merih Demiral", "Arda Güler", "Hakan Çalhanoğlu", "Barış Alper Yılmaz"], answer: 0 },
-      { tier: 2, type: "text", category: "Coğrafya", q: "Güney Amerika'da yer alan ve kıyısı bulunmadığı için 'denize çıkışı olmayan (kara ülkesi)' iki ülke hangileridir?", options: ["Bolivya ve Paraguay", "Uruguay ve Ekvador", "Peru ve Kolombiya", "Şili ve Surinam"], answer: 0 },
-      { tier: 2, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Emir Can İğrek Ali Cabbar", q: "Dinlediğiniz 'Ali Cabbar' türkü/şarkı formundaki eser hangi şehrimizin bir köyünde yaşanan gerçek bir hikayeden esinlenilmiştir?", options: ["Tekirdağ", "Kırklareli", "Edirne", "Çanakkale"], answer: 0 },
-      { tier: 2, type: "text", category: "Sinema", q: "Nuri Bilge Ceylan'ın 2014 Cannes Film Festivali'nde Altın Palmiye kazanan 'Kış Uykusu' filmi hangi bölgede çekilmiştir?", options: ["Kapadokya (Ürgüp)", "Mardin (Midyat)", "Kars (Sarıkamış)", "Çanakkale (Yenice)"], answer: 0 },
-      { tier: 2, type: "video", scene: "bosphorus", category: "Video Sahne Sorusu 🎬", q: "İstanbul Boğazı'nın Karadeniz girişine en yakın konumda bulunan ve 2016 yılında hizmete açılan üçüncü köprünün adı nedir?", options: ["Yavuz Sultan Selim Köprüsü", "Fatih Sultan Mehmet Köprüsü", "15 Temmuz Şehitler Köprüsü", "Osmangazi Köprüsü"], answer: 0 },
-      { tier: 2, type: "text", category: "Coğrafya", q: "Dünyadaki tüm yüzey tatlı sularının yaklaşık %20'sini barındıran ve 1.642 metre derinliğiyle dünyanın en derin gölü olan Baykal Gölü hangi ülkededir?", options: ["Rusya", "Kazakistan", "Kanada", "Moğolistan"], answer: 0 },
-      { tier: 2, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Tarkan Kuzu Kuzu", q: "Dinlediğiniz 'Kuzu Kuzu' şarkısının yer aldığı ve 2001 yılında yayımlanan Tarkan albümünün adı nedir?", options: ["Karma", "Ölürüm Sana", "Dudu", "Aacayipsin"], answer: 0 },
-      { tier: 2, type: "text", category: "Bilim", q: "İnsan vücudundaki en küçük üç kemik (çekiç, örs ve üzengi) hangi duyu organımızın içinde yer alır?", options: ["Kulak", "Burun", "Göz", "Dil"], answer: 0 },
-      { tier: 2, type: "text", category: "Edebiyat", q: "Reşat Nuri Güntekin'in 'Çalıkuşu' romanında Feride'nin öğretmenlik yapmak üzere gittiği ilk Anadolu şehri hangisidir?", options: ["Bursa (Zeyniler Köyü)", "İzmir", "Konya", "Kuşadası"], answer: 0 },
-      { tier: 2, type: "text", category: "Tarih", q: "Osmanlı Devleti'nin I. Dünya Savaşı'ndan çekilmesini sağlayan Mondros Ateşkes Antlaşması hangi savaş gemisinde imzalanmıştır?", options: ["HMS Agamemnon", "HMS Dreadnought", "SMS Goeben (Yavuz)", "HMS Victory"], answer: 0 },
-      { tier: 2, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Dedublüman Belki", q: "Dinlediğiniz 'Belki' şarkısıyla milyonlarca dinlenmeye ulaşan Dedublüman grubu hangi Karadeniz ilimizde kurulmuştur?", options: ["Trabzon", "Rize", "Samsun", "Ordu"], answer: 0 },
-      { tier: 2, type: "text", category: "Coğrafya", q: "Güneydoğu Anadolu Projesi (GAP) kapsamında Fırat Nehri üzerinde inşa edilen ve Türkiye'nin en büyük barajı olan yapı hangisidir?", options: ["Atatürk Barajı", "Keban Barajı", "Karakaya Barajı", "Ilısu Barajı"], answer: 0 },
-      { tier: 2, type: "text", category: "Bilim", q: "Periyodik tabloda 'W' kimyasal sembolü ile gösterilen ve ampul filamanlarında kullanılan yüksek erime noktalı element hangisidir?", options: ["Tungsten (Volfram)", "Bizmut", "Vanadyum", "Zirkonyum"], answer: 0 },
-      { tier: 2, type: "text", category: "Sinema", q: "Christopher Nolan'ın yönettiği 'Başlangıç' (Inception) filminde rüya katmanlarında zamanın akış hızı gerçek dünyaya göre nasıldır?", options: ["Çok daha yavaş akar (rüya süresi uzar)", "Aynı hızda akar", "Çok daha hızlı akar", "Zaman geriye doğru akar"], answer: 0 },
-      { tier: 2, type: "video", scene: "orbit", category: "Video Sahne Sorusu 🎬", q: "Güneş sistemindeki gezegenler arasında eksen eğikliği yaklaşık 98 derece olduğu için yörüngesinde adeta 'yan yatmış bir varil gibi' yuvarlanarak dönen gezegen hangisidir?", options: ["Uranüs", "Neptün", "Satürn", "Merkür"], answer: 0 },
-      { tier: 2, type: "text", category: "Edebiyat", q: "Oğuz Atay'ın Türk edebiyatında postmodernizmin başyapıtı sayılan 'Tutunamayanlar' romanında, Turgut Özben'in intihar eden yakın arkadaşının adı nedir?", options: ["Selim Işık", "Hikmet Benol", "Coşkun Ermiş", "Süleyman Kargı"], answer: 0 },
-      { tier: 2, type: "text", category: "Spor", q: "Tenis tarihinde dört Grand Slam turnuvasını (Avustralya Açık, Fransa Açık, Wimbledon, ABD Açık) aynı takvim yılı içinde kazanan son erkek tenisçi kimdir?", options: ["Rod Laver (1969)", "Roger Federer", "Novak Djokovic", "Rafael Nadal"], answer: 0 },
-      { tier: 2, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Melike Şahin Diva Yorgun", q: "Dinlediğiniz 'Diva Yorgun' şarkısını seslendiren Melike Şahin, solo kariyerinden önce hangi ünlü psikedelik rock grubunun solistliğini yapmıştır?", options: ["Baba Zula", "Altın Gün", "Gaye Su Akyol", "Lalalar"], answer: 0 },
-      { tier: 2, type: "text", category: "Coğrafya", q: "Türkiye'nin en fazla ille sınırı bulunan (tam 8 komşu ile sahip) şehri hangisidir?", options: ["Konya", "Ankara", "Kayseri", "Afyonkarahisar"], answer: 0 },
-      { tier: 2, type: "text", category: "Bilim", q: "Kırmızı kan hücrelerinin (alyuvarların) üretildiği ve insan vücudundaki en büyük lenfoid organ olan yapı hangisidir?", options: ["Dalak", "Pankreas", "Karaciğer", "Böbreküstü Bezi"], answer: 0 },
-      { tier: 2, type: "text", category: "Güncel & Uzay", q: "James Webb Uzay Teleskobu, evrenin ilk galaksilerini gözlemleyebilmek için ağırlıklı olarak hangi ışık spektrumunda gözlem yapmaktadır?", options: ["Kızılötesi (Infrared)", "Morötesi (Ultraviyole)", "Gama Işınları", "X-Işınları"], answer: 0 },
-      { tier: 2, type: "text", category: "Tarih", q: "Anıtkabir'in mimari projesini hazırlayan Türk mimar ikilisi kimlerdir?", options: ["Emin Onat ve Orhan Arda", "Vedat Tek ve Mimar Kemaleddin", "Sedat Hakkı Eldem ve Turgut Cansever", "Doğan Tekeli ve Sami Sisa"], answer: 0 },
-      { tier: 2, type: "text", category: "Sanat", q: "İspanyol ressam Pablo Picasso'nun 1937 yılında İspanya İç Savaşı sırasındaki bombalamayı anlattığı anıtsal siyah-beyaz tablosunun adı nedir?", options: ["Guernica", "Avignonlu Kızlar", "Ağlayan Kadın", "Yaşlı Gitarist"], answer: 0 },
-      { tier: 2, type: "text", category: "Coğrafya", q: "Avrupa Birliği'nin başkenti kabul edilen Brüksel'in de yer aldığı Belçika'da resmi dil olarak hangi üç dil konuşulmaktadır?", options: ["Felemenkçe, Fransızca ve Almanca", "Fransızca, İngilizce ve Almanca", "Felemenkçe, İngilizce ve Lüksemburgca", "Fransızca, İtalyanca ve Almanca"], answer: 0 },
-      { tier: 2, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Duman Seni Kendime Sakladım", q: "Dinlediğiniz 'Seni Kendime Sakladım' albümüne adını veren Duman şarkısı kaç yılında yayımlanmıştır?", options: ["2005", "1999", "2002", "2009"], answer: 0 },
-      { tier: 2, type: "text", category: "Bilim", q: "Suyun +4 °C'de en yüksek yoğunluğa sahip olmasının göller ve denizlerdeki canlı yaşamı için en kritik sonucu nedir?", options: ["Suyun üstten donması ve dipte yaşamın sürmesi", "Suyun daha hızlı buharlaşması", "Tuzluluk oranının sabit kalması", "Dalga boyunun küçülmesi"], answer: 0 },
-      { tier: 2, type: "text", category: "Sinema", q: "Muhsin Ertuğrul'un yönettiği ve 1953 yılında yayımlanan, Türk sinema tarihinin ilk renkli uzun metrajlı filmi hangisidir?", options: ["Halıcı Kız", "Lale Devri", "Ateşten Gömlek", "Vurun Kahpeye"], answer: 0 },
-      { tier: 2, type: "text", category: "Coğrafya", q: "Hem Ekvator çizgisinin hem de Başlangıç Meridyeni'nin (0° Greenwich) kesiştiği nokta hangi okyanusta yer alır?", options: ["Atlas Okyanusu (Gine Körfezi)", "Hint Okyanusu", "Büyük Okyanus", "Güney Okyanusu"], answer: 0 },
-      { tier: 2, type: "text", category: "Teknoloji", q: "Bilgisayar bilimlerinde verilerin geçici olarak tutulduğu 'RAM' belleğin açılımı nedir?", options: ["Random Access Memory", "Read Always Memory", "Rapid Application Module", "Remote Access Mainframe"], answer: 0 },
-      { tier: 2, type: "text", category: "Edebiyat", q: "Yaşar Kemal'in Çukurova'nın toplumsal yapısını anlattığı ve 4 ciltte tamamladığı ünlü destansı roman serisi hangisidir?", options: ["İnce Memed", "Yer Demir Gök Bakır", "Demirciler Çarşısı Cinayeti", "Teneke"], answer: 0 },
-      { tier: 2, type: "text", category: "Tarih", q: "1071 Malazgirt Meydan Muharebesi'nde Büyük Selçuklu Sultanı Alparslan'a esir düşen Bizans İmparatoru kimdir?", options: ["IV. Romen Diyojen", "I. Aleksios Komnenos", "II. Basileios", "XI. Konstantinos"], answer: 0 },
-      { tier: 2, type: "text", category: "Bilim", q: "Güneş ışığının bir prizmadan geçerken renklerine ayrılması olayına fizikte ne ad verilir?", options: ["Kırınım ve Dispersiyon (Tayf Oluşumu)", "Tam Yansıma", "Kutuplanma", "Soğurulma"], answer: 0 },
-      { tier: 2, type: "text", category: "Kültür", q: "UNESCO Dünya Mirası Listesi'nde yer alan ve 'Sakin Şehir' (Cittaslow) unvanını Türkiye'de alan ilk ilçe hangisidir?", options: ["Seferihisar (İzmir)", "Akyaka (Muğla)", "Taraklı (Sakarya)", "Halfeti (Şanlıurfa)"], answer: 0 },
-      { tier: 2, type: "text", category: "Sinema", q: "1972 yapımı 'Baba' (The Godfather) filminde Don Vito Corleone karakterini canlandıran Marlon Brando, kazandığı Oscar ödülünü neden reddetmiştir?", options: ["Hollywood'un Kızılderililere yaklaşımını protesto etmek için", "Hastalandığı için", "Filmin kurgusunu beğenmediği için", "Akademi kurallarına karşı çıktığı için"], answer: 0 },
-      { tier: 2, type: "text", category: "Coğrafya", q: "Kanada'nın Fransızca konuşulan en büyük eyaleti olan ve başkenti Quebec City olan bölgesi hangisidir?", options: ["Québec", "Ontario", "Alberta", "British Columbia"], answer: 0 },
-      { tier: 2, type: "text", category: "Fizik", q: "Elektrik devresinde direnç birimi 'Ohm', elektrik yükü birimi 'Coulomb' iken elektrik sığası (kapasitans) birimi nedir?", options: ["Farad", "Henry", "Tesla", "Weber"], answer: 0 },
-      { tier: 2, type: "text", category: "Tarih", q: "Cumhuriyet döneminde 1928 yılında gerçekleştirilen Harf İnkılabı'nın ardından halka yeni alfabeyi öğretmek amacıyla açılan kurumların adı nedir?", options: ["Millet Mektepleri", "Halkevleri", "Köy Enstitüleri", "Darülfünun"], answer: 0 },
-      { tier: 2, type: "text", category: "Astronomi", q: "Dünya'dan bakıldığında gece gökyüzündeki en parlak yıldız olan ve Büyük Köpek (Canis Major) takımyıldızında yer alan yıldız hangisidir?", options: ["Sirius (Akyıldız)", "Vega", "Betelgeuse", "Polaris (Kutup Yıldızı)"], answer: 0 },
-
-      /* ==================== KADEME 3 (9-12. SORULAR: BÜYÜK FİNAL / 1 MİLYON SEVİYESİ - 40 SORU) ==================== */
-      { tier: 3, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Barış Manço Yaz Dostum", q: "Dinlediğiniz 'Yaz Dostum' şarkısının da yer aldığı ve Barış Manço'nun 1988 yılında çıkardığı kült albümün adı nedir?", options: ["Ful Aksesuar '88 Manço: Sahibinden İhtiyaçtan", "Sözüm Meclisten Dışarı", "24 Ayar", "Darısı Başınıza"], answer: 0 },
-      { tier: 3, type: "video", scene: "bosphorus", category: "Video Sahne Sorusu 🎬", q: "1973 yılında açılan Boğaziçi Köprüsü'nün (15 Temmuz Şehitler Köprüsü) mühendislik tasarımını gerçekleştiren İngiliz firma hangisidir?", options: ["Freeman Fox & Partners", "Arup Group", "Foster + Partners", "Balfour Beatty"], answer: 0 },
-      { tier: 3, type: "text", category: "Bilim & Tarih", q: "Hem Fizik (1903) hem de Kimya (1911) alanlarında iki kez Nobel Ödülü kazanan Marie Curie'nin keşfettiği iki radyoaktif element hangileridir?", options: ["Polonyum ve Radyum", "Uranyum ve Toryum", "Plütonyum ve Sezyum", "Radon ve Aktinyum"], answer: 0 },
-      { tier: 3, type: "text", category: "Cumhuriyet Tarihi", q: "1929 yılında Cumhuriyet gazetesi tarafından düzenlenen ilk güzellik yarışmasında Türkiye Güzeli seçilen isim kimdir?", options: ["Feriha Tevfik", "Keriman Halis Ece", "Mebrure Sami", "Mübeccel Namık"], answer: 0 },
-      { tier: 3, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Sezen Aksu Gidiyorum", q: "Dinlediğiniz 'Gidiyorum' şarkısının bestecisi ve Sezen Aksu'nun 1989 tarihli 'Sezen Aksu Söylüyor' albümünün müzik direktörü olan usta müzisyen kimdir?", options: ["Onno Tunç", "Atilla Özdemiroğlu", "Garo Mafyan", "Aykut Gürel"], answer: 0 },
-      { tier: 3, type: "text", category: "Mimarlık & Tarih", q: "Mimar Sinan'ın 'ustalık eserim' dediği Edirne Selimiye Camii'nin inşası hangi Osmanlı padişahı döneminde tamamlanmıştır?", options: ["II. Selim", "Kanuni Sultan Süleyman", "III. Murad", "I. Süleyman"], answer: 0 },
-      { tier: 3, type: "video", scene: "wave", category: "Video Sahne Sorusu 🎬", q: "Kuantum fiziğinde bir parçacığın konumunun ve momentumunun aynı anda tam bir kesinlikle ölçülemeyeceğini ifade eden 'Belirsizlik İlkesi' kime aittir?", options: ["Werner Heisenberg", "Erwin Schrödinger", "Max Planck", "Niels Bohr"], answer: 0 },
-      { tier: 3, type: "text", category: "Arkeoloji & Tarih", q: "Şanlıurfa'daki Göbeklitepe kazılarını 1995 yılından 2014'teki vefatına kadar yöneterek buranın neolitik bir tapınak merkezi olduğunu dünyaya kanıtlayan Alman arkeolog kimdir?", options: ["Klaus Schmidt", "Heinrich Schliemann", "Howard Carter", "Arthur Evans"], answer: 0 },
-      { tier: 3, type: "text", category: "Bilim & Keşif", q: "Alexander Fleming 1928'de Penisilin'i keşfettikten sonra, onu saflaştırıp seri üretilebilir bir ilaca dönüştürerek Fleming ile birlikte 1945 Nobel Tıp Ödülü'nü paylaşan iki bilim insanı kimlerdir?", options: ["Howard Florey ve Ernst Boris Chain", "Jonas Salk ve Albert Sabin", "Selman Waksman ve Gerhard Domagk", "Frederick Banting ve Charles Best"], answer: 0 },
-      { tier: 3, type: "text", category: "Antik Tarih", q: "Antik Dünyanın Yedi Harikası'ndan biri olan Halikarnas Mozolesi, günümüzde Türkiye'nin hangi ilçesinde inşa edilmişti?", options: ["Bodrum (Muğla)", "Selçuk (İzmir)", "Fethiye (Muğla)", "Bergama (İzmir)"], answer: 0 },
-      { tier: 3, type: "text", category: "Edebiyat", q: "Orhan Pamuk'un 2006 Nobel Edebiyat Ödülü'nü alırken İsveç Akademisi'nde yaptığı tarihi konuşmanın başlığı nedir?", options: ["Babamın Bavulu", "Öteki Renkler", "Manzaradan Parçalar", "Saf ve Düşünceli Romancı"], answer: 0 },
-      { tier: 3, type: "text", category: "Kimya & Dil", q: "Periyodik tabloda sembolü Latince adından gelen elementlerden 'Sb' hangi elementi temsil eder?", options: ["Antimon (Stibium)", "Kalay (Stannum)", "Stronsiyum", "Skandiyum"], answer: 0 },
-      { tier: 3, type: "text", category: "Tarih & Bilim", q: "17. yüzyılda kendi icadı olan barutlu fişeklerle Sarayburnu'ndan dikey uçuş gerçekleştiren Osmanlı bilgini Lagari Hasan Çelebi, bu gösteriyi hangi padişahın kızının doğum şenliklerinde yapmıştır?", options: ["IV. Murad", "I. Ahmed", "Genç Osman", "Sultan İbrahim"], answer: 0 },
-      { tier: 3, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Cem Karaca Tamirci Çırağı", q: "Dinlediğiniz 'Tamirci Çırağı' şarkısını Cem Karaca hangi orkestra eşliğinde 1975 yılında plak olarak yayımlamıştır?", options: ["Dervişan", "Moğollar", "Apaşlar", "Kardaşlar"], answer: 0 },
-      { tier: 3, type: "text", category: "Coğrafya", q: "Dünyada başkenti en yüksek rakımda (yaklaşık 3.640 metre) bulunan ülke hangisidir?", options: ["Bolivya (La Paz)", "Peru (Lima)", "Nepal (Katmandu)", "Ekvador (Quito)"], answer: 0 },
-      { tier: 3, type: "text", category: "Fizik", q: "Termodinamiğin Üçüncü Yasası'na göre erişilmesi teorik olarak imkansız olan mutlak sıfır noktası (0 Kelvin), Fahrenheit ölçeğinde kaç dereceye karşılık gelir?", options: ["-459,67 °F", "-273,15 °F", "-320,00 °F", "-512,40 °F"], answer: 0 },
-      { tier: 3, type: "text", category: "Edebiyat", q: "Şemsettin Sami'nin 1872 yılında yayımladığı ilk yerli Türk romanı 'Taaşşuk-ı Talat ve Fitnat'ta birbirine aşık olan Talat ve Fitnat'ın aslında nasıl bir akrabalık bağı olduğu ortaya çıkar?", options: ["Talat, Fitnat'ın üvey babası Ali Bey'in öz oğludur (üvey kardeşlerdir)", "Amca çocuklarıdır", "Aynı anneden ikiz kardeşlerdir", "Hiçbir akrabalıkları yoktur"], answer: 0 },
-      { tier: 3, type: "text", category: "Sanat Tarihi", q: "Vincent van Gogh'un 1889 yılında Saint-Rémy-de-Provence'daki sanatoryum odasının penceresinden gördüğü manzarayı resmettiği 'Yıldızlı Gece' tablosu günümüzde hangi müzede sergilenmektedir?", options: ["MoMA (Modern Sanat Müzesi - New York)", "Van Gogh Müzesi (Amsterdam)", "Orsay Müzesi (Paris)", "National Gallery (Londra)"], answer: 0 },
-      { tier: 3, type: "text", category: "Antik Tarih", q: "MÖ 1259 yılında Hitit Kralı III. Hattuşili ile Mısır Firavunu II. Ramses arasında imzalanan Kadeş Antlaşması'nın çivi yazılı kil tablet kopyası hangi müzede sergilenmektedir?", options: ["İstanbul Arkeoloji Müzeleri", "Anadolu Medeniyetleri Müzesi", "Kahire Mısır Müzesi", "Pergamon Müzesi (Berlin)"], answer: 0 },
-      { tier: 3, type: "text", category: "Astronomi", q: "Güneş'in merkezindeki (çekirdeğindeki) nükleer füzyon tepkimeleriyle üretilen bir fotonun Güneş yüzeyine (fotosfere) ulaşıp uzaya yayılması ortalama kaç bin yıl sürer?", options: ["Yaklaşık 100.000 - 170.000 yıl", "8 dakika 20 saniye", "Yaklaşık 100 yıl", "Yaklaşık 10 milyon yıl"], answer: 0 },
-      { tier: 3, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Zeki Müren Şimdi Uzaklardasın", q: "Dinlediğiniz 'Şimdi Uzaklardasın' adlı Suzinak makamındaki eseri Zeki Müren kaç yaşındayken bestelemiştir?", options: ["19 yaşında", "28 yaşında", "35 yaşında", "15 yaşında"], answer: 0 },
-      { tier: 3, type: "text", category: "Coğrafya", q: "Mariana Çukuru'nun en derin noktası olan ve yaklaşık 10.925 metre derinliğe ulaşan çukura ne ad verilir?", options: ["Challenger Deep", "Puerto Rico Çukuru", "Java Çukuru", "Tonga Çukuru"], answer: 0 },
-      { tier: 3, type: "text", category: "Denizcilik Tarihi", q: "Piri Reis'in 1513 yılında ceylan derisi üzerine çizdiği ünlü dünya haritası, 1929 yılında hangi sarayın kütüphanesinde yapılan envanter çalışmaları sırasında tesadüfen bulunmuştur?", options: ["Topkapı Sarayı", "Dolmabahçe Sarayı", "Yıldız Sarayı", "Beylerbeyi Sarayı"], answer: 0 },
-      { tier: 3, type: "text", category: "Biyoloji Tarihi", q: "1953'te DNA'nın çift sarmal yapısını keşfeden Watson ve Crick'in bu sonuca ulaşmasında X-ışını kırınımı fotoğraflarıyla (Fotoğraf 51) kritik rol oynayan kadın bilim insanı kimdir?", options: ["Rosalind Franklin", "Barbara McClintock", "Dorothy Hodgkin", "Lise Meitner"], answer: 0 },
-      { tier: 3, type: "text", category: "Sinema", q: "Nuri Bilge Ceylan'ın 2002 Cannes Film Festivali'nde Büyük Jüri Ödülü kazanan 'Uzak' filminde başrolleri paylaşan Muzaffer Özdemir ve Mehmet Emin Toprak aynı festivalde hangi ödülü ortaklaşa kazanmıştır?", options: ["En İyi Erkek Oyuncu Ödülü", "En İyi Senaryo Ödülü", "Altın Kamera Ödülü", "FIPRESCI Ödülü"], answer: 0 },
-      { tier: 3, type: "text", category: "Olimpiyat Tarihi", q: "1896 Atina Modern Olimpiyat Oyunları'nda maraton yarışını kazanarak Yunan halkının ulusal kahramanı haline gelen su taşıyıcısı atlet kimdir?", options: ["Spiridon Louis", "Paavo Nurmi", "Emil Zátopek", "Jim Thorpe"], answer: 0 },
-      { tier: 3, type: "text", category: "Felsefe", q: "René Descartes'ın 'Düşünüyorum, öyleyse varım' (Cogito, ergo sum) önermesini ilk kez hangi eserinde Fransızca olarak kaleme almıştır?", options: ["Yöntem Üzerine Konuşma (1637)", "Meditasyonlar", "Felsefenin İlkeleri", "Ruhun Tutkuları"], answer: 0 },
-      { tier: 3, type: "text", category: "Coğrafya", q: "Dünyada tamamı başka bir ülkenin sınırları içinde yer alan (anklav) üç bağımsız ülkeden ikisi Vatikan ve San Marino'dur. Üçüncüsü hangisidir?", options: ["Lesotho (Güney Afrika içinde)", "Esvatini", "Andorra", "Lihtenştayn"], answer: 0 },
-      { tier: 3, type: "text", category: "Kimya", q: "Oda sıcaklığında (25 °C) sıvı halde bulunan iki elementten biri metal olan Cıva (Hg) iken, ametal olan diğeri hangisidir?", options: ["Brom (Br)", "Galyum (Ga)", "Sezyum (Cs)", "İyot (I)"], answer: 0 },
-      { tier: 3, type: "text", category: "Mitoloji", q: "Antik Yunan mitolojisinde Tanrılar Tanrısı Zeus'un babası olan ve kendi çocuklarını yutan Titan kimdir?", options: ["Kronos", "Uranüs", "Atlas", "Prometheus"], answer: 0 },
-      { tier: 3, type: "text", category: "Hukuk & Tarih", q: "Türk kadınlarına belediye seçimlerinde seçme ve seçilme hakkı 1930'da, muhtarlık seçimlerinde 1933'te tanınmıştır. Milletvekili seçme ve seçilme hakkı hangi tam tarihte kabul edilmiştir?", options: ["5 Aralık 1934", "29 Ekim 1934", "23 Nisan 1934", "17 Şubat 1926"], answer: 0 },
-      { tier: 3, type: "text", category: "Edebiyat & Felsefe", q: "1964 yılında kendisine verilen Nobel Edebiyat Ödülü'nü 'bir yazarın kendisini kurumlara dönüştürmeye izin vermemesi gerektiği' gerekçesiyle reddeden Fransız düşünür kimdir?", options: ["Jean-Paul Sartre", "Albert Camus", "Simone de Beauvoir", "André Gide"], answer: 0 },
-      { tier: 3, type: "text", category: "Astronomi", q: "Güneş sistemindeki gezegenler arasında en fazla doğal uyduya sahip olan gezegen hangisidir?", options: ["Satürn", "Jüpiter", "Uranüs", "Neptün"], answer: 0 },
-      { tier: 3, type: "text", category: "Klasik Müzik", q: "Antonio Vivaldi'nin ünlü 'Dört Mevsim' konçertoları ilk kez 1725 yılında hangi toplu eserinin içinde yayımlanmıştır?", options: ["Il cimento dell'armonia e dell'inventione (Op. 8)", "L'estro armonico (Op. 3)", "La stravaganza (Op. 4)", "Gloria in D major"], answer: 0 },
-      { tier: 3, type: "text", category: "Coğrafya", q: "Yüzölçümü yaklaşık 0,44 km² olan Vatikan'dan sonra dünyanın en küçük ikinci bağımsız ülkesi hangisidir?", options: ["Monako (2,02 km²)", "Nauru", "Tuvalu", "San Marino"], answer: 0 },
-      { tier: 3, type: "text", category: "Astrofizik", q: "Astronomide '1 Parsek' yaklaşık olarak kaç ışık yılına eşittir?", options: ["3,26 ışık yılı", "1,50 ışık yılı", "10,0 ışık yılı", "0,54 ışık yılı"], answer: 0 },
-      { tier: 3, type: "text", category: "Selçuklu Tarihi", q: "Anadolu Selçuklu Devleti'nin ilk başkenti İznik iken, I. Haçlı Seferi sonrasında başkent hangi şehre taşınmıştır?", options: ["Konya", "Kayseri", "Sivas", "Alanya"], answer: 0 },
-      { tier: 3, type: "text", category: "Bilgisayar Tarihi", q: "19. yüzyılda Charles Babbage'ın Analitik Makinesi için Bernoulli sayılarını hesaplayan ilk algoritmayı yazan Ada Lovelace, hangi ünlü İngiliz şairin kızıdır?", options: ["Lord Byron", "Percy Bysshe Shelley", "John Keats", "William Wordsworth"], answer: 0 },
-      { tier: 3, type: "text", category: "Büyük Final Sorusu 👑", q: "1937 yılında Dersim Harekatı'na katılarak dünyanın ilk kadın savaş uçağı pilotu unvanını alan Sabiha Gökçen'e 'Gökçen' soyadı Atatürk tarafından hangi yıl verilmiştir?", options: ["1934", "1936", "1938", "1925"], answer: 0 },
-      { tier: 3, type: "text", category: "Büyük Final Sorusu 👑", q: "Mars'ın iki uydusu olan Phobos (Korku) ve Deimos (Dehşet), 1877 yılında Amerikalı astronom Asaph Hall tarafından keşfedilmiştir. Bu isimler mitolojide hangi tanrının oğullarıdır?", options: ["Ares (Savaş Tanrısı)", "Poseidon (Deniz Tanrısı)", "Hades (Yeraltı Tanrısı)", "Apollon (Işık Tanrısı)"], answer: 0 }
     ];
 
     /* ==========================================================================
@@ -5249,7 +5358,7 @@
       SFX.click();
       milUsedQuestionTexts.clear();
       saveMilUsedHistory();
-      showToast('120 soruluk Maraton havuzu sıfırlandı! Tüm sorular yeniden aktif.');
+      showToast('250 soruluk Maraton havuzu sıfırlandı! Tüm sorular yeniden aktif.');
     }
 
     function pickDistinctTierQuestions(tier, neededCount) {
@@ -5832,7 +5941,7 @@
           showToast(`🤖 ${newQs.length} yeni güncel AI sorusu havuza eklendi!`);
         }
       } catch (e) {
-        showToast('Yerleşik 120 soruluk Maraton havuzuyla devam ediliyor.');
+        showToast('Yerleşik 250 soruluk Maraton havuzuyla devam ediliyor.');
       } finally {
         btn.disabled = false;
         btn.textContent = '🤖 AI Güncel Soru Üret';
