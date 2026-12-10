@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Yılbaşı Parti 2027" />
-  <meta name="description" content="Aile boyu yılbaşı gecesi eğlencesi: Dijital Tombala, Tabu, Çarkıfelek, Sessiz Sinema ve 12 farklı parti oyunu." />
+  <meta name="description" content="Aile boyu yılbaşı gecesi eğlencesi: Dijital Tombala, Tabu, Çarkıfelek, Sessiz Sinema ve 13 farklı parti oyunu." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23c81d25'/%3E%3Cpolygon points='50,14 22,52 38,52 18,78 82,78 62,52 78,52' fill='%232ec4b6'/%3E%3Crect x='43' y='78' width='14' height='12' rx='3' fill='%23f5b700'/%3E%3Ccircle cx='50' cy='14' r='6' fill='%23ffd166'/%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23c81d25'/%3E%3Cpolygon points='50,14 22,52 38,52 18,78 82,78 62,52 78,52' fill='%232ec4b6'/%3E%3Crect x='43' y='78' width='14' height='12' rx='3' fill='%23f5b700'/%3E%3Ccircle cx='50' cy='14' r='6' fill='%23ffd166'/%3E%3C/svg%3E" />
   <title>Yılbaşı Parti Paketi 2027 | Aile Eğlence Merkezi</title>
@@ -773,7 +773,6 @@
     }
 
     /* ==================== YENİ OYUN STİLLERİ ==================== */
-    /* Kelime Bomba */
     .bomb-orb {
       width: 140px;
       height: 140px;
@@ -803,7 +802,6 @@
       to { transform: scale(1.07); box-shadow: 0 0 28px rgba(239, 35, 60, 0.9); }
     }
 
-    /* Çiz Bakalım Canvas */
     .draw-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -850,7 +848,6 @@
       display: block;
     }
 
-    /* Köstebek Kim? Kartı */
     .spy-reveal-card {
       max-width: 440px;
       margin: 18px auto;
@@ -1678,11 +1675,11 @@
 
         <!-- 13. Canlı Yayın: Kim Yılbaşı Milyoneri Olmak İster? -->
         <article class="game-tile" onclick="navigateTo('millionaire')" style="border-color:#38bdf8;">
-          <span class="game-tag" style="background:#0284c7;">🔴 CANLI STÜDYO</span>
+          <span class="game-tag" style="background:#0284c7;">🔴 CANLI MARATON</span>
           <div class="game-tile-icon" style="background:rgba(56,189,248,0.18); border-color:#38bdf8;">📺</div>
           <h3>Kim Milyoner Olmak İster?</h3>
           <p>
-            Canlı yayın stüdyosu! Sol tarafta Sunucu, sağ tarafta seçtiğin Avatar ile 12 soruluk müzikli, görsel sahneli ve jokerli büyük yarışma!
+            120 soruluk tekrarsız Maraton havuzu! Müzik kesitleri, hareketli sahne videoları, gerçek fotoğraf yükleme ve 3 joker!
           </p>
           <button class="btn btn-success">Stüdyoya Gir →</button>
         </article>
@@ -1794,7 +1791,6 @@
         </div>
 
         <div class="tabu-stage">
-          <!-- Başlangıç Ekranı -->
           <div id="tabu-setup-panel" style="padding:24px 10px;">
             <h3 style="font-size:1.5rem; color:var(--gold-light); margin-bottom:10px;">Sıradaki Takım Hazır mı?</h3>
             <p style="color:var(--text-muted); margin-bottom:20px;">
@@ -1805,7 +1801,6 @@
             </button>
           </div>
 
-          <!-- Aktif Oyun Ekranı -->
           <div id="tabu-play-panel" class="hidden">
             <div class="flex-between" style="margin-bottom:12px;">
               <span class="badge-info" id="tabu-round-score">Tur Puanı: 0</span>
@@ -1831,7 +1826,6 @@
             </div>
           </div>
 
-          <!-- Tur Özeti Ekranı -->
           <div id="tabu-summary-panel" class="hidden" style="padding:24px 10px;">
             <h3 style="font-size:1.7rem; color:var(--gold-light); margin-bottom:8px;">⏰ Süre Doldu!</h3>
             <p id="tabu-summary-text" style="font-size:1.15rem; margin-bottom:20px;"></p>
@@ -1883,7 +1877,6 @@
           </div>
         </div>
 
-        <!-- Puan Verme Çubuğu -->
         <div style="text-align:center; margin-top:16px;">
           <div style="font-size:0.9rem; color:var(--text-muted); margin-bottom:8px;">Bilen Takıma / Oyuncuya Puan Ekle (+2 Puan):</div>
           <div id="charades-award-buttons" style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;"></div>
@@ -1913,7 +1906,6 @@
           </button>
         </div>
 
-        <!-- Alt Mod A: Kim Daha Çok...? -->
         <div id="panel-mostlikely">
           <div class="charades-box" style="margin-top:0;">
             <span class="badge-info" id="ml-counter">Soru 1</span>
@@ -1930,7 +1922,6 @@
           </div>
         </div>
 
-        <!-- Alt Mod B: Çoktan Seçmeli Bilgi Yarışması -->
         <div id="panel-quiz" class="hidden">
           <div style="background:rgba(9,21,18,0.75); border:1px solid var(--border-gold); border-radius:18px; padding:22px;">
             <div class="flex-between" style="margin-bottom:12px;">
@@ -2100,7 +2091,6 @@
           </div>
         </div>
 
-        <!-- Gizli Kelime Kontrol Çubuğu -->
         <div class="flex-between" style="background:rgba(200,29,37,0.22); border:1px solid var(--gold); padding:12px 16px; border-radius:14px; margin-bottom:12px;">
           <div>
             <span style="font-size:0.82rem; color:var(--gold-light); display:block;">Çizilecek Gizli Kelime:</span>
@@ -2112,7 +2102,6 @@
           </div>
         </div>
 
-        <!-- Çizim Araç Çubuğu -->
         <div class="draw-toolbar">
           <div class="color-swatches" id="pic-colors">
             <button class="swatch-btn active" style="background:#14213d;" onclick="setBrushColor('#14213d', this)" title="Gece Siyahı"></button>
@@ -2158,7 +2147,6 @@
           <button class="btn btn-pine btn-sm" onclick="navigateTo('dashboard')">🏠 Ana Menüye Dön</button>
         </div>
 
-        <!-- Adım 1: Oyuncu Sayısı Seçimi -->
         <div id="spy-setup-panel" style="max-width:500px; margin:0 auto; text-align:center; padding:18px 0;">
           <h3 style="color:var(--gold-light); margin-bottom:10px;">Kaç Kişi Oynuyorsunuz?</h3>
           <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:16px;">
@@ -2182,7 +2170,6 @@
           </button>
         </div>
 
-        <!-- Adım 2: Elden Ele Kart Bakma -->
         <div id="spy-pass-panel" class="hidden" style="text-align:center;">
           <span class="badge-info" id="spy-turn-badge">1. Oyuncu Sırası</span>
           <div class="spy-reveal-card" id="spy-card-box">
@@ -2202,7 +2189,6 @@
           </div>
         </div>
 
-        <!-- Adım 3: 3 Dakikalık Sorgu & Tartışma -->
         <div id="spy-discuss-panel" class="hidden" style="max-width:560px; margin:0 auto; text-align:center;">
           <h3 style="color:var(--gold-light); font-size:1.5rem; margin-bottom:8px;">🔍 Sorgu Başladı!</h3>
           <p style="color:var(--text-muted); margin-bottom:14px;">
@@ -2248,7 +2234,6 @@
             Şarkı yükleniyor...
           </div>
 
-          <!-- 10 Saniyelik Online Ses Çalar İlerleme Göstergesi -->
           <div id="song-audio-bar" class="audio-preview-bar hidden">
             <div class="flex-between" style="font-size:0.82rem; color:#2ec4b6; font-weight:700;">
               <span id="song-audio-status">🎧 Önizleme çalınıyor...</span>
@@ -2365,7 +2350,6 @@
         </div>
 
         <div class="wof-layout">
-          <!-- Sol: Dönen Çark -->
           <div style="text-align:center;">
             <div class="wheel-wrapper">
               <div class="wheel-pointer">🔻</div>
@@ -2376,7 +2360,6 @@
             </button>
           </div>
 
-          <!-- Sağ: Gizli Kelime Panosu & Türkçe Klavye -->
           <div>
             <div class="wof-board">
               <div class="flex-between" style="margin-bottom:8px;">
@@ -2393,7 +2376,6 @@
               </div>
             </div>
 
-            <!-- Türkçe Harf Klavyesi -->
             <div style="margin-top:12px;">
               <div class="flex-between" style="font-size:0.82rem; color:var(--text-muted); margin-bottom:4px;">
                 <span>Ünsüzler: Çark çevirdikten sonra ücretsiz açılır</span>
@@ -2402,7 +2384,6 @@
               <div class="wof-keyboard" id="wof-keyboard"></div>
             </div>
 
-            <!-- Tahmin Et & Çöz Butonları -->
             <div style="display:flex; gap:8px; margin-top:14px; flex-wrap:wrap;">
               <input type="text" id="wof-guess-input" class="festive-input" style="flex:1; min-width:200px;" placeholder="Cevabı biliyorsan tamamını yaz..." />
               <button class="btn btn-success" onclick="submitWofFullGuess()">✅ Tahmin Et (+25 Bonus)</button>
@@ -2421,10 +2402,11 @@
             <span class="live-badge"><span class="live-dot"></span> CANLI YAYIN</span>
             <div>
               <h2 style="color:#fff;">Kim Yılbaşı Milyoneri Olmak İster?</h2>
-              <span style="color:#bae6fd; font-size:0.85rem;">Müzik, Hareketli Sahne Videoları & Güncel Kültür Yarışması</span>
+              <span style="color:#bae6fd; font-size:0.85rem;">120 Soruluk Tekrarsız Maraton Havuzu • Müzik & Sahne Videolu Yarışma</span>
             </div>
           </div>
           <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <span class="badge-info" id="mil-pool-status" title="Her yeni yarışmada farklı sorular seçilir">📚 Kalan Yeni Soru: 120/120</span>
             <button id="btn-mil-ai" class="btn btn-gold btn-sm" onclick="generateAiMillionaireQuestions()">
               🤖 AI Güncel Soru Üret
             </button>
@@ -2433,10 +2415,10 @@
         </div>
 
         <!-- Yarışmacı & Avatar Seçim Ekranı -->
-        <div id="mil-setup-panel" style="max-width:580px; margin:16px auto; text-align:center;">
+        <div id="mil-setup-panel" style="max-width:600px; margin:16px auto; text-align:center;">
           <h3 style="color:var(--gold-light); font-size:1.4rem; margin-bottom:6px;">Yarışmacı Koltuğuna Kim Oturuyor?</h3>
           <p style="color:#cbd5e1; font-size:0.9rem; margin-bottom:12px;">
-            Takımınızı seçin, sahne avatarınızı veya gerçek fotoğraflarınızı yükleyin ve canlı yayını başlatın!
+            Maraton zorluk seviyesinde hazırlanan 120 soruluk havuzdan her yarışmada daha önce sorulmamış 12 yeni soru gelir!
           </p>
 
           <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
@@ -2447,7 +2429,6 @@
             </span>
           </div>
 
-          <!-- Gerçek Fotoğraf Yükleme Alanı (Sunucu & Yarışmacı) -->
           <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
             <label class="photo-upload-badge" style="padding:7px 14px; font-size:0.82rem;">
               📸 Sunucu Fotoğrafı Yükle
@@ -2478,12 +2459,14 @@
             <button class="btn btn-gold btn-lg" onclick="startMillionaireShow()">
               🎬 CANLI YAYINI BAŞLAT
             </button>
+            <button class="btn btn-pine btn-sm" onclick="resetMillionaireUsedHistory()" title="Çözülen soru geçmişini sıfırla">
+              ↺ Havuzu Sıfırla
+            </button>
           </div>
         </div>
 
         <!-- Aktif Stüdyo Sahnesi -->
         <div id="mil-play-panel" class="hidden">
-          <!-- Jokerler, Kalp Atışı Göstergesi ve Çekilme Butonu -->
           <div class="joker-bar">
             <div id="mil-heartbeat-box" class="heartbeat-badge">
               <span class="heartbeat-icon">💓</span>
@@ -2495,9 +2478,7 @@
             <button class="btn btn-crimson btn-sm" onclick="walkAwayMillionaire()">💰 Ödülle Çekil</button>
           </div>
 
-          <!-- 3 Sütunlu Canlı Yayın Arenası: Sunucu | Ödül Merdiveni | Yarışmacı -->
           <div class="studio-arena">
-            <!-- Sol: Sunucu -->
             <div class="studio-seat speaking" id="mil-host-seat">
               <div class="avatar-circle" id="mil-host-avatar" style="background:radial-gradient(circle at 30% 30%, #f5b700, #991b1b);">🎙️</div>
               <div style="font-weight:800; color:var(--gold-light); font-size:0.95rem;">Sunucu Kenan</div>
@@ -2510,10 +2491,8 @@
               </div>
             </div>
 
-            <!-- Orta: 12 Basamaklı Ödül Merdiveni -->
             <div class="money-ladder" id="mil-money-ladder"></div>
 
-            <!-- Sağ: Yarışmacı Avatarı -->
             <div class="studio-seat" id="mil-player-seat">
               <div class="avatar-circle" id="mil-contestant-avatar">🧑‍💼</div>
               <div style="font-weight:800; color:#38bdf8; font-size:0.95rem;" id="mil-contestant-label">Yarışmacı</div>
@@ -2528,7 +2507,6 @@
             </div>
           </div>
 
-          <!-- Multimedya Alanı (Video Sahnesi veya Müzik Dinleme) -->
           <div id="mil-media-container" class="millionaire-media-box hidden">
             <canvas id="mil-video-canvas" width="520" height="150" class="hidden"></canvas>
             <div id="mil-audio-panel" class="hidden" style="padding:12px; text-align:center;">
@@ -2539,12 +2517,10 @@
             </div>
           </div>
 
-          <!-- Soru Kutusu ve A-B-C-D Şıkları -->
           <div class="mil-question-box" id="mil-question-text">Soru yükleniyor...</div>
           <div class="mil-options-grid" id="mil-options-grid"></div>
         </div>
 
-        <!-- Yarışma Sonu Ekranı -->
         <div id="mil-end-panel" class="hidden" style="text-align:center; padding:24px 12px;">
           <div style="font-size:3.5rem; margin-bottom:8px;">🏆</div>
           <h3 id="mil-end-title" style="font-size:1.8rem; color:var(--gold-light); margin-bottom:8px;">Tebrikler!</h3>
@@ -3035,7 +3011,6 @@
       { artist: "Barış Manço", query: "Barış Manço Arkadaşım Eşek", prompt: "Arkadaşım eş, arkadaşım şek, arkadaşım eşek...", answer: "Yıllar oldu görüşmeyeli, nasılsın arkadaşım eşek!", title: "Arkadaşım Eşek" },
       { artist: "Tarkan", query: "Tarkan Şıkıdım", prompt: "Oynama şıkıdım şıkıdım, ah yanar döner aklım...", answer: "Seni gidi fındıkkıran, yılanı deliğinden çıkaran!", title: "Şıkıdım" },
       { artist: "Aleyna Tilki", query: "Aleyna Tilki Sen Olsan Bari", prompt: "Cevapsız çınlama, kalbimde bir sızı...", answer: "Sen olsan bari, sen olsan bari!", title: "Sen Olsan Bari" },
-      /* 2020 - 2026 Türkçe Popüler Hit Şarkılar (25 Şarkı - Toplam 60 Şarkı) */
       { artist: "Semicenk", query: "Semicenk Düşer Aklıma", prompt: "Düşer aklıma, gözlerin gelir aklıma...", answer: "Her gece yarısı, düşer aklıma!", title: "Düşer Aklıma" },
       { artist: "Semicenk & Doğu Swag", query: "Semicenk Pişman Değilim", prompt: "Pişman değilim, hiç pişman değilim...", answer: "Seninle geçen o günlere pişman değilim!", title: "Pişman Değilim" },
       { artist: "Mert Demir", query: "Mert Demir Ateşe Düştüm", prompt: "Ateşe düştüm, yana yana kül oldum...", answer: "Senin aşkınla ateşe düştüm!", title: "Ateşe Düştüm" },
@@ -3131,322 +3106,133 @@
       { step: 12, pts: 1000, label: "1.000 PUAN 👑", safe: true }
     ];
 
+    /* 120 SORULUK MARATON & GERÇEK MİLYONER ZORLUK SEVİYESİ HAVUZU (3 Kademe x 40 Soru) */
     let MILLIONAIRE_QUESTIONS = [
-      {
-        tier: 1, type: "text", category: "Güncel & Teknoloji",
-        q: "Yapay zeka sohbet botlarıyla sıkça duyduğumuz 'LLM' kısaltmasının açılımı nedir?",
-        options: ["Büyük Dil Modeli (Large Language Model)", "Hızlı Lazer Modülü", "Yerel Bağlantı Merkezi", "Canlı Yayın Monitörü"],
-        answer: 0
-      },
-      {
-        tier: 1, type: "music", category: "Müzik Sorusu 🎵",
-        audioQuery: "Semicenk Düşer Aklıma",
-        q: "Şu an çalan ve son yılların en çok dinlenen Türkçe pop hitlerinden biri olan bu şarkının sanatçısı kimdir?",
-        options: ["Semicenk", "Mert Demir", "Edis", "Buray"],
-        answer: 0
-      },
-      {
-        tier: 1, type: "video", scene: "orbit", category: "Video Sahne Sorusu 🎬",
-        q: "Ekrandaki canlı animasyonda Güneş etrafında yörüngede dönen ve 'Kızıl Gezegen' olarak bilinen 4. gezegen hangisidir?",
-        options: ["Mars", "Venüs", "Merkür", "Satürn"],
-        answer: 0
-      },
-      {
-        tier: 1, type: "text", category: "Sinema & Dizi",
-        q: "Türkiye'nin ilk uzay yolcusu Alper Gezeravcı hangi yıl Uluslararası Uzay İstasyonu'na gitmiştir?",
-        options: ["2024", "2022", "2025", "2021"],
-        answer: 0
-      },
-      {
-        tier: 2, type: "music", category: "Müzik Sorusu 🎵",
-        audioQuery: "Mert Demir Ateşe Düştüm",
-        q: "Dinlediğiniz 'Ateşe Düştüm' şarkısıyla listelerde haftalarca zirvede kalan sanatçı kimdir?",
-        options: ["Mert Demir", "Emir Can İğrek", "Sefo", "Mabel Matiz"],
-        answer: 0
-      },
-      {
-        tier: 2, type: "video", scene: "wave", category: "Video Sahne Sorusu 🎬",
-        q: "Ekranda frekansı ve genliği gösterilen sinüs dalgasında, sesin 'inceliğini (tizliğini)' belirleyen fiziksel büyüklük hangisidir?",
-        options: ["Frekans (Hertz)", "Ses Hızı", "Özkütle", "Atmosfer Basıncı"],
-        answer: 0
-      },
-      {
-        tier: 2, type: "text", category: "Spor & Güncel",
-        q: "EURO 2024 turnuvasında Avusturya maçında attığı iki golle çeyrek finale çıkmamızı sağlayan milli futbolcumuz kimdir?",
-        options: ["Merih Demiral", "Arda Güler", "Hakan Çalhanoğlu", "Kenan Yıldız"],
-        answer: 0
-      },
-      {
-        tier: 2, type: "text", category: "Coğrafya",
-        q: "Hem Asya hem Avrupa kıtasında toprağı bulunan ve Boğazları ile ünlü ülkemiz dışında, iki kıtaya yayılan bir diğer ülke hangisidir?",
-        options: ["Mısır (Afrika & Asya)", "İspanya", "Brezilya", "Norveç"],
-        answer: 0
-      },
-      {
-        tier: 3, type: "music", category: "Müzik Sorusu 🎵",
-        audioQuery: "Barış Manço Yaz Dostum",
-        q: "Dinlediğiniz bu ölümsüz eserin söz ve müziği hangi usta sanatçımıza aittir?",
-        options: ["Barış Manço", "Cem Karaca", "Erkin Koray", "Kayahan"],
-        answer: 0
-      },
-      {
-        tier: 3, type: "video", scene: "bosphorus", category: "Video Sahne Sorusu 🎬",
-        q: "Ekrandaki gece manzarasında İstanbul Boğazı'nın iki yakasını ilk kez 1973 yılında birleştiren köprünün günümüzdeki adı nedir?",
-        options: ["15 Temmuz Şehitler Köprüsü", "Fatih Sultan Mehmet Köprüsü", "Yavuz Sultan Selim Köprüsü", "Osmangazi Köprüsü"],
-        answer: 0
-      },
-      {
-        tier: 3, type: "text", category: "Bilim & Tarih",
-        q: "Nobel Ödülü'nü iki farklı bilim dalında (Fizik ve Kimya) kazanmayı başaran tarihteki ilk bilim insanı kimdir?",
-        options: ["Marie Curie", "Albert Einstein", "Nikola Tesla", "Isaac Newton"],
-        answer: 0
-      },
-      {
-        tier: 3, type: "text", category: "Büyük Final Sorusu 👑",
-        q: "1929 yılında Türkiye'de ilk kez düzenlenen ve ilk Türkiye Güzeli seçilen isim kimdir?",
-        options: ["Feriha Tevfik", "Keriman Halis", "Afife Jale", "Sabiha Gökçen"],
-        answer: 0
-      },
-      /* Genişletilmiş Güncel, Müzik ve Kültür Havuzu (+24 Ek Soru = Toplam 36 Soru) */
-      {
-        tier: 1, type: "music", category: "Müzik Sorusu 🎵",
-        audioQuery: "Zeynep Bastık Lan",
-        q: "Dinlediğiniz 'Lan' şarkısıyla 2024 yılında dijital platformlarda rekor kıran Türk pop şarkıcısı kimdir?",
-        options: ["Zeynep Bastık", "Simge", "Melek Mosso", "Melike Şahin"],
-        answer: 0
-      },
-      {
-        tier: 1, type: "text", category: "Güncel & Bilim",
-        q: "Güneş sistemimizde halkalarıyla en meşhur olan gezegen hangisidir?",
-        options: ["Satürn", "Mars", "Venüs", "Merkür"],
-        answer: 0
-      },
-      {
-        tier: 1, type: "text", category: "Kültür & Sanat",
-        q: "İstiklal Marşı'mızın bestecisi kimdir?",
-        options: ["Osman Zeki Üngör", "Mehmet Akif Ersoy", "Cemal Reşit Rey", "Adnan Saygun"],
-        answer: 0
-      },
-      {
-        tier: 1, type: "music", category: "Müzik Sorusu 🎵",
-        audioQuery: "KÖFN Bi Tek Ben Anlarım",
-        q: "Dinlediğiniz 'Bi' Tek Ben Anlarım' parçasını seslendiren müzik grubu hangisidir?",
-        options: ["KÖFN", "Madrigal", "Dedublüman", "İkilem"],
-        answer: 0
-      },
-      {
-        tier: 1, type: "text", category: "Teknoloji",
-        q: "Akıllı telefonlarda kablosuz kısa mesafeli temassız ödeme ve kart okuma sağlayan teknoloji hangisidir?",
-        options: ["NFC", "HDMI", "BIOS", "VGA"],
-        answer: 0
-      },
-      {
-        tier: 1, type: "video", scene: "orbit", category: "Video Sahne Sorusu 🎬",
-        q: "Ekrandaki Güneş sistemi animasyonunda Güneş'e en yakın olan ilk gezegen hangisidir?",
-        options: ["Merkür", "Venüs", "Dünya", "Mars"],
-        answer: 0
-      },
-      {
-        tier: 1, type: "text", category: "Spor",
-        q: "2024 Paris Olimpiyatları'nda atıcılık branşında ekipmansız rahat duruşuyla dünya gündemine oturan gümüş madalyalı milli sporcumuz kimdir?",
-        options: ["Yusuf Dikeç", "Mete Gazoz", "Busenaz Sürmeneli", "Taha Akgül"],
-        answer: 0
-      },
-      {
-        tier: 1, type: "text", category: "Gastronomi",
-        q: "Gaziantep mutfağına ait tescilli tatlımız baklavanın geleneksel olarak en makbul iç malzemesi hangisidir?",
-        options: ["Boz Antep Fıstığı", "Kaju", "Hindistan Cevizi", "Yer Fıstığı"],
-        answer: 0
-      },
-      {
-        tier: 2, type: "music", category: "Müzik Sorusu 🎵",
-        audioQuery: "Emir Can İğrek Ali Cabbar",
-        q: "Dinlediğiniz 'Ali Cabbar' hikayesiyle büyük beğeni toplayan şarkının yorumcusu kimdir?",
-        options: ["Emir Can İğrek", "Semicenk", "Mabel Matiz", "Oğuzhan Koç"],
-        answer: 0
-      },
-      {
-        tier: 2, type: "text", category: "Sinema",
-        q: "Nuri Bilge Ceylan'a 2014 Cannes Film Festivali'nde Altın Palmiye ödülünü kazandıran film hangisidir?",
-        options: ["Kış Uykusu", "Ahlat Ağacı", "Bir Zamanlar Anadolu'da", "Uzak"],
-        answer: 0
-      },
-      {
-        tier: 2, type: "video", scene: "bosphorus", category: "Video Sahne Sorusu 🎬",
-        q: "İstanbul Boğazı'nda Salacak açıklarındaki küçük adacık üzerinde yer alan tarihi kulenin adı nedir?",
-        options: ["Kız Kulesi", "Galata Kulesi", "Beyazıt Kulesi", "Çamlıca Kulesi"],
-        answer: 0
-      },
-      {
-        tier: 2, type: "text", category: "Coğrafya",
-        q: "Dünyanın en derin gölü olan ve Sibirya'da yer alan göl hangisidir?",
-        options: ["Baykal Gölü", "Hazar Denizi", "Victoria Gölü", "Van Gölü"],
-        answer: 0
-      },
-      {
-        tier: 2, type: "music", category: "Müzik Sorusu 🎵",
-        audioQuery: "Tarkan Kuzu Kuzu",
-        q: "Dinlediğiniz 'Kuzu Kuzu' şarkısı Tarkan'ın hangi albümünde yer almıştır?",
-        options: ["Karma", "Ölürüm Sana", "Dudu", "Metamorfoz"],
-        answer: 0
-      },
-      {
-        tier: 2, type: "text", category: "Bilim",
-        q: "İnsan vücudundaki en sert madde hangisidir?",
-        options: ["Diş minesi", "Uyluk kemiği", "Kafatası", "Tırnak"],
-        answer: 0
-      },
-      {
-        tier: 2, type: "text", category: "Edebiyat",
-        q: "'Kürk Mantolu Madonna' ve 'İçimizdeki Şeytan' romanlarının yazarı kimdir?",
-        options: ["Sabahattin Ali", "Reşat Nuri Güntekin", "Yakup Kadri Karaosmanoğlu", "Ahmet Hamdi Tanpınar"],
-        answer: 0
-      },
-      {
-        tier: 2, type: "text", category: "Güncel Teknoloji",
-        q: "Türkiye'nin yerli ve milli elektrikli otomobili Togg'un ilk seri üretim C-SUV modelinin adı nedir?",
-        options: ["T10X", "T10F", "T20S", "T5X"],
-        answer: 0
-      },
-      {
-        tier: 3, type: "music", category: "Müzik Sorusu 🎵",
-        audioQuery: "Sezen Aksu Gidiyorum",
-        q: "Türk pop müziğinin 'Minik Serçe' lakaplı usta sanatçısı Sezen Aksu'nun gerçek adı nedir?",
-        options: ["Fatma Sezen Yıldırım", "Sezen Aksu", "Ayşe Sezen Özdemir", "Emine Sezen Kaya"],
-        answer: 0
-      },
-      {
-        tier: 3, type: "text", category: "Tarih",
-        q: "Mimar Sinan'ın 'ustalık eserim' olarak nitelendirdiği ve Edirne'de bulunan tarihi cami hangisidir?",
-        options: ["Selimiye Camii", "Süleymaniye Camii", "Şehzade Camii", "Mihrimah Sultan Camii"],
-        answer: 0
-      },
-      {
-        tier: 3, type: "video", scene: "wave", category: "Video Sahne Sorusu 🎬",
-        q: "Elektromanyetik dalgaların boşluktaki yayılma hızı (ışık hızı) saniyede yaklaşık kaç kilometredir?",
-        options: ["300.000 km/sn", "150.000 km/sn", "340 m/sn", "1.000.000 km/sn"],
-        answer: 0
-      },
-      {
-        tier: 3, type: "text", category: "Sanat & Müze",
-        q: "Şanlıurfa yakınlarında yer alan ve 'Tarihin Sıfır Noktası' olarak adlandırılan yaklaşık 12.000 yıllık tapınak alanı neresidir?",
-        options: ["Göbeklitepe", "Çatalhöyük", "Hattuşa", "Alacahöyük"],
-        answer: 0
-      },
-      {
-        tier: 3, type: "text", category: "Bilim & Keşif",
-        q: "1928 yılında tesadüfen küf mantarından ilk antibiyotik olan 'Penisilin'i keşfeden bilim insanı kimdir?",
-        options: ["Alexander Fleming", "Louis Pasteur", "Robert Koch", "Gregor Mendel"],
-        answer: 0
-      },
-      {
-        tier: 3, type: "text", category: "Dünya Tarihi",
-        q: "Antik Dünyanın Yedi Harikası'ndan günümüze kadar ayakta kalmayı başarabilen tek yapı hangisidir?",
-        options: ["Keops Piramidi (Gize)", "Babil'in Asma Bahçeleri", "Rodos Heykeli", "İskenderiye Feneri"],
-        answer: 0
-      },
-      {
-        tier: 3, type: "text", category: "Kültür",
-        q: "Nobel Edebiyat Ödülü'nü kazanan ilk Türk yazarımız Orhan Pamuk bu ödülü hangi yıl almıştır?",
-        options: ["2006", "2002", "2010", "1998"],
-        answer: 0
-      },
-      {
-        tier: 3, type: "text", category: "Büyük Final Sorusu 👑",
-        q: "Periyodik tabloda 'Au' simgesiyle gösterilen değerli elementin adı Latince hangi kelimeden gelir?",
-        options: ["Aurum (Altın)", "Argentum (Gümüş)", "Ferrum (Demir)", "Cuprum (Bakır)"],
-        answer: 0
-      },
-      /* ==================== EK 84 SORU (TOPLAM 120 SORU) ==================== */
-      /* --- TIER 1 EK SORULAR (28 Soru) --- */
-      { tier: 1, type: "text", category: "Genel Kültür", q: "Türkiye'nin en kalabalık ikinci şehri hangisidir?", options: ["Ankara", "İzmir", "Bursa", "Antalya"], answer: 0 },
-      { tier: 1, type: "text", category: "Coğrafya", q: "Van Gölü hangi bölgemizde yer alır?", options: ["Doğu Anadolu Bölgesi", "Güneydoğu Anadolu Bölgesi", "Karadeniz Bölgesi", "İç Anadolu Bölgesi"], answer: 0 },
-      { tier: 1, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Simge Aşkın Olayım", q: "Dinlediğiniz 'Aşkın Olayım' şarkısıyla tribünlerin de sevgilisi haline gelen sanatçı kimdir?", options: ["Simge", "Edis", "Gülşen", "Hadise"], answer: 0 },
-      { tier: 1, type: "text", category: "Bilim", q: "Suyun deniz seviyesinde kaynama sıcaklığı kaç santigrat derecedir?", options: ["100 °C", "90 °C", "80 °C", "120 °C"], answer: 0 },
-      { tier: 1, type: "text", category: "Spor", q: "Bir futbol maçında her takım sahaya kaleci dahil kaç oyuncuyla çıkar?", options: ["11", "10", "12", "9"], answer: 0 },
-      { tier: 1, type: "text", category: "Güncel & Teknoloji", q: "Web tarayıcılarında bir sayfanın güvenli şifreli bağlantı kullandığını gösteren ön ek hangisidir?", options: ["HTTPS", "FTP", "SMTP", "USB"], answer: 0 },
-      { tier: 1, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Madrigal Seni Dert Etmeler", q: "Dinlediğiniz 'Seni Dert Etmeler' şarkısını hangi Türk alternatif rock grubu seslendirmektedir?", options: ["Madrigal", "Duman", "Mor ve Ötesi", "maNga"], answer: 0 },
-      { tier: 1, type: "text", category: "Gastronomi", q: "İskender kebabı hangi ilimizle özdeşleşmiş meşhur bir yemektir?", options: ["Bursa", "Adana", "Gaziantep", "Kayseri"], answer: 0 },
-      { tier: 1, type: "text", category: "Tarih", q: "Türkiye Cumhuriyeti hangi tarihte ilan edilmiştir?", options: ["29 Ekim 1923", "23 Nisan 1920", "19 Mayıs 1919", "30 Ağustos 1922"], answer: 0 },
-      { tier: 1, type: "text", category: "Doğa", q: "Arıların çiçeklerden topladığı nektarla ürettiği doğal besin hangisidir?", options: ["Bal", "Pekmez", "Reçel", "Tahin"], answer: 0 },
-      { tier: 1, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Edis Martılar", q: "Dinlediğiniz 'Martılar' adlı hareketli pop şarkısının yorumcusu kimdir?", options: ["Edis", "Murat Boz", "Kenan Doğulu", "Tarkan"], answer: 0 },
-      { tier: 1, type: "text", category: "Coğrafya", q: "Dünyanın en büyük okyanusu hangisidir?", options: ["Büyük Okyanus (Pasifik)", "Atlas Okyanusu", "Hint Okyanusu", "Arktik Okyanusu"], answer: 0 },
-      { tier: 1, type: "text", category: "Kültür", q: "Nasreddin Hoca'nın 'Ya tutarsa!' diyerek maya çaldığı meşhur göl hangisidir?", options: ["Akşehir Gölü", "Tuz Gölü", "Beyşehir Gölü", "Sapanca Gölü"], answer: 0 },
-      { tier: 1, type: "text", category: "Sinema", q: "Hababam Sınıfı filmlerinde okulun disiplinli ama yumuşak kalpli müdür yardımcısı 'Mahmut Hoca'yı kim canlandırmıştır?", options: ["Münir Özkul", "Şener Şen", "Adile Naşit", "Halit Akçatepe"], answer: 0 },
-      { tier: 1, type: "text", category: "Bilim", q: "Gökkuşağında kaç temel renk bulunur?", options: ["7", "5", "6", "8"], answer: 0 },
-      { tier: 1, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Sefo Bilmem Mi", q: "Dinlediğiniz 'Bilmem Mi?' şarkısıyla büyük çıkış yakalayan rap/pop sanatçısı kimdir?", options: ["Sefo", "Reynmen", "Ceza", "Sagopa Kajmer"], answer: 0 },
-      { tier: 1, type: "text", category: "Coğrafya", q: "Peri Bacaları ile dünyaca ünlü Kapadokya bölgesi ağırlıklı olarak hangi ilimizdedir?", options: ["Nevşehir", "Konya", "Niğde", "Aksaray"], answer: 0 },
-      { tier: 1, type: "text", category: "Spor", q: "Basketbolda üç sayı çizgisinin dışından atılan basket kaç puan değerindedir?", options: ["3 Puan", "2 Puan", "1 Puan", "4 Puan"], answer: 0 },
-      { tier: 1, type: "text", category: "Teknoloji", q: "QR kodların genellikle ne amaçla kullanıldığı söylenebilir?", options: ["Kamera ile okutularak hızlı bilgi/bağlantı açmak", "Telefon bataryasını şarj etmek", "Sesi yükseltmek", "Ekran parlaklığını kısmak"], answer: 0 },
-      { tier: 1, type: "text", category: "Genel Kültür", q: "Satranç oyununa ilk hamleyi her zaman hangi renkteki taşlar yapar?", options: ["Beyaz", "Siyah", "Yazı tura ile seçilir", "Kırmızı"], answer: 0 },
-      { tier: 1, type: "text", category: "Hayvanlar", q: "Kutup bölgelerinde yaşayan, kanatları yüzmeye yarayan ama uçamayan siyah-beyaz kuş türü hangisidir?", options: ["Penguen", "Martı", "Albatros", "Pelikan"], answer: 0 },
-      { tier: 1, type: "text", category: "Gastronomi", q: "Türk mutfağının vazgeçilmezi 'Menemen'in iki ana malzemesi nedir?", options: ["Domates ve Yumurta", "Patates ve Yoğurt", "Pirinç ve Mercimek", "Ispanak ve Peynir"], answer: 0 },
-      { tier: 1, type: "text", category: "Coğrafya", q: "Türkiye'nin en yüksek dağı hangisidir?", options: ["Ağrı Dağı", "Erciyes Dağı", "Uludağ", "Kaçkar Dağı"], answer: 0 },
-      { tier: 1, type: "text", category: "Edebiyat", q: "Küçük Prens (Le Petit Prince) kitabının ünlü Fransız yazarı kimdir?", options: ["Antoine de Saint-Exupéry", "Victor Hugo", "Jules Verne", "Albert Camus"], answer: 0 },
-      { tier: 1, type: "text", category: "Bilim", q: "Bitkilerin güneş ışığını kullanarak besin üretmesi olayına ne ad verilir?", options: ["Fotosentez", "Solunum", "Buharlaşma", "Mayalanma"], answer: 0 },
-      { tier: 1, type: "text", category: "Sinema", q: "Toy Story (Oyuncak Hikayesi) animasyon serisindeki kovboy oyuncağın adı nedir?", options: ["Woody", "Buzz Lightyear", "Shrek", "Nemo"], answer: 0 },
-      { tier: 1, type: "text", category: "Genel Kültür", q: "Bir düzine kalem kaç adet kalemden oluşur?", options: ["12", "10", "6", "24"], answer: 0 },
-      { tier: 1, type: "text", category: "Güncel", q: "Türk lirası banknotlarının en yüksek kupürlü olanı kaç TL'dir?", options: ["200 TL", "100 TL", "500 TL", "50 TL"], answer: 0 },
+      /* ==================== KADEME 1 (1-4. SORULAR: ORTA-ÜST GENEL KÜLTÜR & GÜNCEL - 40 SORU) ==================== */
+      { tier: 1, type: "text", category: "Güncel & Teknoloji", q: "Üretken yapay zeka sistemlerinin temelini oluşturan 'Transformer' mimarisi hangi teknoloji şirketinin araştırmacıları tarafından 2017'de yayımlanan makaleyle tanıtılmıştır?", options: ["Google", "OpenAI", "Microsoft", "IBM"], answer: 0 },
+      { tier: 1, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Semicenk Düşer Aklıma", q: "Dinlediğiniz 'Düşer Aklıma' şarkısıyla son yılların en çok dinlenen Türkçe pop hitlerinden birine imza atan sanatçı kimdir?", options: ["Semicenk", "Mert Demir", "Emir Can İğrek", "Buray"], answer: 0 },
+      { tier: 1, type: "video", scene: "orbit", category: "Video Sahne Sorusu 🎬", q: "Ekrandaki Güneş sistemi animasyonunda kendi ekseni etrafında dönüşünü Güneş etrafındaki dolanma süresinden daha uzun sürede tamamlayan gezegen hangisidir?", options: ["Venüs", "Mars", "Merkür", "Jüpiter"], answer: 0 },
+      { tier: 1, type: "text", category: "Uzay & Bilim", q: "Türkiye'nin ilk astronotu Alper Gezeravcı'nın Uluslararası Uzay İstasyonu'nda (ISS) gerçekleştirdiği bilimsel görev kaç gün sürmüştür?", options: ["21 gün", "14 gün", "30 gün", "10 gün"], answer: 0 },
+      { tier: 1, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Zeynep Bastık Lan", q: "Dinlediğiniz 'Lan' şarkısının söz ve müziği hangi sanatçıya aittir?", options: ["Mabel Matiz", "Edis", "Oğuzhan Koç", "Emir Can İğrek"], answer: 0 },
+      { tier: 1, type: "text", category: "Kültür & Sanat", q: "İstiklal Marşı'mızın günümüzde çalınan resmi bestesi Osman Zeki Üngör'e aittir. 1924-1930 yılları arasında çalınan ilk resmi bestesi ise kime aitti?", options: ["Ali Rıfat Çağatay", "Cemal Reşit Rey", "Ahmet Adnan Saygun", "Zeki Üngör"], answer: 0 },
+      { tier: 1, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "KÖFN Bi Tek Ben Anlarım", q: "Dinlediğiniz 'Bi' Tek Ben Anlarım' parçasını seslendiren ve Salman Tin ile Bilge Kağan Etil'den oluşan ikili hangisidir?", options: ["KÖFN", "Madrigal", "Dedublüman", "İkilem"], answer: 0 },
+      { tier: 1, type: "text", category: "Spor & Güncel", q: "2024 Paris Olimpiyatları'nda atıcılık 10m havalı tabanca karma takım kategorisinde Şevval İlayda Tarhan ile birlikte gümüş madalya kazanan milli sporcumuz kimdir?", options: ["Yusuf Dikeç", "İsmail Keleş", "Mete Gazoz", "Ömer Akgün"], answer: 0 },
+      { tier: 1, type: "text", category: "Coğrafya", q: "Türkiye'de hem Karadeniz'e hem de Marmara Denizi'ne kıyısı bulunan illerimiz hangileridir?", options: ["İstanbul, Kocaeli ve Kırklareli", "Sadece İstanbul ve Kocaeli", "İstanbul, Tekirdağ ve Sakarya", "Kocaeli, Sakarya ve Düzce"], answer: 0 },
+      { tier: 1, type: "text", category: "Edebiyat", q: "Türk edebiyatında 'Toplumcu Gerçekçi' çizginin öncülerinden Sabahattin Ali'nin Almanya yıllarından izler taşıyan ve Raif Efendi'nin hikayesini anlatan romanı hangisidir?", options: ["Kürk Mantolu Madonna", "Kuyucaklı Yusuf", "İçimizdeki Şeytan", "Değirmen"], answer: 0 },
+      { tier: 1, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Simge Aşkın Olayım", q: "Dinlediğiniz 'Aşkın Olayım' şarkısının söz ve müziği hangi sanatçıya aittir?", options: ["Onurr (Onur Özdemir)", "Sezen Aksu", "Ersay Üner", "Mabel Matiz"], answer: 0 },
+      { tier: 1, type: "text", category: "Tarih", q: "Türkiye Büyük Millet Meclisi tarafından 'Gazi' unvanı ve 'Mareşal' rütbesi Mustafa Kemal Atatürk'e hangi zaferin ardından verilmiştir?", options: ["Sakarya Meydan Muharebesi", "Büyük Taarruz", "II. İnönü Muharebesi", "Çanakkale Zaferi"], answer: 0 },
+      { tier: 1, type: "text", category: "Gastronomi & Kültür", q: "Türk kahvesi 2013 yılında UNESCO tarafından hangi listeye dahil edilerek uluslararası kültürel miras tescili almıştır?", options: ["Somut Olmayan Kültürel Miras Listesi", "Dünya Doğa Mirası Listesi", "Tehlike Altındaki Miraslar Listesi", "Dünya Belleği Programı"], answer: 0 },
+      { tier: 1, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Madrigal Seni Dert Etmeler", q: "Dinlediğiniz 'Seni Dert Etmeler' şarkısıyla geniş kitlelere ulaşan Kocaeli çıkışlı müzik grubu hangisidir?", options: ["Madrigal", "Mor ve Ötesi", "Dolu Kadehi Ters Tut", "Pinhani"], answer: 0 },
+      { tier: 1, type: "text", category: "Sinema", q: "Rıfat Ilgaz'ın aynı adlı eserinden uyarlanan ve 1975 yılında Ertem Eğilmez tarafından yönetilen 'Hababam Sınıfı' filminde 'Kel Mahmut' karakterini kim canlandırmıştır?", options: ["Münir Özkul", "Şener Şen", "Halit Akçatepe", "Sıtkı Akçatepe"], answer: 0 },
+      { tier: 1, type: "text", category: "Bilim", q: "Atmosfer basıncını ölçmek için kullanılan ve cıvalı modelini 1643 yılında Evangelista Torricelli'nin icat ettiği ölçüm cihazı hangisidir?", options: ["Barometre", "Termometre", "Higrometre", "Anemometre"], answer: 0 },
+      { tier: 1, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Edis Martılar", q: "Dinlediğiniz 'Martılar' şarkısını seslendiren ve Londra doğumlu olan Türk pop yıldızı kimdir?", options: ["Edis", "Murat Boz", "Buray", "Oğuzhan Koç"], answer: 0 },
+      { tier: 1, type: "text", category: "Coğrafya", q: "Avrupa ve Asya kıtalarını birbirinden ayıran doğal sınırlar arasında aşağıdaki dağ sıralarından hangisi yer alır?", options: ["Ural Dağları ve Kafkas Dağları", "Alpler ve Pireneler", "Karpatlar ve Balkan Dağları", "Apeninler ve İskandinav Dağları"], answer: 0 },
+      { tier: 1, type: "text", category: "Spor", q: "Modern futbol kurallarına göre kaleci hariç bir takımın maçı sürdürebilmesi için sahada bulunması gereken minimum oyuncu sayısı kaçtır?", options: ["7", "8", "9", "6"], answer: 0 },
+      { tier: 1, type: "text", category: "Teknoloji", q: "İnternet sitelerinde cihazlar arası veri alışverişini şifreleyerek güvenli hale getiren SSL/TLS sertifikasının güncel ve yaygın kullanılan sürümü hangisidir?", options: ["TLS 1.3", "HTTP 1.0", "POP3", "Telnet"], answer: 0 },
+      { tier: 1, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Sefo Bilmem Mi", q: "Dinlediğiniz 'Bilmem Mi?' şarkısını seslendiren Samsunlu rap/pop sanatçısı kimdir?", options: ["Sefo", "Çakal", "Lvbel C5", "Blok3"], answer: 0 },
+      { tier: 1, type: "text", category: "Kültür", q: "Geleneksel Türk gölge oyunu Karagöz ve Hacivat'ta oyunun oynatıldığı beyaz perdeye ne ad verilir?", options: ["Ayna (Küşteri Meydanı)", "Hayal Perdesi", "Orta Oyunu", "Meddah Kürsüsü"], answer: 0 },
+      { tier: 1, type: "text", category: "Coğrafya", q: "Türkiye'nin en doğusu ile en batısı arasındaki yerel saat farkı yaklaşık kaç dakikadır?", options: ["76 dakika", "60 dakika", "90 dakika", "45 dakika"], answer: 0 },
+      { tier: 1, type: "text", category: "Edebiyat", q: "Antoine de Saint-Exupéry'nin dünya klasiği 'Küçük Prens' kitabında Küçük Prens'in yaşadığı ve üç yanardağı ile bir gülü bulunan gezegenin adı nedir?", options: ["B-612 Asteroiti", "X-104 Gezegeni", "Alfa Centauri", "Proxima B"], answer: 0 },
+      { tier: 1, type: "text", category: "Bilim", q: "İnsan gözünün ışığa duyarlı hücrelerinin bulunduğu ve görüntünün ters olarak oluştuğu göz tabakası hangisidir?", options: ["Retina (Ağ Tabaka)", "Kornea", "İris", "Göz Merceği"], answer: 0 },
+      { tier: 1, type: "text", category: "Tarih", q: "Osmanlı Devleti'nde ilk resmi gazete olan 'Takvim-i Vekayi' hangi padişah döneminde çıkarılmıştır?", options: ["II. Mahmud", "Abdülmecid", "III. Selim", "II. Abdülhamid"], answer: 0 },
+      { tier: 1, type: "text", category: "Sinema", q: "2020 Oscar Ödülleri'nde 'En İyi Film' ödülünü kazanarak bu kategoride ödül alan İngilizce dışındaki ilk film olan Güney Kore yapımı eser hangisidir?", options: ["Parazit (Parasite)", "İhtiyar Delikanlı (Oldboy)", "Ayrılma Kararı", "Minari"], answer: 0 },
+      { tier: 1, type: "text", category: "Sanat", q: "Ünlü ressam Osman Hamdi Bey'in 1906 yılında tamamladığı ve Pera Müzesi'nde sergilenen dünyaca ünlü tablosu hangisidir?", options: ["Kaplumbağa Terbiyecisi", "Silah Taciri", "Kur'an Okuyan Kız", "Mimozalı Kadın"], answer: 0 },
+      { tier: 1, type: "text", category: "Coğrafya", q: "Kuzey Yarımküre'de kış gündönümü olan 21 Aralık tarihinde Türkiye'de en uzun gecenin yaşandığı ilimiz hangisidir?", options: ["Sinop", "Hatay", "Edirne", "Iğdır"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Uluslararası telefon kodu '+90' olan Türkiye'nin internet alan adı uzantısı '.tr' hangi kurum tarafından yönetilmektedir?", options: ["BTK (TRABİS)", "TÜBİTAK", "TRT", "ASELSAN"], answer: 0 },
+      { tier: 1, type: "text", category: "Müzik & Tarih", q: "Batı klasik müziğinde işitme yetisini tamamen kaybetmesine rağmen 9. Senfoni'yi besteleyen Alman besteci kimdir?", options: ["Ludwig van Beethoven", "Wolfgang Amadeus Mozart", "Johann Sebastian Bach", "Franz Schubert"], answer: 0 },
+      { tier: 1, type: "text", category: "Bilim", q: "Periyodik tabloda atom numarası 1 olan ve evrende en bol bulunan element hangisidir?", options: ["Hidrojen", "Helyum", "Karbon", "Oksijen"], answer: 0 },
+      { tier: 1, type: "text", category: "Coğrafya", q: "Dünyanın en uzun kara sınırına sahip iki ülkesi hangileridir?", options: ["ABD ve Kanada", "Rusya ve Çin", "Arjantin ve Şili", "Brezilya ve Peru"], answer: 0 },
+      { tier: 1, type: "text", category: "Spor", q: "Satrançta 'Rok' hamlesi hangi iki taş arasında yapılır?", options: ["Şah ve Kale", "Şah ve Vezir", "Vezir ve Kale", "Şah ve Fil"], answer: 0 },
+      { tier: 1, type: "text", category: "Edebiyat", q: "Yusuf Atılgan'ın 'Aylak Adam' romanının başkahramanının adı nedir?", options: ["C.", "Zebercet", "Raif", "Turgut"], answer: 0 },
+      { tier: 1, type: "text", category: "Tarih", q: "Kurtuluş Savaşı sırasında Ankara'da açılan ilk Türkiye Büyük Millet Meclisi binası günümüzde hangi isimle müze olarak hizmet vermektedir?", options: ["Kurtuluş Savaşı Müzesi", "Cumhuriyet Müzesi", "Etnografya Müzesi", "Anadolu Medeniyetleri Müzesi"], answer: 0 },
+      { tier: 1, type: "text", category: "Güncel Teknoloji", q: "Türkiye'nin yerli otomobili Togg'un Gemlik'teki teknoloji kampüsünde batarya üretimi için ortaklık kurduğu küresel enerji şirketi hangisidir?", options: ["Farasis Energy", "CATL", "Panasonic", "LG Chem"], answer: 0 },
+      { tier: 1, type: "text", category: "Bilim", q: "Güneş tutulması Ay'ın hangi evresinde gerçekleşir?", options: ["Yeni Ay", "Dolunay", "İlk Dördün", "Son Dördün"], answer: 0 },
+      { tier: 1, type: "text", category: "Kültür", q: "Mevlana Celaleddin Rumi'nin vefat gecesini 'Düğün Gecesi' anlamında ifade eden kavram hangisidir?", options: ["Şeb-i Arus", "Sema", "Mesnevi", "Vuslat"], answer: 0 },
+      { tier: 1, type: "text", category: "Coğrafya", q: "Akdeniz'i Atlas Okyanusu'na bağlayan dar su geçidinin adı nedir?", options: ["Cebelitarık Boğazı", "Süveyş Kanalı", "Hürmüz Boğazı", "Babülmendep Boğazı"], answer: 0 },
 
-      /* --- TIER 2 EK SORULAR (28 Soru) --- */
-      { tier: 2, type: "text", category: "Tarih", q: "İstanbul'un fethi hangi padişah döneminde ve kaç yılında gerçekleşmiştir?", options: ["Fatih Sultan Mehmet - 1453", "Kanuni Sultan Süleyman - 1520", "Yavuz Sultan Selim - 1517", "II. Bayezid - 1481"], answer: 0 },
-      { tier: 2, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Dedublüman Belki", q: "Dinlediğiniz 'Belki' şarkısıyla alternatif sahnede fırtınalar estiren grup hangisidir?", options: ["Dedublüman", "Yüzyüzeyken Konuşuruz", "Dolu Kadehi Ters Tut", "Seksendört"], answer: 0 },
-      { tier: 2, type: "text", category: "Coğrafya", q: "Dünyanın en uzun nehri olarak kabul edilen Nil Nehri hangi kıtadadır?", options: ["Afrika", "Asya", "Güney Amerika", "Avrupa"], answer: 0 },
-      { tier: 2, type: "text", category: "Bilim", q: "Periyodik tabloda 'O' harfi hangi elementi simgeler?", options: ["Oksijen", "Osmiyum", "Altın", "Gümüş"], answer: 0 },
-      { tier: 2, type: "text", category: "Sinema", q: "Yüzüklerin Efendisi üçlemesinin yönetmeni kimdir?", options: ["Peter Jackson", "Steven Spielberg", "Christopher Nolan", "James Cameron"], answer: 0 },
-      { tier: 2, type: "video", scene: "orbit", category: "Video Sahne Sorusu 🎬", q: "Güneş sistemindeki gezegenler arasında kendi etrafında en hızlı dönen ve 'Gaz Devi' olarak bilinen gezegen hangisidir?", options: ["Jüpiter", "Mars", "Dünya", "Venüs"], answer: 0 },
-      { tier: 2, type: "text", category: "Edebiyat", q: "'Çalıkuşu' romanının unutulmaz başkahramanı olan genç öğretmenin adı nedir?", options: ["Feride", "Bihter", "Nihal", "Zeynep"], answer: 0 },
-      { tier: 2, type: "text", category: "Spor", q: "Olimpiyat bayrağındaki iç içe geçmiş 5 halka neyi temsil eder?", options: ["Dünyanın 5 kıtasını", "5 spor dalını", "5 antik Yunan şehrini", "5 temel kuralı"], answer: 0 },
-      { tier: 2, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Melike Şahin Diva Yorgun", q: "Dinlediğiniz 'Diva Yorgun' şarkısını güçlü sesiyle yorumlayan sanatçımız kimdir?", options: ["Melike Şahin", "Melek Mosso", "Ceylan Ertem", "Kalben"], answer: 0 },
-      { tier: 2, type: "text", category: "Coğrafya", q: "Türkiye'nin en fazla komşu ülkeye sınırı olan bölgesi hangisidir?", options: ["Doğu Anadolu Bölgesi", "Marmara Bölgesi", "Akdeniz Bölgesi", "Ege Bölgesi"], answer: 0 },
-      { tier: 2, type: "text", category: "Bilim", q: "İnsan kanına kırmızı rengini veren ve oksijen taşınmasını sağlayan protein hangisidir?", options: ["Hemoglobin", "Keratin", "Kollajen", "İnsülin"], answer: 0 },
-      { tier: 2, type: "text", category: "Güncel & Uzay", q: "NASA'nın Ay'a yeniden insan göndermeyi hedeflediği uzay programının adı nedir?", options: ["Artemis", "Apollo", "Voyager", "Curiosity"], answer: 0 },
-      { tier: 2, type: "text", category: "Tarih", q: "Anıtkabir hangi ilimizde ve hangi semtte yer almaktadır?", options: ["Ankara - Anıttepe", "İstanbul - Beşiktaş", "İzmir - Konak", "Samsun - İlkadım"], answer: 0 },
-      { tier: 2, type: "text", category: "Sanat", q: "Ünlü ressam Leonardo da Vinci'nin 'Mona Lisa' tablosu hangi müzede sergilenmektedir?", options: ["Louvre Müzesi (Paris)", "British Museum (Londra)", "Prado Müzesi (Madrid)", "Uffizi Galerisi (Floransa)"], answer: 0 },
-      { tier: 2, type: "text", category: "Coğrafya", q: "Japonya'nın başkenti neresidir?", options: ["Tokyo", "Kyoto", "Osaka", "Seul"], answer: 0 },
-      { tier: 2, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Duman Seni Kendime Sakladım", q: "Dinlediğiniz 'Seni Kendime Sakladım' şarkısının solisti kimdir?", options: ["Kaan Tangöze", "Harun Tekin", "Teoman", "Hayko Cepkin"], answer: 0 },
-      { tier: 2, type: "text", category: "Bilim", q: "Ses dalgaları aşağıdaki ortamlardan hangisinde yayılamaz?", options: ["Uzay boşluğu (Vakum)", "Su", "Demir", "Hava"], answer: 0 },
-      { tier: 2, type: "text", category: "Sinema", q: "Yeşilçam'da 'Turşu suyu limonla mı olur, sirkeyle mi?' tartışmasıyla meşhur olan film hangisidir?", options: ["Neşeli Günler", "Bizim Aile", "Gülen Gözler", "Süt Kardeşler"], answer: 0 },
-      { tier: 2, type: "text", category: "Spor", q: "Tenis sporunda dört büyük turnuvaya (Avustralya Açık, Roland Garros, Wimbledon, Amerika Açık) verilen ortak ad nedir?", options: ["Grand Slam", "Masters", "Davis Cup", "Super Cup"], answer: 0 },
-      { tier: 2, type: "text", category: "Coğrafya", q: "Çanakkale Boğazı hangi iki denizi birbirine bağlar?", options: ["Marmara Denizi ve Ege Denizi", "Karadeniz ve Marmara Denizi", "Ege Denizi ve Akdeniz", "Karadeniz ve Akdeniz"], answer: 0 },
-      { tier: 2, type: "text", category: "Teknoloji", q: "Açık kaynaklı Linux işletim sisteminin maskotu olan hayvan hangisidir?", options: ["Penguen (Tux)", "Tilki", "Panda", "Yunus"], answer: 0 },
-      { tier: 2, type: "text", category: "Edebiyat", q: "İstiklal Marşı'mız hangi yıl Türkiye Büyük Millet Meclisi tarafından kabul edilmiştir?", options: ["1921", "1923", "1920", "1924"], answer: 0 },
-      { tier: 2, type: "text", category: "Gastronomi", q: "İtalya'nın Napoli kentiyle özdeşleşen ve domates, mozzarella, fesleğen ile yapılan klasik pizza hangisidir?", options: ["Pizza Margherita", "Pizza Pepperoni", "Pizza Quattro Formaggi", "Pizza Marinara"], answer: 0 },
-      { tier: 2, type: "text", category: "Bilim", q: "Dünya'nın uydusu Ay'ın kendi ekseni etrafındaki dönüş süresi ile Dünya etrafındaki dolanma süresi nasıldır?", options: ["Birbirine eşittir (yaklaşık 27.3 gün)", "Ay kendi ekseninde dönmez", "1 gündür", "365 gündür"], answer: 0 },
-      { tier: 2, type: "text", category: "Kültür", q: "UNESCO Dünya Mirası Listesi'nde yer alan 'Pamukkale Travertenleri' hangi ilimizdedir?", options: ["Denizli", "Muğla", "Aydın", "Burdur"], answer: 0 },
-      { tier: 2, type: "text", category: "Sinema", q: "1994 yapımı 'Forrest Gump' filminde başrol karakterini canlandırarak Oscar kazanan aktör kimdir?", options: ["Tom Hanks", "Brad Pitt", "Leonardo DiCaprio", "Matt Damon"], answer: 0 },
-      { tier: 2, type: "text", category: "Coğrafya", q: "Avustralya kıtasının başkenti neresidir?", options: ["Canberra", "Sidney", "Melbourne", "Perth"], answer: 0 },
-      { tier: 2, type: "text", category: "Güncel & Bilim", q: "Elektrik akımının birimi aşağıdakilerden hangisidir?", options: ["Amper", "Volt", "Watt", "Ohm"], answer: 0 },
+      /* ==================== KADEME 2 (5-8. SORULAR: MARATON ZORLUK SEVİYESİ - 40 SORU) ==================== */
+      { tier: 2, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Mert Demir Ateşe Düştüm", q: "Dinlediğiniz 'Ateşe Düştüm' şarkısının sözlerinde Mert Demir'e eşlik eden ve aynı zamanda şarkının ortak söz yazarı olan sanatçı kimdir?", options: ["Mela Bedel", "Melike Şahin", "Zeynep Bastık", "Güneş"], answer: 0 },
+      { tier: 2, type: "video", scene: "wave", category: "Video Sahne Sorusu 🎬", q: "Ekrandaki dalga grafiğinde, bir dalganın ardışık iki tepe noktası arasındaki yatay mesafeye fizikte ne ad verilir?", options: ["Dalga Boyu (Lambda)", "Genlik (Amplitüd)", "Periyot", "Frekans"], answer: 0 },
+      { tier: 2, type: "text", category: "Spor & Tarih", q: "EURO 2024 son 16 turunda Avusturya'ya karşı 57. saniyede attığı golle Avrupa Şampiyonası eleme turları tarihinin en erken golünü atan milli futbolcumuz kimdir?", options: ["Merih Demiral", "Arda Güler", "Hakan Çalhanoğlu", "Barış Alper Yılmaz"], answer: 0 },
+      { tier: 2, type: "text", category: "Coğrafya", q: "Güney Amerika'da yer alan ve kıyısı bulunmadığı için 'denize çıkışı olmayan (kara ülkesi)' iki ülke hangileridir?", options: ["Bolivya ve Paraguay", "Uruguay ve Ekvador", "Peru ve Kolombiya", "Şili ve Surinam"], answer: 0 },
+      { tier: 2, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Emir Can İğrek Ali Cabbar", q: "Dinlediğiniz 'Ali Cabbar' türkü/şarkı formundaki eser hangi şehrimizin bir köyünde yaşanan gerçek bir hikayeden esinlenilmiştir?", options: ["Tekirdağ", "Kırklareli", "Edirne", "Çanakkale"], answer: 0 },
+      { tier: 2, type: "text", category: "Sinema", q: "Nuri Bilge Ceylan'ın 2014 Cannes Film Festivali'nde Altın Palmiye kazanan 'Kış Uykusu' filmi hangi bölgede çekilmiştir?", options: ["Kapadokya (Ürgüp)", "Mardin (Midyat)", "Kars (Sarıkamış)", "Çanakkale (Yenice)"], answer: 0 },
+      { tier: 2, type: "video", scene: "bosphorus", category: "Video Sahne Sorusu 🎬", q: "İstanbul Boğazı'nın Karadeniz girişine en yakın konumda bulunan ve 2016 yılında hizmete açılan üçüncü köprünün adı nedir?", options: ["Yavuz Sultan Selim Köprüsü", "Fatih Sultan Mehmet Köprüsü", "15 Temmuz Şehitler Köprüsü", "Osmangazi Köprüsü"], answer: 0 },
+      { tier: 2, type: "text", category: "Coğrafya", q: "Dünyadaki tüm yüzey tatlı sularının yaklaşık %20'sini barındıran ve 1.642 metre derinliğiyle dünyanın en derin gölü olan Baykal Gölü hangi ülkededir?", options: ["Rusya", "Kazakistan", "Kanada", "Moğolistan"], answer: 0 },
+      { tier: 2, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Tarkan Kuzu Kuzu", q: "Dinlediğiniz 'Kuzu Kuzu' şarkısının yer aldığı ve 2001 yılında yayımlanan Tarkan albümünün adı nedir?", options: ["Karma", "Ölürüm Sana", "Dudu", "Aacayipsin"], answer: 0 },
+      { tier: 2, type: "text", category: "Bilim", q: "İnsan vücudundaki en küçük üç kemik (çekiç, örs ve üzengi) hangi duyu organımızın içinde yer alır?", options: ["Kulak", "Burun", "Göz", "Dil"], answer: 0 },
+      { tier: 2, type: "text", category: "Edebiyat", q: "Reşat Nuri Güntekin'in 'Çalıkuşu' romanında Feride'nin öğretmenlik yapmak üzere gittiği ilk Anadolu şehri hangisidir?", options: ["Bursa (Zeyniler Köyü)", "İzmir", "Konya", "Kuşadası"], answer: 0 },
+      { tier: 2, type: "text", category: "Tarih", q: "Osmanlı Devleti'nin I. Dünya Savaşı'ndan çekilmesini sağlayan Mondros Ateşkes Antlaşması hangi savaş gemisinde imzalanmıştır?", options: ["HMS Agamemnon", "HMS Dreadnought", "SMS Goeben (Yavuz)", "HMS Victory"], answer: 0 },
+      { tier: 2, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Dedublüman Belki", q: "Dinlediğiniz 'Belki' şarkısıyla milyonlarca dinlenmeye ulaşan Dedublüman grubu hangi Karadeniz ilimizde kurulmuştur?", options: ["Trabzon", "Rize", "Samsun", "Ordu"], answer: 0 },
+      { tier: 2, type: "text", category: "Coğrafya", q: "Güneydoğu Anadolu Projesi (GAP) kapsamında Fırat Nehri üzerinde inşa edilen ve Türkiye'nin en büyük barajı olan yapı hangisidir?", options: ["Atatürk Barajı", "Keban Barajı", "Karakaya Barajı", "Ilısu Barajı"], answer: 0 },
+      { tier: 2, type: "text", category: "Bilim", q: "Periyodik tabloda 'W' kimyasal sembolü ile gösterilen ve ampul filamanlarında kullanılan yüksek erime noktalı element hangisidir?", options: ["Tungsten (Volfram)", "Bizmut", "Vanadyum", "Zirkonyum"], answer: 0 },
+      { tier: 2, type: "text", category: "Sinema", q: "Christopher Nolan'ın yönettiği 'Başlangıç' (Inception) filminde rüya katmanlarında zamanın akış hızı gerçek dünyaya göre nasıldır?", options: ["Çok daha yavaş akar (rüya süresi uzar)", "Aynı hızda akar", "Çok daha hızlı akar", "Zaman geriye doğru akar"], answer: 0 },
+      { tier: 2, type: "video", scene: "orbit", category: "Video Sahne Sorusu 🎬", q: "Güneş sistemindeki gezegenler arasında eksen eğikliği yaklaşık 98 derece olduğu için yörüngesinde adeta 'yan yatmış bir varil gibi' yuvarlanarak dönen gezegen hangisidir?", options: ["Uranüs", "Neptün", "Satürn", "Merkür"], answer: 0 },
+      { tier: 2, type: "text", category: "Edebiyat", q: "Oğuz Atay'ın Türk edebiyatında postmodernizmin başyapıtı sayılan 'Tutunamayanlar' romanında, Turgut Özben'in intihar eden yakın arkadaşının adı nedir?", options: ["Selim Işık", "Hikmet Benol", "Coşkun Ermiş", "Süleyman Kargı"], answer: 0 },
+      { tier: 2, type: "text", category: "Spor", q: "Tenis tarihinde dört Grand Slam turnuvasını (Avustralya Açık, Fransa Açık, Wimbledon, ABD Açık) aynı takvim yılı içinde kazanan son erkek tenisçi kimdir?", options: ["Rod Laver (1969)", "Roger Federer", "Novak Djokovic", "Rafael Nadal"], answer: 0 },
+      { tier: 2, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Melike Şahin Diva Yorgun", q: "Dinlediğiniz 'Diva Yorgun' şarkısını seslendiren Melike Şahin, solo kariyerinden önce hangi ünlü psikedelik rock grubunun solistliğini yapmıştır?", options: ["Baba Zula", "Altın Gün", "Gaye Su Akyol", "Lalalar"], answer: 0 },
+      { tier: 2, type: "text", category: "Coğrafya", q: "Türkiye'nin en fazla ille sınırı bulunan (tam 8 komşu ile sahip) şehri hangisidir?", options: ["Konya", "Ankara", "Kayseri", "Afyonkarahisar"], answer: 0 },
+      { tier: 2, type: "text", category: "Bilim", q: "Kırmızı kan hücrelerinin (alyuvarların) üretildiği ve insan vücudundaki en büyük lenfoid organ olan yapı hangisidir?", options: ["Dalak", "Pankreas", "Karaciğer", "Böbreküstü Bezi"], answer: 0 },
+      { tier: 2, type: "text", category: "Güncel & Uzay", q: "James Webb Uzay Teleskobu, evrenin ilk galaksilerini gözlemleyebilmek için ağırlıklı olarak hangi ışık spektrumunda gözlem yapmaktadır?", options: ["Kızılötesi (Infrared)", "Morötesi (Ultraviyole)", "Gama Işınları", "X-Işınları"], answer: 0 },
+      { tier: 2, type: "text", category: "Tarih", q: "Anıtkabir'in mimari projesini hazırlayan Türk mimar ikilisi kimlerdir?", options: ["Emin Onat ve Orhan Arda", "Vedat Tek ve Mimar Kemaleddin", "Sedat Hakkı Eldem ve Turgut Cansever", "Doğan Tekeli ve Sami Sisa"], answer: 0 },
+      { tier: 2, type: "text", category: "Sanat", q: "İspanyol ressam Pablo Picasso'nun 1937 yılında İspanya İç Savaşı sırasındaki bombalamayı anlattığı anıtsal siyah-beyaz tablosunun adı nedir?", options: ["Guernica", "Avignonlu Kızlar", "Ağlayan Kadın", "Yaşlı Gitarist"], answer: 0 },
+      { tier: 2, type: "text", category: "Coğrafya", q: "Avrupa Birliği'nin başkenti kabul edilen Brüksel'in de yer aldığı Belçika'da resmi dil olarak hangi üç dil konuşulmaktadır?", options: ["Felemenkçe, Fransızca ve Almanca", "Fransızca, İngilizce ve Almanca", "Felemenkçe, İngilizce ve Lüksemburgca", "Fransızca, İtalyanca ve Almanca"], answer: 0 },
+      { tier: 2, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Duman Seni Kendime Sakladım", q: "Dinlediğiniz 'Seni Kendime Sakladım' albümüne adını veren Duman şarkısı kaç yılında yayımlanmıştır?", options: ["2005", "1999", "2002", "2009"], answer: 0 },
+      { tier: 2, type: "text", category: "Bilim", q: "Suyun +4 °C'de en yüksek yoğunluğa sahip olmasının göller ve denizlerdeki canlı yaşamı için en kritik sonucu nedir?", options: ["Suyun üstten donması ve dipte yaşamın sürmesi", "Suyun daha hızlı buharlaşması", "Tuzluluk oranının sabit kalması", "Dalga boyunun küçülmesi"], answer: 0 },
+      { tier: 2, type: "text", category: "Sinema", q: "Muhsin Ertuğrul'un yönettiği ve 1953 yılında yayımlanan, Türk sinema tarihinin ilk renkli uzun metrajlı filmi hangisidir?", options: ["Halıcı Kız", "Lale Devri", "Ateşten Gömlek", "Vurun Kahpeye"], answer: 0 },
+      { tier: 2, type: "text", category: "Coğrafya", q: "Hem Ekvator çizgisinin hem de Başlangıç Meridyeni'nin (0° Greenwich) kesiştiği nokta hangi okyanusta yer alır?", options: ["Atlas Okyanusu (Gine Körfezi)", "Hint Okyanusu", "Büyük Okyanus", "Güney Okyanusu"], answer: 0 },
+      { tier: 2, type: "text", category: "Teknoloji", q: "Bilgisayar bilimlerinde verilerin geçici olarak tutulduğu 'RAM' belleğin açılımı nedir?", options: ["Random Access Memory", "Read Always Memory", "Rapid Application Module", "Remote Access Mainframe"], answer: 0 },
+      { tier: 2, type: "text", category: "Edebiyat", q: "Yaşar Kemal'in Çukurova'nın toplumsal yapısını anlattığı ve 4 ciltte tamamladığı ünlü destansı roman serisi hangisidir?", options: ["İnce Memed", "Yer Demir Gök Bakır", "Demirciler Çarşısı Cinayeti", "Teneke"], answer: 0 },
+      { tier: 2, type: "text", category: "Tarih", q: "1071 Malazgirt Meydan Muharebesi'nde Büyük Selçuklu Sultanı Alparslan'a esir düşen Bizans İmparatoru kimdir?", options: ["IV. Romen Diyojen", "I. Aleksios Komnenos", "II. Basileios", "XI. Konstantinos"], answer: 0 },
+      { tier: 2, type: "text", category: "Bilim", q: "Güneş ışığının bir prizmadan geçerken renklerine ayrılması olayına fizikte ne ad verilir?", options: ["Kırınım ve Dispersiyon (Tayf Oluşumu)", "Tam Yansıma", "Kutuplanma", "Soğurulma"], answer: 0 },
+      { tier: 2, type: "text", category: "Kültür", q: "UNESCO Dünya Mirası Listesi'nde yer alan ve 'Sakin Şehir' (Cittaslow) unvanını Türkiye'de alan ilk ilçe hangisidir?", options: ["Seferihisar (İzmir)", "Akyaka (Muğla)", "Taraklı (Sakarya)", "Halfeti (Şanlıurfa)"], answer: 0 },
+      { tier: 2, type: "text", category: "Sinema", q: "1972 yapımı 'Baba' (The Godfather) filminde Don Vito Corleone karakterini canlandıran Marlon Brando, kazandığı Oscar ödülünü neden reddetmiştir?", options: ["Hollywood'un Kızılderililere yaklaşımını protesto etmek için", "Hastalandığı için", "Filmin kurgusunu beğenmediği için", "Akademi kurallarına karşı çıktığı için"], answer: 0 },
+      { tier: 2, type: "text", category: "Coğrafya", q: "Kanada'nın Fransızca konuşulan en büyük eyaleti olan ve başkenti Quebec City olan bölgesi hangisidir?", options: ["Québec", "Ontario", "Alberta", "British Columbia"], answer: 0 },
+      { tier: 2, type: "text", category: "Fizik", q: "Elektrik devresinde direnç birimi 'Ohm', elektrik yükü birimi 'Coulomb' iken elektrik sığası (kapasitans) birimi nedir?", options: ["Farad", "Henry", "Tesla", "Weber"], answer: 0 },
+      { tier: 2, type: "text", category: "Tarih", q: "Cumhuriyet döneminde 1928 yılında gerçekleştirilen Harf İnkılabı'nın ardından halka yeni alfabeyi öğretmek amacıyla açılan kurumların adı nedir?", options: ["Millet Mektepleri", "Halkevleri", "Köy Enstitüleri", "Darülfünun"], answer: 0 },
+      { tier: 2, type: "text", category: "Astronomi", q: "Dünya'dan bakıldığında gece gökyüzündeki en parlak yıldız olan ve Büyük Köpek (Canis Major) takımyıldızında yer alan yıldız hangisidir?", options: ["Sirius (Akyıldız)", "Vega", "Betelgeuse", "Polaris (Kutup Yıldızı)"], answer: 0 },
 
-      /* --- TIER 3 EK SORULAR (28 Soru) --- */
-      { tier: 3, type: "text", category: "Tarih & Bilim", q: "17. yüzyılda Galata Kulesi'nden taktığı kanatlarla Üsküdar Doğancılar'a kadar uçmayı başaran Osmanlı bilgini kimdir?", options: ["Hezarfen Ahmed Çelebi", "Lagari Hasan Çelebi", "Evliya Çelebi", "Piri Reis"], answer: 0 },
-      { tier: 3, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Cem Karaca Tamirci Çırağı", q: "Dinlediğiniz 'Tamirci Çırağı' şarkısını seslendiren Anadolu Rock efsanesi kimdir?", options: ["Cem Karaca", "Barış Manço", "Erkin Koray", "Edip Akbayram"], answer: 0 },
-      { tier: 3, type: "text", category: "Coğrafya", q: "Hem Kuzey Yarımküre'de hem Güney Yarımküre'de toprağı bulunan Güney Amerika ülkesi hangisidir?", options: ["Brezilya", "Arjantin", "Şili", "Uruguay"], answer: 0 },
-      { tier: 3, type: "text", category: "Bilim", q: "Mutlak sıfır noktası olarak kabul edilen en düşük teorik sıcaklık kaç santigrat derecedir?", options: ["-273,15 °C", "-100 °C", "-373,15 °C", "0 °C"], answer: 0 },
-      { tier: 3, type: "text", category: "Edebiyat", q: "Türk edebiyatının ilk yerli romanı kabul edilen 'Taaşşuk-ı Talat ve Fitnat'ın yazarı kimdir?", options: ["Şemsettin Sami", "Namık Kemal", "Ahmet Mithat Efendi", "Recaizade Mahmut Ekrem"], answer: 0 },
-      { tier: 3, type: "text", category: "Sanat", q: "Ünlü ressam Vincent van Gogh'un 'Yıldızlı Gece' tablosunu yaptığı sırada kaldığı Fransa kenti neresidir?", options: ["Saint-Rémy-de-Provence", "Paris", "Marsilya", "Lyon"], answer: 0 },
-      { tier: 3, type: "text", category: "Tarih", q: "Dünya tarihinde bilinen ilk yazılı barış antlaşması olan Kadeş Antlaşması hangi iki devlet arasında imzalanmıştır?", options: ["Hititler ve Mısırlılar", "Sümerler ve Babiller", "Romalılar ve Kartacalılar", "Persler ve Yunanlılar"], answer: 0 },
-      { tier: 3, type: "text", category: "Bilim", q: "Güneş ışınlarının Dünya'ya ulaşması ortalama ne kadar sürer?", options: ["8 dakika 20 saniye", "1 saniye", "1 saat", "24 dakika"], answer: 0 },
-      { tier: 3, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Zeki Müren Şimdi Uzaklardasın", q: "Türk Sanat Müziği'nin 'Sanat Güneşi' Zeki Müren'in seslendirdiği 'Şimdi Uzaklardasın' eserinin bestecisi kimdir?", options: ["Zeki Müren", "Münir Nurettin Selçuk", "Sadettin Kaynak", "Avni Anıl"], answer: 0 },
-      { tier: 3, type: "text", category: "Coğrafya", q: "Dünyanın en derin noktası olan Mariana Çukuru hangi okyanusta yer alır?", options: ["Büyük Okyanus (Pasifik)", "Atlas Okyanusu", "Hint Okyanusu", "Güney Okyanusu"], answer: 0 },
-      { tier: 3, type: "text", category: "Tarih", q: "1513 yılında çizdiği ve Amerika kıtasını da gösteren ünlü dünya haritasıyla tanınan Osmanlı denizcisi kimdir?", options: ["Piri Reis", "Barbaros Hayreddin Paşa", "Turgut Reis", "Seydi Ali Reis"], answer: 0 },
-      { tier: 3, type: "text", category: "Bilim", q: "DNA'nın çift sarmal yapısını 1953 yılında keşfeden bilim insanları ikilisi kimlerdir?", options: ["James Watson ve Francis Crick", "Marie ve Pierre Curie", "Louis Pasteur ve Robert Koch", "Niels Bohr ve Max Planck"], answer: 0 },
-      { tier: 3, type: "text", category: "Sinema", q: "Nuri Bilge Ceylan'ın 2002 yılında Cannes Film Festivali'nde Büyük Jüri Ödülü kazanan filmi hangisidir?", options: ["Uzak", "İklimler", "Üç Maymun", "Kasaba"], answer: 0 },
-      { tier: 3, type: "text", category: "Spor", q: "Modern Olimpiyat Oyunları'nın ilki 1896 yılında hangi şehirde düzenlenmiştir?", options: ["Atina", "Paris", "Londra", "Roma"], answer: 0 },
-      { tier: 3, type: "text", category: "Felsefe & Tarih", q: "'Düşünüyorum, öyleyse varım' (Cogito, ergo sum) sözüyle tanınan Fransız filozof ve matematikçi kimdir?", options: ["René Descartes", "Jean-Jacques Rousseau", "Voltaire", "Blaise Pascal"], answer: 0 },
-      { tier: 3, type: "text", category: "Coğrafya", q: "İskandinav Yarımadası'nda yer alan ancak Avrupa Birliği üyesi olmayan ülke hangisidir?", options: ["Norveç", "İsveç", "Finlandiya", "Danimarka"], answer: 0 },
-      { tier: 3, type: "text", category: "Bilim", q: "Oda sıcaklığında (25 °C) sıvı halde bulunan tek metal element hangisidir?", options: ["Cıva (Hg)", "Galyum", "Brom", "Kurşun"], answer: 0 },
-      { tier: 3, type: "text", category: "Kültür & Mitoloji", q: "Antik Yunan mitolojisinde denizlerin ve depremlerin tanrısı olarak bilinen figür kimdir?", options: ["Poseidon", "Zeus", "Hades", "Apollon"], answer: 0 },
-      { tier: 3, type: "text", category: "Tarih", q: "Türk kadınlarına seçme ve seçilme hakkı hangi yılda tanınmıştır?", options: ["1934", "1926", "1930", "1938"], answer: 0 },
-      { tier: 3, type: "text", category: "Edebiyat", q: "Nobel Edebiyat Ödülü'nü reddeden ünlü Fransız varoluşçu yazar ve filozof kimdir?", options: ["Jean-Paul Sartre", "Albert Camus", "Ernest Hemingway", "Samuel Beckett"], answer: 0 },
-      { tier: 3, type: "text", category: "Astronomi", q: "Güneş sistemimizde uydusu olmayan iki gezegen hangileridir?", options: ["Merkür ve Venüs", "Mars ve Merkür", "Venüs ve Uranüs", "Neptün ve Merkür"], answer: 0 },
-      { tier: 3, type: "text", category: "Sanat & Müzik", q: "Ünlü 'Dört Mevsim' (Le quattro stagioni) keman konçertolarının bestecisi olan İtalyan barok besteci kimdir?", options: ["Antonio Vivaldi", "Johann Sebastian Bach", "Wolfgang Amadeus Mozart", "Ludwig van Beethoven"], answer: 0 },
-      { tier: 3, type: "text", category: "Coğrafya", q: "Dünyada yüzölçümü bakımından en küçük bağımsız ülke hangisidir?", options: ["Vatikan", "Monako", "San Marino", "Lihtenştayn"], answer: 0 },
-      { tier: 3, type: "text", category: "Bilim", q: "Bir ışık yılı hangi fiziksel büyüklüğün ölçü birimidir?", options: ["Mesafe (Uzaklık)", "Zaman", "Işık Şiddeti", "Hız"], answer: 0 },
-      { tier: 3, type: "text", category: "Tarih", q: "Anadolu Selçuklu Devleti'nin başkenti olan ve Mevlana Celaleddin Rumi'nin türbesine ev sahipliği yapan şehrimiz hangisidir?", options: ["Konya", "Kayseri", "Sivas", "İznik"], answer: 0 },
-      { tier: 3, type: "text", category: "Teknoloji & Tarih", q: "Dünyanın ilk programcısı olarak kabul edilen ve Analitik Makine üzerine algoritmalar yazan 19. yüzyıl matematikçisi kimdir?", options: ["Ada Lovelace", "Alan Turing", "Grace Hopper", "Charles Babbage"], answer: 0 },
-      { tier: 3, type: "text", category: "Büyük Final Sorusu 👑", q: "Türkiye'nin ilk kadın savaş pilotu ve dünyanın ilk kadın savaş uçağı pilotu olan tarihi şahsiyet kimdir?", options: ["Sabiha Gökçen", "Vecihi Hürkuş", "Halide Edip Adıvar", "Nene Hatun"], answer: 0 },
-      { tier: 3, type: "text", category: "Büyük Final Sorusu 👑", q: "Kızıl Gezegen Mars'ın sahip olduğu iki küçük uydunun adları nelerdir?", options: ["Phobos ve Deimos", "Io ve Europa", "Titan ve Enceladus", "Triton ve Charon"], answer: 0 }
+      /* ==================== KADEME 3 (9-12. SORULAR: BÜYÜK FİNAL / 1 MİLYON SEVİYESİ - 40 SORU) ==================== */
+      { tier: 3, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Barış Manço Yaz Dostum", q: "Dinlediğiniz 'Yaz Dostum' şarkısının da yer aldığı ve Barış Manço'nun 1988 yılında çıkardığı kült albümün adı nedir?", options: ["Ful Aksesuar '88 Manço: Sahibinden İhtiyaçtan", "Sözüm Meclisten Dışarı", "24 Ayar", "Darısı Başınıza"], answer: 0 },
+      { tier: 3, type: "video", scene: "bosphorus", category: "Video Sahne Sorusu 🎬", q: "1973 yılında açılan Boğaziçi Köprüsü'nün (15 Temmuz Şehitler Köprüsü) mühendislik tasarımını gerçekleştiren İngiliz firma hangisidir?", options: ["Freeman Fox & Partners", "Arup Group", "Foster + Partners", "Balfour Beatty"], answer: 0 },
+      { tier: 3, type: "text", category: "Bilim & Tarih", q: "Hem Fizik (1903) hem de Kimya (1911) alanlarında iki kez Nobel Ödülü kazanan Marie Curie'nin keşfettiği iki radyoaktif element hangileridir?", options: ["Polonyum ve Radyum", "Uranyum ve Toryum", "Plütonyum ve Sezyum", "Radon ve Aktinyum"], answer: 0 },
+      { tier: 3, type: "text", category: "Cumhuriyet Tarihi", q: "1929 yılında Cumhuriyet gazetesi tarafından düzenlenen ilk güzellik yarışmasında Türkiye Güzeli seçilen isim kimdir?", options: ["Feriha Tevfik", "Keriman Halis Ece", "Mebrure Sami", "Mübeccel Namık"], answer: 0 },
+      { tier: 3, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Sezen Aksu Gidiyorum", q: "Dinlediğiniz 'Gidiyorum' şarkısının bestecisi ve Sezen Aksu'nun 1989 tarihli 'Sezen Aksu Söylüyor' albümünün müzik direktörü olan usta müzisyen kimdir?", options: ["Onno Tunç", "Atilla Özdemiroğlu", "Garo Mafyan", "Aykut Gürel"], answer: 0 },
+      { tier: 3, type: "text", category: "Mimarlık & Tarih", q: "Mimar Sinan'ın 'ustalık eserim' dediği Edirne Selimiye Camii'nin inşası hangi Osmanlı padişahı döneminde tamamlanmıştır?", options: ["II. Selim", "Kanuni Sultan Süleyman", "III. Murad", "I. Süleyman"], answer: 0 },
+      { tier: 3, type: "video", scene: "wave", category: "Video Sahne Sorusu 🎬", q: "Kuantum fiziğinde bir parçacığın konumunun ve momentumunun aynı anda tam bir kesinlikle ölçülemeyeceğini ifade eden 'Belirsizlik İlkesi' kime aittir?", options: ["Werner Heisenberg", "Erwin Schrödinger", "Max Planck", "Niels Bohr"], answer: 0 },
+      { tier: 3, type: "text", category: "Arkeoloji & Tarih", q: "Şanlıurfa'daki Göbeklitepe kazılarını 1995 yılından 2014'teki vefatına kadar yöneterek buranın neolitik bir tapınak merkezi olduğunu dünyaya kanıtlayan Alman arkeolog kimdir?", options: ["Klaus Schmidt", "Heinrich Schliemann", "Howard Carter", "Arthur Evans"], answer: 0 },
+      { tier: 3, type: "text", category: "Bilim & Keşif", q: "Alexander Fleming 1928'de Penisilin'i keşfettikten sonra, onu saflaştırıp seri üretilebilir bir ilaca dönüştürerek Fleming ile birlikte 1945 Nobel Tıp Ödülü'nü paylaşan iki bilim insanı kimlerdir?", options: ["Howard Florey ve Ernst Boris Chain", "Jonas Salk ve Albert Sabin", "Selman Waksman ve Gerhard Domagk", "Frederick Banting ve Charles Best"], answer: 0 },
+      { tier: 3, type: "text", category: "Antik Tarih", q: "Antik Dünyanın Yedi Harikası'ndan biri olan Halikarnas Mozolesi, günümüzde Türkiye'nin hangi ilçesinde inşa edilmişti?", options: ["Bodrum (Muğla)", "Selçuk (İzmir)", "Fethiye (Muğla)", "Bergama (İzmir)"], answer: 0 },
+      { tier: 3, type: "text", category: "Edebiyat", q: "Orhan Pamuk'un 2006 Nobel Edebiyat Ödülü'nü alırken İsveç Akademisi'nde yaptığı tarihi konuşmanın başlığı nedir?", options: ["Babamın Bavulu", "Öteki Renkler", "Manzaradan Parçalar", "Saf ve Düşünceli Romancı"], answer: 0 },
+      { tier: 3, type: "text", category: "Kimya & Dil", q: "Periyodik tabloda sembolü Latince adından gelen elementlerden 'Sb' hangi elementi temsil eder?", options: ["Antimon (Stibium)", "Kalay (Stannum)", "Stronsiyum", "Skandiyum"], answer: 0 },
+      { tier: 3, type: "text", category: "Tarih & Bilim", q: "17. yüzyılda kendi icadı olan barutlu fişeklerle Sarayburnu'ndan dikey uçuş gerçekleştiren Osmanlı bilgini Lagari Hasan Çelebi, bu gösteriyi hangi padişahın kızının doğum şenliklerinde yapmıştır?", options: ["IV. Murad", "I. Ahmed", "Genç Osman", "Sultan İbrahim"], answer: 0 },
+      { tier: 3, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Cem Karaca Tamirci Çırağı", q: "Dinlediğiniz 'Tamirci Çırağı' şarkısını Cem Karaca hangi orkestra eşliğinde 1975 yılında plak olarak yayımlamıştır?", options: ["Dervişan", "Moğollar", "Apaşlar", "Kardaşlar"], answer: 0 },
+      { tier: 3, type: "text", category: "Coğrafya", q: "Dünyada başkenti en yüksek rakımda (yaklaşık 3.640 metre) bulunan ülke hangisidir?", options: ["Bolivya (La Paz)", "Peru (Lima)", "Nepal (Katmandu)", "Ekvador (Quito)"], answer: 0 },
+      { tier: 3, type: "text", category: "Fizik", q: "Termodinamiğin Üçüncü Yasası'na göre erişilmesi teorik olarak imkansız olan mutlak sıfır noktası (0 Kelvin), Fahrenheit ölçeğinde kaç dereceye karşılık gelir?", options: ["-459,67 °F", "-273,15 °F", "-320,00 °F", "-512,40 °F"], answer: 0 },
+      { tier: 3, type: "text", category: "Edebiyat", q: "Şemsettin Sami'nin 1872 yılında yayımladığı ilk yerli Türk romanı 'Taaşşuk-ı Talat ve Fitnat'ta birbirine aşık olan Talat ve Fitnat'ın aslında nasıl bir akrabalık bağı olduğu ortaya çıkar?", options: ["Talat, Fitnat'ın üvey babası Ali Bey'in öz oğludur (üvey kardeşlerdir)", "Amca çocuklarıdır", "Aynı anneden ikiz kardeşlerdir", "Hiçbir akrabalıkları yoktur"], answer: 0 },
+      { tier: 3, type: "text", category: "Sanat Tarihi", q: "Vincent van Gogh'un 1889 yılında Saint-Rémy-de-Provence'daki sanatoryum odasının penceresinden gördüğü manzarayı resmettiği 'Yıldızlı Gece' tablosu günümüzde hangi müzede sergilenmektedir?", options: ["MoMA (Modern Sanat Müzesi - New York)", "Van Gogh Müzesi (Amsterdam)", "Orsay Müzesi (Paris)", "National Gallery (Londra)"], answer: 0 },
+      { tier: 3, type: "text", category: "Antik Tarih", q: "MÖ 1259 yılında Hitit Kralı III. Hattuşili ile Mısır Firavunu II. Ramses arasında imzalanan Kadeş Antlaşması'nın çivi yazılı kil tablet kopyası hangi müzede sergilenmektedir?", options: ["İstanbul Arkeoloji Müzeleri", "Anadolu Medeniyetleri Müzesi", "Kahire Mısır Müzesi", "Pergamon Müzesi (Berlin)"], answer: 0 },
+      { tier: 3, type: "text", category: "Astronomi", q: "Güneş'in merkezindeki (çekirdeğindeki) nükleer füzyon tepkimeleriyle üretilen bir fotonun Güneş yüzeyine (fotosfere) ulaşıp uzaya yayılması ortalama kaç bin yıl sürer?", options: ["Yaklaşık 100.000 - 170.000 yıl", "8 dakika 20 saniye", "Yaklaşık 100 yıl", "Yaklaşık 10 milyon yıl"], answer: 0 },
+      { tier: 3, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Zeki Müren Şimdi Uzaklardasın", q: "Dinlediğiniz 'Şimdi Uzaklardasın' adlı Suzinak makamındaki eseri Zeki Müren kaç yaşındayken bestelemiştir?", options: ["19 yaşında", "28 yaşında", "35 yaşında", "15 yaşında"], answer: 0 },
+      { tier: 3, type: "text", category: "Coğrafya", q: "Mariana Çukuru'nun en derin noktası olan ve yaklaşık 10.925 metre derinliğe ulaşan çukura ne ad verilir?", options: ["Challenger Deep", "Puerto Rico Çukuru", "Java Çukuru", "Tonga Çukuru"], answer: 0 },
+      { tier: 3, type: "text", category: "Denizcilik Tarihi", q: "Piri Reis'in 1513 yılında ceylan derisi üzerine çizdiği ünlü dünya haritası, 1929 yılında hangi sarayın kütüphanesinde yapılan envanter çalışmaları sırasında tesadüfen bulunmuştur?", options: ["Topkapı Sarayı", "Dolmabahçe Sarayı", "Yıldız Sarayı", "Beylerbeyi Sarayı"], answer: 0 },
+      { tier: 3, type: "text", category: "Biyoloji Tarihi", q: "1953'te DNA'nın çift sarmal yapısını keşfeden Watson ve Crick'in bu sonuca ulaşmasında X-ışını kırınımı fotoğraflarıyla (Fotoğraf 51) kritik rol oynayan kadın bilim insanı kimdir?", options: ["Rosalind Franklin", "Barbara McClintock", "Dorothy Hodgkin", "Lise Meitner"], answer: 0 },
+      { tier: 3, type: "text", category: "Sinema", q: "Nuri Bilge Ceylan'ın 2002 Cannes Film Festivali'nde Büyük Jüri Ödülü kazanan 'Uzak' filminde başrolleri paylaşan Muzaffer Özdemir ve Mehmet Emin Toprak aynı festivalde hangi ödülü ortaklaşa kazanmıştır?", options: ["En İyi Erkek Oyuncu Ödülü", "En İyi Senaryo Ödülü", "Altın Kamera Ödülü", "FIPRESCI Ödülü"], answer: 0 },
+      { tier: 3, type: "text", category: "Olimpiyat Tarihi", q: "1896 Atina Modern Olimpiyat Oyunları'nda maraton yarışını kazanarak Yunan halkının ulusal kahramanı haline gelen su taşıyıcısı atlet kimdir?", options: ["Spiridon Louis", "Paavo Nurmi", "Emil Zátopek", "Jim Thorpe"], answer: 0 },
+      { tier: 3, type: "text", category: "Felsefe", q: "René Descartes'ın 'Düşünüyorum, öyleyse varım' (Cogito, ergo sum) önermesini ilk kez hangi eserinde Fransızca olarak kaleme almıştır?", options: ["Yöntem Üzerine Konuşma (1637)", "Meditasyonlar", "Felsefenin İlkeleri", "Ruhun Tutkuları"], answer: 0 },
+      { tier: 3, type: "text", category: "Coğrafya", q: "Dünyada tamamı başka bir ülkenin sınırları içinde yer alan (anklav) üç bağımsız ülkeden ikisi Vatikan ve San Marino'dur. Üçüncüsü hangisidir?", options: ["Lesotho (Güney Afrika içinde)", "Esvatini", "Andorra", "Lihtenştayn"], answer: 0 },
+      { tier: 3, type: "text", category: "Kimya", q: "Oda sıcaklığında (25 °C) sıvı halde bulunan iki elementten biri metal olan Cıva (Hg) iken, ametal olan diğeri hangisidir?", options: ["Brom (Br)", "Galyum (Ga)", "Sezyum (Cs)", "İyot (I)"], answer: 0 },
+      { tier: 3, type: "text", category: "Mitoloji", q: "Antik Yunan mitolojisinde Tanrılar Tanrısı Zeus'un babası olan ve kendi çocuklarını yutan Titan kimdir?", options: ["Kronos", "Uranüs", "Atlas", "Prometheus"], answer: 0 },
+      { tier: 3, type: "text", category: "Hukuk & Tarih", q: "Türk kadınlarına belediye seçimlerinde seçme ve seçilme hakkı 1930'da, muhtarlık seçimlerinde 1933'te tanınmıştır. Milletvekili seçme ve seçilme hakkı hangi tam tarihte kabul edilmiştir?", options: ["5 Aralık 1934", "29 Ekim 1934", "23 Nisan 1934", "17 Şubat 1926"], answer: 0 },
+      { tier: 3, type: "text", category: "Edebiyat & Felsefe", q: "1964 yılında kendisine verilen Nobel Edebiyat Ödülü'nü 'bir yazarın kendisini kurumlara dönüştürmeye izin vermemesi gerektiği' gerekçesiyle reddeden Fransız düşünür kimdir?", options: ["Jean-Paul Sartre", "Albert Camus", "Simone de Beauvoir", "André Gide"], answer: 0 },
+      { tier: 3, type: "text", category: "Astronomi", q: "Güneş sistemindeki gezegenler arasında en fazla doğal uyduya sahip olan gezegen hangisidir?", options: ["Satürn", "Jüpiter", "Uranüs", "Neptün"], answer: 0 },
+      { tier: 3, type: "text", category: "Klasik Müzik", q: "Antonio Vivaldi'nin ünlü 'Dört Mevsim' konçertoları ilk kez 1725 yılında hangi toplu eserinin içinde yayımlanmıştır?", options: ["Il cimento dell'armonia e dell'inventione (Op. 8)", "L'estro armonico (Op. 3)", "La stravaganza (Op. 4)", "Gloria in D major"], answer: 0 },
+      { tier: 3, type: "text", category: "Coğrafya", q: "Yüzölçümü yaklaşık 0,44 km² olan Vatikan'dan sonra dünyanın en küçük ikinci bağımsız ülkesi hangisidir?", options: ["Monako (2,02 km²)", "Nauru", "Tuvalu", "San Marino"], answer: 0 },
+      { tier: 3, type: "text", category: "Astrofizik", q: "Astronomide '1 Parsek' yaklaşık olarak kaç ışık yılına eşittir?", options: ["3,26 ışık yılı", "1,50 ışık yılı", "10,0 ışık yılı", "0,54 ışık yılı"], answer: 0 },
+      { tier: 3, type: "text", category: "Selçuklu Tarihi", q: "Anadolu Selçuklu Devleti'nin ilk başkenti İznik iken, I. Haçlı Seferi sonrasında başkent hangi şehre taşınmıştır?", options: ["Konya", "Kayseri", "Sivas", "Alanya"], answer: 0 },
+      { tier: 3, type: "text", category: "Bilgisayar Tarihi", q: "19. yüzyılda Charles Babbage'ın Analitik Makinesi için Bernoulli sayılarını hesaplayan ilk algoritmayı yazan Ada Lovelace, hangi ünlü İngiliz şairin kızıdır?", options: ["Lord Byron", "Percy Bysshe Shelley", "John Keats", "William Wordsworth"], answer: 0 },
+      { tier: 3, type: "text", category: "Büyük Final Sorusu 👑", q: "1937 yılında Dersim Harekatı'na katılarak dünyanın ilk kadın savaş uçağı pilotu unvanını alan Sabiha Gökçen'e 'Gökçen' soyadı Atatürk tarafından hangi yıl verilmiştir?", options: ["1934", "1936", "1938", "1925"], answer: 0 },
+      { tier: 3, type: "text", category: "Büyük Final Sorusu 👑", q: "Mars'ın iki uydusu olan Phobos (Korku) ve Deimos (Dehşet), 1877 yılında Amerikalı astronom Asaph Hall tarafından keşfedilmiştir. Bu isimler mitolojide hangi tanrının oğullarıdır?", options: ["Ares (Savaş Tanrısı)", "Poseidon (Deniz Tanrısı)", "Hades (Yeraltı Tanrısı)", "Apollon (Işık Tanrısı)"], answer: 0 }
     ];
 
     /* ==========================================================================
@@ -3483,9 +3269,7 @@
 
         osc.start(ctx.currentTime + delay);
         osc.stop(ctx.currentTime + delay + duration);
-      } catch (e) {
-        // Ses engellendiyse sessizce devam et
-      }
+      } catch (e) {}
     }
 
     const SFX = {
@@ -3743,7 +3527,6 @@
       showToast(`${name} +${pts} puan kazandı! 🎉`);
     }
 
-    /* Takım Modal İşlemleri */
     function openTeamModal() {
       SFX.click();
       renderModalTeams();
@@ -3816,6 +3599,8 @@
       stopAutoDraw();
       stopSongPreview();
       stopMilMedia();
+      stopMillionaireBgMusic();
+      if (milQuestionTimerInt) { clearInterval(milQuestionTimerInt); milQuestionTimerInt = null; }
       if (tabuInterval) clearInterval(tabuInterval);
       if (wbTickTimer) clearTimeout(wbTickTimer);
       if (wbExplodeTimer) clearTimeout(wbExplodeTimer);
@@ -3836,6 +3621,9 @@
       if (viewName === 'wheel') {
         drawFortuneWheel();
         if (!wofCurrentPhrase) initWofRound(false);
+      }
+      if (viewName === 'millionaire') {
+        updateMilPoolStatusBadge();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -4947,15 +4735,10 @@
         return songPreviewCache[primaryQuery];
       }
 
-      // 1. Önce Sanatçı + Şarkı Adı ile Türkiye mağazasında ara
       let url = await queryItunesSingle(primaryQuery);
-
-      // 2. Bulunamazsa sadece Şarkı Adı ile yedek arama yap
       if (!url && songObj.title) {
         url = await queryItunesSingle(songObj.title);
       }
-
-      // 3. Yine bulunamazsa sadece Sanatçı Adı ile en popüler parçasını getir
       if (!url && songObj.artist) {
         url = await queryItunesSingle(songObj.artist);
       }
@@ -5427,8 +5210,11 @@
     }
 
     /* ==========================================================================
-       17. MODÜL 13: CANLI YAYIN MİLYONER STÜDYOSU MANTIĞI
+       17. MODÜL 13: CANLI YAYIN MİLYONER STÜDYOSU MANTIĞI (TEKRARSIZ HAVUZ)
        ========================================================================== */
+    const STORAGE_KEY_MIL_USED = 'yilbasi2027_mil_used_qs';
+    let milUsedQuestionTexts = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY_MIL_USED) || '[]'));
+
     let milSelectedAvatar = '🧑‍💼';
     let milHostPhotoData = null;
     let milPlayerPhotoData = null;
@@ -5444,7 +5230,41 @@
     let milHeartbeatAudioInt = null;
     let milBgMusicInt = null;
     let milQuestionSeconds = 30;
-    let milTimerPhase = 'countdown'; // 'countdown' | 'grace'
+    let milTimerPhase = 'countdown';
+
+    function saveMilUsedHistory() {
+      localStorage.setItem(STORAGE_KEY_MIL_USED, JSON.stringify([...milUsedQuestionTexts]));
+      updateMilPoolStatusBadge();
+    }
+
+    function updateMilPoolStatusBadge() {
+      const badge = document.getElementById('mil-pool-status');
+      if (!badge) return;
+      const total = MILLIONAIRE_QUESTIONS.length;
+      const unusedCount = MILLIONAIRE_QUESTIONS.filter(q => !milUsedQuestionTexts.has(q.q)).length;
+      badge.textContent = `📚 Kalan Yeni Soru: ${unusedCount}/${total}`;
+    }
+
+    function resetMillionaireUsedHistory() {
+      SFX.click();
+      milUsedQuestionTexts.clear();
+      saveMilUsedHistory();
+      showToast('120 soruluk Maraton havuzu sıfırlandı! Tüm sorular yeniden aktif.');
+    }
+
+    function pickDistinctTierQuestions(tier, neededCount) {
+      const tierAll = MILLIONAIRE_QUESTIONS.filter(q => q.tier === tier);
+      let unused = tierAll.filter(q => !milUsedQuestionTexts.has(q.q)).sort(() => Math.random() - 0.5);
+
+      if (unused.length >= neededCount) {
+        return unused.slice(0, neededCount);
+      }
+
+      // Bu kademedeki tüm sorular bitmişse yalnızca bu kademenin geçmişini tazele
+      tierAll.forEach(q => milUsedQuestionTexts.delete(q.q));
+      const remaining = tierAll.filter(q => !unused.includes(q)).sort(() => Math.random() - 0.5);
+      return [...unused, ...remaining].slice(0, neededCount);
+    }
 
     function selectMilAvatar(emoji, btn) {
       milSelectedAvatar = emoji;
@@ -5491,7 +5311,6 @@
 
     function playMillionaireIntroTheme() {
       if (!soundEnabled) return;
-      // Kim Milyoner Olmak İster tarzı orkestral açılış fanfarı ve gerilim akoru
       const seq = [
         { f: 146.83, d: 0.35, t: 'sawtooth', v: 0.14, delay: 0.0 },
         { f: 293.66, d: 0.35, t: 'triangle', v: 0.20, delay: 0.0 },
@@ -5507,7 +5326,6 @@
 
     function playHeartbeatSound(intensity = 1) {
       if (!soundEnabled) return;
-      // Gerçekçi çift vuruşlu kalp atışı ("güm - güm")
       const vol = Math.min(0.32, 0.16 * intensity);
       playTone(68, 0.14, 'sine', vol, 0);
       playTone(54, 0.18, 'sine', vol * 0.85, 0.17);
@@ -5549,10 +5367,10 @@
       if (!soundEnabled) return;
       let beat = 0;
       const chords = [
-        [146.83, 220.00], // D3 - A3
-        [146.83, 233.08], // D3 - Bb3
-        [130.81, 196.00], // C3 - G3
-        [146.83, 220.00]  // D3 - A3
+        [146.83, 220.00],
+        [146.83, 233.08],
+        [130.81, 196.00],
+        [146.83, 220.00]
       ];
       milBgMusicInt = setInterval(() => {
         if (!soundEnabled || milLocked || milAudioObj) return;
@@ -5593,10 +5411,11 @@
       document.getElementById('mil-contestant-label').textContent = customName || (team ? team.name : 'Yarışmacı');
       document.getElementById('mil-current-prize-label').textContent = 'Garanti Ödül: 0 Puan';
 
-      const t1 = MILLIONAIRE_QUESTIONS.filter(q => q.tier === 1).sort(() => Math.random() - 0.5);
-      const t2 = MILLIONAIRE_QUESTIONS.filter(q => q.tier === 2).sort(() => Math.random() - 0.5);
-      const t3 = MILLIONAIRE_QUESTIONS.filter(q => q.tier === 3).sort(() => Math.random() - 0.5);
-      milSessionQuestions = [...t1, ...t2, ...t3].slice(0, 12);
+      // Her yeni yarışmada daha önce sorulmamış 4 + 4 + 4 = 12 farklı Maraton sorusu seç
+      const t1 = pickDistinctTierQuestions(1, 4);
+      const t2 = pickDistinctTierQuestions(2, 4);
+      const t3 = pickDistinctTierQuestions(3, 4);
+      milSessionQuestions = [...t1, ...t2, ...t3];
 
       document.getElementById('mil-setup-panel').classList.add('hidden');
       document.getElementById('mil-end-panel').classList.add('hidden');
@@ -5623,13 +5442,11 @@
 
       const timerText = document.getElementById('mil-timer-text');
 
-      // İlk 7 soru (index 0..6): Doğrudan 30 saniyeden geri sayar
       if (milStepIndex < 7) {
         milTimerPhase = 'countdown';
         milQuestionSeconds = 30;
         if (timerText) timerText.textContent = `30 sn`;
       } else {
-        // 8-12. sorular (7. sorudan sonraki sorular): İlk 3 dakika (180 sn) süresiz düşünme, sonra 60 sn geri sayım
         milTimerPhase = 'grace';
         milQuestionSeconds = 180;
         if (timerText) timerText.textContent = `Süresiz (3 dk)`;
@@ -5648,7 +5465,6 @@
             const s = String(milQuestionSeconds % 60).padStart(2, '0');
             if (timerText) timerText.textContent = `Süresiz (${m}:${s})`;
           } else {
-            // 3 dakika doldu: 60 saniyelik geri sayım başlar
             milTimerPhase = 'countdown';
             milQuestionSeconds = 60;
             SFX.pop();
@@ -5661,7 +5477,6 @@
 
         if (timerText) timerText.textContent = `${milQuestionSeconds} sn`;
 
-        // Son 10 saniyede kalp atışı efekti başlar
         if (milQuestionSeconds === 10) {
           startHeartbeatVisualAndSound(true);
         }
@@ -5695,6 +5510,13 @@
       stopHeartbeatEffects();
       milLocked = false;
       milCurrentQ = milSessionQuestions[milStepIndex];
+
+      // Soruyu çözülenler geçmişine kaydet (bir sonraki yarışmada tekrar çıkmasın)
+      if (milCurrentQ && milCurrentQ.q) {
+        milUsedQuestionTexts.add(milCurrentQ.q);
+        saveMilUsedHistory();
+      }
+
       const stepInfo = MILLIONAIRE_LADDER[milStepIndex];
 
       renderMillionaireLadder();
@@ -5760,7 +5582,6 @@
       document.getElementById('mil-contestant-speech').textContent = `"${clickedBtn.dataset.letter} şıkkı, son kararım!"`;
       document.getElementById('mil-host-speech').textContent = '"Son kararınız mı?.. Kalpler küt küt atıyor!"';
 
-      // Şık kilitlendiğinde 1.5 saniye boyunca kalp atışı gerilim efekti
       startHeartbeatVisualAndSound(true);
 
       setTimeout(() => {
@@ -5813,6 +5634,7 @@
 
     function finishMillionaireShow(finalPts, title) {
       if (milQuestionTimerInt) clearInterval(milQuestionTimerInt);
+      stopMillionaireBgMusic();
       stopHeartbeatEffects();
       stopMilMedia();
       document.getElementById('mil-play-panel').classList.add('hidden');
@@ -5832,6 +5654,7 @@
 
     function resetMillionaireToSetup() {
       SFX.click();
+      updateMilPoolStatusBadge();
       document.getElementById('mil-end-panel').classList.add('hidden');
       document.getElementById('mil-setup-panel').classList.remove('hidden');
     }
@@ -5961,26 +5784,13 @@
       stopHeartbeatEffects();
     }
 
-    const _origFinishMillionaireShow = finishMillionaireShow;
-    finishMillionaireShow = function(finalPts, title) {
-      stopMillionaireBgMusic();
-      _origFinishMillionaireShow(finalPts, title);
-    };
-
-    const _origNavigateTo = navigateTo;
-    navigateTo = function(viewName) {
-      stopMillionaireBgMusic();
-      if (milQuestionTimerInt) { clearInterval(milQuestionTimerInt); milQuestionTimerInt = null; }
-      _origNavigateTo(viewName);
-    };
-
     async function generateAiMillionaireQuestions() {
       const btn = document.getElementById('btn-mil-ai');
       btn.disabled = true;
-      btn.textContent = '🤖 Güncel Haber & Soru Üretiliyor...';
+      btn.textContent = '🤖 Güncel Maraton Soruları Üretiliyor...';
       SFX.click();
 
-      const prompt = "Google Arama kullanarak güncel Türkiye ve dünya gündemi, son dönem popüler müzikler, bilim, sinema, tarih ve genel kültür konularında 6 adet Türkçe 'Kim Milyoner Olmak İster' tarzı 4 şıklı yarışma sorusu üret. Her soruda 'q' (soru), 'options' (4 şık dizisi, ilk şık her zaman doğru cevap olsun), 'answer' (0), 'category' (kategori adı) ve 'tier' (1, 2 veya 3 zorluk seviyesi) olsun.";
+      const prompt = "Google Arama kullanarak güncel Türkiye ve dünya gündemi, bilim, sanat tarihi, astronomi, edebiyat, sinema ve genel kültür konularında 6 adet zorlayıcı ve çeldiricileri güçlü Türkçe 'Kim Milyoner Olmak İster' tarzı 4 şıklı yarışma sorusu üret. Her soruda 'q' (soru), 'options' (4 şık dizisi, ilk şık her zaman doğru cevap olsun), 'answer' (0), 'category' (kategori adı) ve 'tier' (1, 2 veya 3 zorluk seviyesi) olsun.";
       const apiKey = "";
       const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
 
@@ -6017,11 +5827,12 @@
         if (jsonText) {
           const newQs = JSON.parse(jsonText).map(item => ({ ...item, type: 'text', answer: 0 }));
           MILLIONAIRE_QUESTIONS = [...newQs, ...MILLIONAIRE_QUESTIONS];
+          updateMilPoolStatusBadge();
           SFX.success();
           showToast(`🤖 ${newQs.length} yeni güncel AI sorusu havuza eklendi!`);
         }
       } catch (e) {
-        showToast('Yerleşik güncel soru havuzuyla devam ediliyor.');
+        showToast('Yerleşik 120 soruluk Maraton havuzuyla devam ediliyor.');
       } finally {
         btn.disabled = false;
         btn.textContent = '🤖 AI Güncel Soru Üret';
@@ -6089,6 +5900,7 @@
       renderWishes();
       initDrawCanvas();
       nextSongCard(false);
+      updateMilPoolStatusBadge();
       updateNewYearCountdown();
       setInterval(updateNewYearCountdown, 1000);
       window.addEventListener('resize', resizeDrawCanvas);
