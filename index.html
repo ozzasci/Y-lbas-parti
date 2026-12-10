@@ -1160,6 +1160,327 @@
       background: linear-gradient(90deg, #2ec4b6, var(--gold-light));
       transition: width 0.12s linear;
     }
+
+    /* ==================== MODÜL 13: CANLI YAYIN MİLYONER STÜDYOSU ==================== */
+    .studio-stage {
+      background: radial-gradient(circle at 50% 25%, #1e3a8a 0%, #090d24 60%, #030510 100%);
+      border: 2px solid #38bdf8;
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75), inset 0 0 40px rgba(56, 189, 248, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #dc2626;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 1px;
+      box-shadow: 0 0 14px rgba(220, 38, 38, 0.8);
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fff;
+      animation: liveBlink 1s infinite alternate;
+    }
+
+    @keyframes liveBlink {
+      from { opacity: 1; transform: scale(1); }
+      to { opacity: 0.25; transform: scale(0.75); }
+    }
+
+    .studio-arena {
+      display: grid;
+      grid-template-columns: 1fr 220px 1fr;
+      gap: 14px;
+      align-items: center;
+      margin: 14px 0;
+    }
+
+    @media (max-width: 860px) {
+      .studio-arena {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .studio-seat {
+      background: rgba(15, 23, 42, 0.82);
+      border: 1.5px solid rgba(56, 189, 248, 0.4);
+      border-radius: 18px;
+      padding: 16px 12px;
+      text-align: center;
+      position: relative;
+    }
+
+    .studio-seat.speaking {
+      border-color: var(--gold);
+      box-shadow: 0 0 22px rgba(245, 183, 0, 0.45);
+    }
+
+    .avatar-circle {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      margin: 0 auto 8px;
+      display: grid;
+      place-items: center;
+      font-size: 3.1rem;
+      background: radial-gradient(circle at 30% 30%, #38bdf8, #1e3a8a);
+      border: 3px solid var(--gold);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-upload-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #e0f2fe;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .photo-upload-badge:hover {
+      background: rgba(56, 189, 248, 0.35);
+    }
+
+    /* Kalp Atışı Efekti (Son Saniyeler & Cevap Kilitleme) */
+    .heartbeat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(220, 38, 38, 0.25);
+      border: 1.5px solid #ef4444;
+      color: #fecaca;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .heartbeat-icon {
+      display: inline-block;
+      font-size: 1.25rem;
+    }
+
+    .heartbeat-active .heartbeat-icon {
+      animation: heartLubDub 0.75s infinite;
+    }
+
+    .studio-stage.heartbeat-tension {
+      border-color: #ef4444;
+      box-shadow: 0 0 36px rgba(239, 68, 68, 0.55), inset 0 0 35px rgba(239, 68, 68, 0.25);
+    }
+
+    @keyframes heartLubDub {
+      0% { transform: scale(1); }
+      18% { transform: scale(1.42); }
+      34% { transform: scale(1.05); }
+      52% { transform: scale(1.32); }
+      100% { transform: scale(1); }
+    }
+
+    .host-speech-bubble {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      color: #e0f2fe;
+      margin-top: 8px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .money-ladder {
+      background: rgba(2, 6, 23, 0.9);
+      border: 1px solid rgba(245, 183, 0, 0.45);
+      border-radius: 14px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 3px;
+      font-size: 0.78rem;
+    }
+
+    .ladder-step {
+      display: flex;
+      justify-content: space-between;
+      padding: 3px 8px;
+      border-radius: 6px;
+      color: #94a3b8;
+      font-weight: 700;
+    }
+
+    .ladder-step.safe {
+      color: #fff;
+    }
+
+    .ladder-step.active {
+      background: linear-gradient(90deg, var(--gold), #d97706);
+      color: #1a1200;
+      font-weight: 800;
+    }
+
+    .ladder-step.passed {
+      color: #38bdf8;
+    }
+
+    .joker-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .joker-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 2px solid #38bdf8;
+      background: rgba(14, 116, 144, 0.35);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .joker-btn:hover:not(:disabled) {
+      background: #0284c7;
+      transform: scale(1.04);
+    }
+
+    .joker-btn:disabled {
+      opacity: 0.3;
+      text-decoration: line-through;
+      cursor: not-allowed;
+    }
+
+    .millionaire-media-box {
+      max-width: 520px;
+      margin: 0 auto 12px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      background: #020617;
+    }
+
+    #mil-video-canvas {
+      width: 100%;
+      height: 150px;
+      display: block;
+    }
+
+    .mil-question-box {
+      background: linear-gradient(180deg, #0f172a, #1e1b4b);
+      border: 2px solid #38bdf8;
+      border-radius: 18px;
+      padding: 18px 20px;
+      text-align: center;
+      font-size: clamp(1.1rem, 2.6vw, 1.45rem);
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .mil-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .mil-options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mil-opt {
+      padding: 14px 18px;
+      border-radius: 999px;
+      border: 2px solid #38bdf8;
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.95), rgba(30, 58, 138, 0.75));
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mil-opt:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: rgba(245, 183, 0, 0.2);
+    }
+
+    .mil-opt.locked {
+      background: linear-gradient(90deg, #d97706, #f59e0b);
+      border-color: #fff;
+      color: #1a1200;
+    }
+
+    .mil-opt.correct {
+      background: linear-gradient(90deg, #15803d, #22c55e);
+      border-color: #fff;
+      color: #fff;
+    }
+
+    .mil-opt.wrong {
+      background: linear-gradient(90deg, #991b1b, #ef4444);
+      border-color: #fff;
+    }
+
+    .avatar-picker-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+
+    .avatar-choice {
+      font-size: 1.8rem;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.08);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .avatar-choice.selected {
+      border-color: var(--gold);
+      background: rgba(245, 183, 0, 0.25);
+      transform: scale(1.15);
+    }
   </style>
 </head>
 <body>
@@ -1353,6 +1674,17 @@
             Çarkı çevir, ünsüz harf açtır, puan biriktir ya da sesli harf satın al! İflas ve Pas dilimlerine dikkat et.
           </p>
           <button class="btn btn-gold">Oyunu Aç →</button>
+        </article>
+
+        <!-- 13. Canlı Yayın: Kim Yılbaşı Milyoneri Olmak İster? -->
+        <article class="game-tile" onclick="navigateTo('millionaire')" style="border-color:#38bdf8;">
+          <span class="game-tag" style="background:#0284c7;">🔴 CANLI STÜDYO</span>
+          <div class="game-tile-icon" style="background:rgba(56,189,248,0.18); border-color:#38bdf8;">📺</div>
+          <h3>Kim Milyoner Olmak İster?</h3>
+          <p>
+            Canlı yayın stüdyosu! Sol tarafta Sunucu, sağ tarafta seçtiğin Avatar ile 12 soruluk müzikli, görsel sahneli ve jokerli büyük yarışma!
+          </p>
+          <button class="btn btn-success">Stüdyoya Gir →</button>
         </article>
       </section>
     </main>
@@ -2081,6 +2413,147 @@
       </div>
     </section>
 
+    <!-- ==================== MODÜL 13: CANLI YAYIN MİLYONER STÜDYOSU ==================== -->
+    <section id="view-millionaire" class="hidden">
+      <div class="studio-stage">
+        <div class="module-header" style="border-bottom-color:rgba(56,189,248,0.3);">
+          <div class="module-title-group">
+            <span class="live-badge"><span class="live-dot"></span> CANLI YAYIN</span>
+            <div>
+              <h2 style="color:#fff;">Kim Yılbaşı Milyoneri Olmak İster?</h2>
+              <span style="color:#bae6fd; font-size:0.85rem;">Müzik, Hareketli Sahne Videoları & Güncel Kültür Yarışması</span>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <button id="btn-mil-ai" class="btn btn-gold btn-sm" onclick="generateAiMillionaireQuestions()">
+              🤖 AI Güncel Soru Üret
+            </button>
+            <button class="btn btn-pine btn-sm" onclick="navigateTo('dashboard')">🏠 Ana Menü</button>
+          </div>
+        </div>
+
+        <!-- Yarışmacı & Avatar Seçim Ekranı -->
+        <div id="mil-setup-panel" style="max-width:580px; margin:16px auto; text-align:center;">
+          <h3 style="color:var(--gold-light); font-size:1.4rem; margin-bottom:6px;">Yarışmacı Koltuğuna Kim Oturuyor?</h3>
+          <p style="color:#cbd5e1; font-size:0.9rem; margin-bottom:12px;">
+            Takımınızı seçin, sahne avatarınızı veya gerçek fotoğraflarınızı yükleyin ve canlı yayını başlatın!
+          </p>
+
+          <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+            <select id="mil-team-select" class="festive-input" style="width:auto;"></select>
+            <input type="text" id="mil-player-name" class="festive-input" style="max-width:210px;" placeholder="Yarışmacı Adı (İsteğe bağlı)" maxlength="22" />
+            <span class="badge-info" style="display:inline-flex; align-items:center; padding:8px 14px;">
+              ⏱️ 1-7. Soru: 30sn | 8-12. Soru: 3dk + 60sn
+            </span>
+          </div>
+
+          <!-- Gerçek Fotoğraf Yükleme Alanı (Sunucu & Yarışmacı) -->
+          <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
+            <label class="photo-upload-badge" style="padding:7px 14px; font-size:0.82rem;">
+              📸 Sunucu Fotoğrafı Yükle
+              <input type="file" accept="image/*" class="hidden" onchange="handleMilPhotoUpload(event, 'host')" />
+            </label>
+            <label class="photo-upload-badge" style="padding:7px 14px; font-size:0.82rem;">
+              🤳 Yarışmacı Fotoğrafı Yükle
+              <input type="file" accept="image/*" class="hidden" onchange="handleMilPhotoUpload(event, 'player')" />
+            </label>
+          </div>
+
+          <div style="font-size:0.85rem; color:#bae6fd;">Veya Hazır Sahne Avatarını Seç:</div>
+          <div class="avatar-picker-row" id="mil-avatar-picker">
+            <button class="avatar-choice selected" onclick="selectMilAvatar('🧑‍💼', this)">🧑‍💼</button>
+            <button class="avatar-choice" onclick="selectMilAvatar('👩‍🎤', this)">👩‍🎤</button>
+            <button class="avatar-choice" onclick="selectMilAvatar('🧙‍♂️', this)">🧙‍♂️</button>
+            <button class="avatar-choice" onclick="selectMilAvatar('🦸‍♀️', this)">🦸‍♀️</button>
+            <button class="avatar-choice" onclick="selectMilAvatar('🎅', this)">🎅</button>
+            <button class="avatar-choice" onclick="selectMilAvatar('🦊', this)">🦊</button>
+            <button class="avatar-choice" onclick="selectMilAvatar('🤖', this)">🤖</button>
+            <button class="avatar-choice" onclick="selectMilAvatar('👑', this)">👑</button>
+          </div>
+
+          <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:10px;">
+            <button class="btn btn-pine" onclick="playMillionaireIntroTheme()">
+              🎺 Giriş Müziğini Çal
+            </button>
+            <button class="btn btn-gold btn-lg" onclick="startMillionaireShow()">
+              🎬 CANLI YAYINI BAŞLAT
+            </button>
+          </div>
+        </div>
+
+        <!-- Aktif Stüdyo Sahnesi -->
+        <div id="mil-play-panel" class="hidden">
+          <!-- Jokerler, Kalp Atışı Göstergesi ve Çekilme Butonu -->
+          <div class="joker-bar">
+            <div id="mil-heartbeat-box" class="heartbeat-badge">
+              <span class="heartbeat-icon">💓</span>
+              <span id="mil-timer-text">30 sn</span>
+            </div>
+            <button id="joker-5050" class="joker-btn" onclick="useMilJoker('5050')">🌓 50:50 Yarı Yarıya</button>
+            <button id="joker-audience" class="joker-btn" onclick="useMilJoker('audience')">📊 Seyirciye Sor</button>
+            <button id="joker-phone" class="joker-btn" onclick="useMilJoker('phone')">📞 Telefon Jokeri</button>
+            <button class="btn btn-crimson btn-sm" onclick="walkAwayMillionaire()">💰 Ödülle Çekil</button>
+          </div>
+
+          <!-- 3 Sütunlu Canlı Yayın Arenası: Sunucu | Ödül Merdiveni | Yarışmacı -->
+          <div class="studio-arena">
+            <!-- Sol: Sunucu -->
+            <div class="studio-seat speaking" id="mil-host-seat">
+              <div class="avatar-circle" id="mil-host-avatar" style="background:radial-gradient(circle at 30% 30%, #f5b700, #991b1b);">🎙️</div>
+              <div style="font-weight:800; color:var(--gold-light); font-size:0.95rem;">Sunucu Kenan</div>
+              <label class="photo-upload-badge" title="Sunucu fotoğrafını değiştir">
+                📷 Fotoğraf Değiştir
+                <input type="file" accept="image/*" class="hidden" onchange="handleMilPhotoUpload(event, 'host')" />
+              </label>
+              <div class="host-speech-bubble" id="mil-host-speech">
+                "Hoş geldiniz! Büyük ödüle giden 12 soruluk maraton başlıyor!"
+              </div>
+            </div>
+
+            <!-- Orta: 12 Basamaklı Ödül Merdiveni -->
+            <div class="money-ladder" id="mil-money-ladder"></div>
+
+            <!-- Sağ: Yarışmacı Avatarı -->
+            <div class="studio-seat" id="mil-player-seat">
+              <div class="avatar-circle" id="mil-contestant-avatar">🧑‍💼</div>
+              <div style="font-weight:800; color:#38bdf8; font-size:0.95rem;" id="mil-contestant-label">Yarışmacı</div>
+              <label class="photo-upload-badge" title="Yarışmacı fotoğrafını değiştir">
+                📷 Fotoğraf Değiştir
+                <input type="file" accept="image/*" class="hidden" onchange="handleMilPhotoUpload(event, 'player')" />
+              </label>
+              <div style="font-size:0.78rem; color:var(--gold-light); margin-top:4px;" id="mil-current-prize-label">Garanti: 0 Puan</div>
+              <div class="host-speech-bubble" id="mil-contestant-speech">
+                "Hazırım, soruyu görelim!"
+              </div>
+            </div>
+          </div>
+
+          <!-- Multimedya Alanı (Video Sahnesi veya Müzik Dinleme) -->
+          <div id="mil-media-container" class="millionaire-media-box hidden">
+            <canvas id="mil-video-canvas" width="520" height="150" class="hidden"></canvas>
+            <div id="mil-audio-panel" class="hidden" style="padding:12px; text-align:center;">
+              <div style="font-size:0.85rem; color:#38bdf8; margin-bottom:6px;" id="mil-audio-hint">🎵 Müzik Sorusu: Dinleyin ve sanatçıyı/şarkıyı bulun!</div>
+              <button id="btn-mil-play-audio" class="btn btn-success btn-sm" onclick="playMillionaireAudio()">
+                🎧 Şarkı Kesitini Dinle (10 sn)
+              </button>
+            </div>
+          </div>
+
+          <!-- Soru Kutusu ve A-B-C-D Şıkları -->
+          <div class="mil-question-box" id="mil-question-text">Soru yükleniyor...</div>
+          <div class="mil-options-grid" id="mil-options-grid"></div>
+        </div>
+
+        <!-- Yarışma Sonu Ekranı -->
+        <div id="mil-end-panel" class="hidden" style="text-align:center; padding:24px 12px;">
+          <div style="font-size:3.5rem; margin-bottom:8px;">🏆</div>
+          <h3 id="mil-end-title" style="font-size:1.8rem; color:var(--gold-light); margin-bottom:8px;">Tebrikler!</h3>
+          <p id="mil-end-desc" style="font-size:1.1rem; color:#e2e8f0; margin-bottom:18px;"></p>
+          <button class="btn btn-gold btn-lg" onclick="resetMillionaireToSetup()">🔄 Yeni Yarışmacı Al</button>
+        </div>
+      </div>
+    </section>
+
     <!-- Alt Telif Hakkı & Künye Bilgisi -->
     <footer style="margin-top:36px; padding-top:18px; border-top:1px solid rgba(245,183,0,0.22); text-align:center; color:var(--text-muted); font-size:0.85rem;">
       <div>🎄 <strong>Yılbaşı Parti Paketi 2027</strong> — Aile Boyu İnteraktif Eğlence Merkezi</div>
@@ -2643,6 +3116,339 @@
       { category: "YEMEK & TATLI", phrase: "ANTEP FISTIKLI ÇITIR BAKLAVA" }
     ];
 
+    const MILLIONAIRE_LADDER = [
+      { step: 1, pts: 5, label: "5 Puan", safe: false },
+      { step: 2, pts: 10, label: "10 Puan 🛡️", safe: true },
+      { step: 3, pts: 15, label: "15 Puan", safe: false },
+      { step: 4, pts: 25, label: "25 Puan", safe: false },
+      { step: 5, pts: 40, label: "40 Puan", safe: false },
+      { step: 6, pts: 60, label: "60 Puan", safe: false },
+      { step: 7, pts: 100, label: "100 Puan 🛡️", safe: true },
+      { step: 8, pts: 150, label: "150 Puan", safe: false },
+      { step: 9, pts: 250, label: "250 Puan", safe: false },
+      { step: 10, pts: 400, label: "400 Puan", safe: false },
+      { step: 11, pts: 650, label: "650 Puan", safe: false },
+      { step: 12, pts: 1000, label: "1.000 PUAN 👑", safe: true }
+    ];
+
+    let MILLIONAIRE_QUESTIONS = [
+      {
+        tier: 1, type: "text", category: "Güncel & Teknoloji",
+        q: "Yapay zeka sohbet botlarıyla sıkça duyduğumuz 'LLM' kısaltmasının açılımı nedir?",
+        options: ["Büyük Dil Modeli (Large Language Model)", "Hızlı Lazer Modülü", "Yerel Bağlantı Merkezi", "Canlı Yayın Monitörü"],
+        answer: 0
+      },
+      {
+        tier: 1, type: "music", category: "Müzik Sorusu 🎵",
+        audioQuery: "Semicenk Düşer Aklıma",
+        q: "Şu an çalan ve son yılların en çok dinlenen Türkçe pop hitlerinden biri olan bu şarkının sanatçısı kimdir?",
+        options: ["Semicenk", "Mert Demir", "Edis", "Buray"],
+        answer: 0
+      },
+      {
+        tier: 1, type: "video", scene: "orbit", category: "Video Sahne Sorusu 🎬",
+        q: "Ekrandaki canlı animasyonda Güneş etrafında yörüngede dönen ve 'Kızıl Gezegen' olarak bilinen 4. gezegen hangisidir?",
+        options: ["Mars", "Venüs", "Merkür", "Satürn"],
+        answer: 0
+      },
+      {
+        tier: 1, type: "text", category: "Sinema & Dizi",
+        q: "Türkiye'nin ilk uzay yolcusu Alper Gezeravcı hangi yıl Uluslararası Uzay İstasyonu'na gitmiştir?",
+        options: ["2024", "2022", "2025", "2021"],
+        answer: 0
+      },
+      {
+        tier: 2, type: "music", category: "Müzik Sorusu 🎵",
+        audioQuery: "Mert Demir Ateşe Düştüm",
+        q: "Dinlediğiniz 'Ateşe Düştüm' şarkısıyla listelerde haftalarca zirvede kalan sanatçı kimdir?",
+        options: ["Mert Demir", "Emir Can İğrek", "Sefo", "Mabel Matiz"],
+        answer: 0
+      },
+      {
+        tier: 2, type: "video", scene: "wave", category: "Video Sahne Sorusu 🎬",
+        q: "Ekranda frekansı ve genliği gösterilen sinüs dalgasında, sesin 'inceliğini (tizliğini)' belirleyen fiziksel büyüklük hangisidir?",
+        options: ["Frekans (Hertz)", "Ses Hızı", "Özkütle", "Atmosfer Basıncı"],
+        answer: 0
+      },
+      {
+        tier: 2, type: "text", category: "Spor & Güncel",
+        q: "EURO 2024 turnuvasında Avusturya maçında attığı iki golle çeyrek finale çıkmamızı sağlayan milli futbolcumuz kimdir?",
+        options: ["Merih Demiral", "Arda Güler", "Hakan Çalhanoğlu", "Kenan Yıldız"],
+        answer: 0
+      },
+      {
+        tier: 2, type: "text", category: "Coğrafya",
+        q: "Hem Asya hem Avrupa kıtasında toprağı bulunan ve Boğazları ile ünlü ülkemiz dışında, iki kıtaya yayılan bir diğer ülke hangisidir?",
+        options: ["Mısır (Afrika & Asya)", "İspanya", "Brezilya", "Norveç"],
+        answer: 0
+      },
+      {
+        tier: 3, type: "music", category: "Müzik Sorusu 🎵",
+        audioQuery: "Barış Manço Yaz Dostum",
+        q: "Dinlediğiniz bu ölümsüz eserin söz ve müziği hangi usta sanatçımıza aittir?",
+        options: ["Barış Manço", "Cem Karaca", "Erkin Koray", "Kayahan"],
+        answer: 0
+      },
+      {
+        tier: 3, type: "video", scene: "bosphorus", category: "Video Sahne Sorusu 🎬",
+        q: "Ekrandaki gece manzarasında İstanbul Boğazı'nın iki yakasını ilk kez 1973 yılında birleştiren köprünün günümüzdeki adı nedir?",
+        options: ["15 Temmuz Şehitler Köprüsü", "Fatih Sultan Mehmet Köprüsü", "Yavuz Sultan Selim Köprüsü", "Osmangazi Köprüsü"],
+        answer: 0
+      },
+      {
+        tier: 3, type: "text", category: "Bilim & Tarih",
+        q: "Nobel Ödülü'nü iki farklı bilim dalında (Fizik ve Kimya) kazanmayı başaran tarihteki ilk bilim insanı kimdir?",
+        options: ["Marie Curie", "Albert Einstein", "Nikola Tesla", "Isaac Newton"],
+        answer: 0
+      },
+      {
+        tier: 3, type: "text", category: "Büyük Final Sorusu 👑",
+        q: "1929 yılında Türkiye'de ilk kez düzenlenen ve ilk Türkiye Güzeli seçilen isim kimdir?",
+        options: ["Feriha Tevfik", "Keriman Halis", "Afife Jale", "Sabiha Gökçen"],
+        answer: 0
+      },
+      /* Genişletilmiş Güncel, Müzik ve Kültür Havuzu (+24 Ek Soru = Toplam 36 Soru) */
+      {
+        tier: 1, type: "music", category: "Müzik Sorusu 🎵",
+        audioQuery: "Zeynep Bastık Lan",
+        q: "Dinlediğiniz 'Lan' şarkısıyla 2024 yılında dijital platformlarda rekor kıran Türk pop şarkıcısı kimdir?",
+        options: ["Zeynep Bastık", "Simge", "Melek Mosso", "Melike Şahin"],
+        answer: 0
+      },
+      {
+        tier: 1, type: "text", category: "Güncel & Bilim",
+        q: "Güneş sistemimizde halkalarıyla en meşhur olan gezegen hangisidir?",
+        options: ["Satürn", "Mars", "Venüs", "Merkür"],
+        answer: 0
+      },
+      {
+        tier: 1, type: "text", category: "Kültür & Sanat",
+        q: "İstiklal Marşı'mızın bestecisi kimdir?",
+        options: ["Osman Zeki Üngör", "Mehmet Akif Ersoy", "Cemal Reşit Rey", "Adnan Saygun"],
+        answer: 0
+      },
+      {
+        tier: 1, type: "music", category: "Müzik Sorusu 🎵",
+        audioQuery: "KÖFN Bi Tek Ben Anlarım",
+        q: "Dinlediğiniz 'Bi' Tek Ben Anlarım' parçasını seslendiren müzik grubu hangisidir?",
+        options: ["KÖFN", "Madrigal", "Dedublüman", "İkilem"],
+        answer: 0
+      },
+      {
+        tier: 1, type: "text", category: "Teknoloji",
+        q: "Akıllı telefonlarda kablosuz kısa mesafeli temassız ödeme ve kart okuma sağlayan teknoloji hangisidir?",
+        options: ["NFC", "HDMI", "BIOS", "VGA"],
+        answer: 0
+      },
+      {
+        tier: 1, type: "video", scene: "orbit", category: "Video Sahne Sorusu 🎬",
+        q: "Ekrandaki Güneş sistemi animasyonunda Güneş'e en yakın olan ilk gezegen hangisidir?",
+        options: ["Merkür", "Venüs", "Dünya", "Mars"],
+        answer: 0
+      },
+      {
+        tier: 1, type: "text", category: "Spor",
+        q: "2024 Paris Olimpiyatları'nda atıcılık branşında ekipmansız rahat duruşuyla dünya gündemine oturan gümüş madalyalı milli sporcumuz kimdir?",
+        options: ["Yusuf Dikeç", "Mete Gazoz", "Busenaz Sürmeneli", "Taha Akgül"],
+        answer: 0
+      },
+      {
+        tier: 1, type: "text", category: "Gastronomi",
+        q: "Gaziantep mutfağına ait tescilli tatlımız baklavanın geleneksel olarak en makbul iç malzemesi hangisidir?",
+        options: ["Boz Antep Fıstığı", "Kaju", "Hindistan Cevizi", "Yer Fıstığı"],
+        answer: 0
+      },
+      {
+        tier: 2, type: "music", category: "Müzik Sorusu 🎵",
+        audioQuery: "Emir Can İğrek Ali Cabbar",
+        q: "Dinlediğiniz 'Ali Cabbar' hikayesiyle büyük beğeni toplayan şarkının yorumcusu kimdir?",
+        options: ["Emir Can İğrek", "Semicenk", "Mabel Matiz", "Oğuzhan Koç"],
+        answer: 0
+      },
+      {
+        tier: 2, type: "text", category: "Sinema",
+        q: "Nuri Bilge Ceylan'a 2014 Cannes Film Festivali'nde Altın Palmiye ödülünü kazandıran film hangisidir?",
+        options: ["Kış Uykusu", "Ahlat Ağacı", "Bir Zamanlar Anadolu'da", "Uzak"],
+        answer: 0
+      },
+      {
+        tier: 2, type: "video", scene: "bosphorus", category: "Video Sahne Sorusu 🎬",
+        q: "İstanbul Boğazı'nda Salacak açıklarındaki küçük adacık üzerinde yer alan tarihi kulenin adı nedir?",
+        options: ["Kız Kulesi", "Galata Kulesi", "Beyazıt Kulesi", "Çamlıca Kulesi"],
+        answer: 0
+      },
+      {
+        tier: 2, type: "text", category: "Coğrafya",
+        q: "Dünyanın en derin gölü olan ve Sibirya'da yer alan göl hangisidir?",
+        options: ["Baykal Gölü", "Hazar Denizi", "Victoria Gölü", "Van Gölü"],
+        answer: 0
+      },
+      {
+        tier: 2, type: "music", category: "Müzik Sorusu 🎵",
+        audioQuery: "Tarkan Kuzu Kuzu",
+        q: "Dinlediğiniz 'Kuzu Kuzu' şarkısı Tarkan'ın hangi albümünde yer almıştır?",
+        options: ["Karma", "Ölürüm Sana", "Dudu", "Metamorfoz"],
+        answer: 0
+      },
+      {
+        tier: 2, type: "text", category: "Bilim",
+        q: "İnsan vücudundaki en sert madde hangisidir?",
+        options: ["Diş minesi", "Uyluk kemiği", "Kafatası", "Tırnak"],
+        answer: 0
+      },
+      {
+        tier: 2, type: "text", category: "Edebiyat",
+        q: "'Kürk Mantolu Madonna' ve 'İçimizdeki Şeytan' romanlarının yazarı kimdir?",
+        options: ["Sabahattin Ali", "Reşat Nuri Güntekin", "Yakup Kadri Karaosmanoğlu", "Ahmet Hamdi Tanpınar"],
+        answer: 0
+      },
+      {
+        tier: 2, type: "text", category: "Güncel Teknoloji",
+        q: "Türkiye'nin yerli ve milli elektrikli otomobili Togg'un ilk seri üretim C-SUV modelinin adı nedir?",
+        options: ["T10X", "T10F", "T20S", "T5X"],
+        answer: 0
+      },
+      {
+        tier: 3, type: "music", category: "Müzik Sorusu 🎵",
+        audioQuery: "Sezen Aksu Gidiyorum",
+        q: "Türk pop müziğinin 'Minik Serçe' lakaplı usta sanatçısı Sezen Aksu'nun gerçek adı nedir?",
+        options: ["Fatma Sezen Yıldırım", "Sezen Aksu", "Ayşe Sezen Özdemir", "Emine Sezen Kaya"],
+        answer: 0
+      },
+      {
+        tier: 3, type: "text", category: "Tarih",
+        q: "Mimar Sinan'ın 'ustalık eserim' olarak nitelendirdiği ve Edirne'de bulunan tarihi cami hangisidir?",
+        options: ["Selimiye Camii", "Süleymaniye Camii", "Şehzade Camii", "Mihrimah Sultan Camii"],
+        answer: 0
+      },
+      {
+        tier: 3, type: "video", scene: "wave", category: "Video Sahne Sorusu 🎬",
+        q: "Elektromanyetik dalgaların boşluktaki yayılma hızı (ışık hızı) saniyede yaklaşık kaç kilometredir?",
+        options: ["300.000 km/sn", "150.000 km/sn", "340 m/sn", "1.000.000 km/sn"],
+        answer: 0
+      },
+      {
+        tier: 3, type: "text", category: "Sanat & Müze",
+        q: "Şanlıurfa yakınlarında yer alan ve 'Tarihin Sıfır Noktası' olarak adlandırılan yaklaşık 12.000 yıllık tapınak alanı neresidir?",
+        options: ["Göbeklitepe", "Çatalhöyük", "Hattuşa", "Alacahöyük"],
+        answer: 0
+      },
+      {
+        tier: 3, type: "text", category: "Bilim & Keşif",
+        q: "1928 yılında tesadüfen küf mantarından ilk antibiyotik olan 'Penisilin'i keşfeden bilim insanı kimdir?",
+        options: ["Alexander Fleming", "Louis Pasteur", "Robert Koch", "Gregor Mendel"],
+        answer: 0
+      },
+      {
+        tier: 3, type: "text", category: "Dünya Tarihi",
+        q: "Antik Dünyanın Yedi Harikası'ndan günümüze kadar ayakta kalmayı başarabilen tek yapı hangisidir?",
+        options: ["Keops Piramidi (Gize)", "Babil'in Asma Bahçeleri", "Rodos Heykeli", "İskenderiye Feneri"],
+        answer: 0
+      },
+      {
+        tier: 3, type: "text", category: "Kültür",
+        q: "Nobel Edebiyat Ödülü'nü kazanan ilk Türk yazarımız Orhan Pamuk bu ödülü hangi yıl almıştır?",
+        options: ["2006", "2002", "2010", "1998"],
+        answer: 0
+      },
+      {
+        tier: 3, type: "text", category: "Büyük Final Sorusu 👑",
+        q: "Periyodik tabloda 'Au' simgesiyle gösterilen değerli elementin adı Latince hangi kelimeden gelir?",
+        options: ["Aurum (Altın)", "Argentum (Gümüş)", "Ferrum (Demir)", "Cuprum (Bakır)"],
+        answer: 0
+      },
+      /* ==================== EK 84 SORU (TOPLAM 120 SORU) ==================== */
+      /* --- TIER 1 EK SORULAR (28 Soru) --- */
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Türkiye'nin en kalabalık ikinci şehri hangisidir?", options: ["Ankara", "İzmir", "Bursa", "Antalya"], answer: 0 },
+      { tier: 1, type: "text", category: "Coğrafya", q: "Van Gölü hangi bölgemizde yer alır?", options: ["Doğu Anadolu Bölgesi", "Güneydoğu Anadolu Bölgesi", "Karadeniz Bölgesi", "İç Anadolu Bölgesi"], answer: 0 },
+      { tier: 1, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Simge Aşkın Olayım", q: "Dinlediğiniz 'Aşkın Olayım' şarkısıyla tribünlerin de sevgilisi haline gelen sanatçı kimdir?", options: ["Simge", "Edis", "Gülşen", "Hadise"], answer: 0 },
+      { tier: 1, type: "text", category: "Bilim", q: "Suyun deniz seviyesinde kaynama sıcaklığı kaç santigrat derecedir?", options: ["100 °C", "90 °C", "80 °C", "120 °C"], answer: 0 },
+      { tier: 1, type: "text", category: "Spor", q: "Bir futbol maçında her takım sahaya kaleci dahil kaç oyuncuyla çıkar?", options: ["11", "10", "12", "9"], answer: 0 },
+      { tier: 1, type: "text", category: "Güncel & Teknoloji", q: "Web tarayıcılarında bir sayfanın güvenli şifreli bağlantı kullandığını gösteren ön ek hangisidir?", options: ["HTTPS", "FTP", "SMTP", "USB"], answer: 0 },
+      { tier: 1, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Madrigal Seni Dert Etmeler", q: "Dinlediğiniz 'Seni Dert Etmeler' şarkısını hangi Türk alternatif rock grubu seslendirmektedir?", options: ["Madrigal", "Duman", "Mor ve Ötesi", "maNga"], answer: 0 },
+      { tier: 1, type: "text", category: "Gastronomi", q: "İskender kebabı hangi ilimizle özdeşleşmiş meşhur bir yemektir?", options: ["Bursa", "Adana", "Gaziantep", "Kayseri"], answer: 0 },
+      { tier: 1, type: "text", category: "Tarih", q: "Türkiye Cumhuriyeti hangi tarihte ilan edilmiştir?", options: ["29 Ekim 1923", "23 Nisan 1920", "19 Mayıs 1919", "30 Ağustos 1922"], answer: 0 },
+      { tier: 1, type: "text", category: "Doğa", q: "Arıların çiçeklerden topladığı nektarla ürettiği doğal besin hangisidir?", options: ["Bal", "Pekmez", "Reçel", "Tahin"], answer: 0 },
+      { tier: 1, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Edis Martılar", q: "Dinlediğiniz 'Martılar' adlı hareketli pop şarkısının yorumcusu kimdir?", options: ["Edis", "Murat Boz", "Kenan Doğulu", "Tarkan"], answer: 0 },
+      { tier: 1, type: "text", category: "Coğrafya", q: "Dünyanın en büyük okyanusu hangisidir?", options: ["Büyük Okyanus (Pasifik)", "Atlas Okyanusu", "Hint Okyanusu", "Arktik Okyanusu"], answer: 0 },
+      { tier: 1, type: "text", category: "Kültür", q: "Nasreddin Hoca'nın 'Ya tutarsa!' diyerek maya çaldığı meşhur göl hangisidir?", options: ["Akşehir Gölü", "Tuz Gölü", "Beyşehir Gölü", "Sapanca Gölü"], answer: 0 },
+      { tier: 1, type: "text", category: "Sinema", q: "Hababam Sınıfı filmlerinde okulun disiplinli ama yumuşak kalpli müdür yardımcısı 'Mahmut Hoca'yı kim canlandırmıştır?", options: ["Münir Özkul", "Şener Şen", "Adile Naşit", "Halit Akçatepe"], answer: 0 },
+      { tier: 1, type: "text", category: "Bilim", q: "Gökkuşağında kaç temel renk bulunur?", options: ["7", "5", "6", "8"], answer: 0 },
+      { tier: 1, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Sefo Bilmem Mi", q: "Dinlediğiniz 'Bilmem Mi?' şarkısıyla büyük çıkış yakalayan rap/pop sanatçısı kimdir?", options: ["Sefo", "Reynmen", "Ceza", "Sagopa Kajmer"], answer: 0 },
+      { tier: 1, type: "text", category: "Coğrafya", q: "Peri Bacaları ile dünyaca ünlü Kapadokya bölgesi ağırlıklı olarak hangi ilimizdedir?", options: ["Nevşehir", "Konya", "Niğde", "Aksaray"], answer: 0 },
+      { tier: 1, type: "text", category: "Spor", q: "Basketbolda üç sayı çizgisinin dışından atılan basket kaç puan değerindedir?", options: ["3 Puan", "2 Puan", "1 Puan", "4 Puan"], answer: 0 },
+      { tier: 1, type: "text", category: "Teknoloji", q: "QR kodların genellikle ne amaçla kullanıldığı söylenebilir?", options: ["Kamera ile okutularak hızlı bilgi/bağlantı açmak", "Telefon bataryasını şarj etmek", "Sesi yükseltmek", "Ekran parlaklığını kısmak"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Satranç oyununa ilk hamleyi her zaman hangi renkteki taşlar yapar?", options: ["Beyaz", "Siyah", "Yazı tura ile seçilir", "Kırmızı"], answer: 0 },
+      { tier: 1, type: "text", category: "Hayvanlar", q: "Kutup bölgelerinde yaşayan, kanatları yüzmeye yarayan ama uçamayan siyah-beyaz kuş türü hangisidir?", options: ["Penguen", "Martı", "Albatros", "Pelikan"], answer: 0 },
+      { tier: 1, type: "text", category: "Gastronomi", q: "Türk mutfağının vazgeçilmezi 'Menemen'in iki ana malzemesi nedir?", options: ["Domates ve Yumurta", "Patates ve Yoğurt", "Pirinç ve Mercimek", "Ispanak ve Peynir"], answer: 0 },
+      { tier: 1, type: "text", category: "Coğrafya", q: "Türkiye'nin en yüksek dağı hangisidir?", options: ["Ağrı Dağı", "Erciyes Dağı", "Uludağ", "Kaçkar Dağı"], answer: 0 },
+      { tier: 1, type: "text", category: "Edebiyat", q: "Küçük Prens (Le Petit Prince) kitabının ünlü Fransız yazarı kimdir?", options: ["Antoine de Saint-Exupéry", "Victor Hugo", "Jules Verne", "Albert Camus"], answer: 0 },
+      { tier: 1, type: "text", category: "Bilim", q: "Bitkilerin güneş ışığını kullanarak besin üretmesi olayına ne ad verilir?", options: ["Fotosentez", "Solunum", "Buharlaşma", "Mayalanma"], answer: 0 },
+      { tier: 1, type: "text", category: "Sinema", q: "Toy Story (Oyuncak Hikayesi) animasyon serisindeki kovboy oyuncağın adı nedir?", options: ["Woody", "Buzz Lightyear", "Shrek", "Nemo"], answer: 0 },
+      { tier: 1, type: "text", category: "Genel Kültür", q: "Bir düzine kalem kaç adet kalemden oluşur?", options: ["12", "10", "6", "24"], answer: 0 },
+      { tier: 1, type: "text", category: "Güncel", q: "Türk lirası banknotlarının en yüksek kupürlü olanı kaç TL'dir?", options: ["200 TL", "100 TL", "500 TL", "50 TL"], answer: 0 },
+
+      /* --- TIER 2 EK SORULAR (28 Soru) --- */
+      { tier: 2, type: "text", category: "Tarih", q: "İstanbul'un fethi hangi padişah döneminde ve kaç yılında gerçekleşmiştir?", options: ["Fatih Sultan Mehmet - 1453", "Kanuni Sultan Süleyman - 1520", "Yavuz Sultan Selim - 1517", "II. Bayezid - 1481"], answer: 0 },
+      { tier: 2, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Dedublüman Belki", q: "Dinlediğiniz 'Belki' şarkısıyla alternatif sahnede fırtınalar estiren grup hangisidir?", options: ["Dedublüman", "Yüzyüzeyken Konuşuruz", "Dolu Kadehi Ters Tut", "Seksendört"], answer: 0 },
+      { tier: 2, type: "text", category: "Coğrafya", q: "Dünyanın en uzun nehri olarak kabul edilen Nil Nehri hangi kıtadadır?", options: ["Afrika", "Asya", "Güney Amerika", "Avrupa"], answer: 0 },
+      { tier: 2, type: "text", category: "Bilim", q: "Periyodik tabloda 'O' harfi hangi elementi simgeler?", options: ["Oksijen", "Osmiyum", "Altın", "Gümüş"], answer: 0 },
+      { tier: 2, type: "text", category: "Sinema", q: "Yüzüklerin Efendisi üçlemesinin yönetmeni kimdir?", options: ["Peter Jackson", "Steven Spielberg", "Christopher Nolan", "James Cameron"], answer: 0 },
+      { tier: 2, type: "video", scene: "orbit", category: "Video Sahne Sorusu 🎬", q: "Güneş sistemindeki gezegenler arasında kendi etrafında en hızlı dönen ve 'Gaz Devi' olarak bilinen gezegen hangisidir?", options: ["Jüpiter", "Mars", "Dünya", "Venüs"], answer: 0 },
+      { tier: 2, type: "text", category: "Edebiyat", q: "'Çalıkuşu' romanının unutulmaz başkahramanı olan genç öğretmenin adı nedir?", options: ["Feride", "Bihter", "Nihal", "Zeynep"], answer: 0 },
+      { tier: 2, type: "text", category: "Spor", q: "Olimpiyat bayrağındaki iç içe geçmiş 5 halka neyi temsil eder?", options: ["Dünyanın 5 kıtasını", "5 spor dalını", "5 antik Yunan şehrini", "5 temel kuralı"], answer: 0 },
+      { tier: 2, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Melike Şahin Diva Yorgun", q: "Dinlediğiniz 'Diva Yorgun' şarkısını güçlü sesiyle yorumlayan sanatçımız kimdir?", options: ["Melike Şahin", "Melek Mosso", "Ceylan Ertem", "Kalben"], answer: 0 },
+      { tier: 2, type: "text", category: "Coğrafya", q: "Türkiye'nin en fazla komşu ülkeye sınırı olan bölgesi hangisidir?", options: ["Doğu Anadolu Bölgesi", "Marmara Bölgesi", "Akdeniz Bölgesi", "Ege Bölgesi"], answer: 0 },
+      { tier: 2, type: "text", category: "Bilim", q: "İnsan kanına kırmızı rengini veren ve oksijen taşınmasını sağlayan protein hangisidir?", options: ["Hemoglobin", "Keratin", "Kollajen", "İnsülin"], answer: 0 },
+      { tier: 2, type: "text", category: "Güncel & Uzay", q: "NASA'nın Ay'a yeniden insan göndermeyi hedeflediği uzay programının adı nedir?", options: ["Artemis", "Apollo", "Voyager", "Curiosity"], answer: 0 },
+      { tier: 2, type: "text", category: "Tarih", q: "Anıtkabir hangi ilimizde ve hangi semtte yer almaktadır?", options: ["Ankara - Anıttepe", "İstanbul - Beşiktaş", "İzmir - Konak", "Samsun - İlkadım"], answer: 0 },
+      { tier: 2, type: "text", category: "Sanat", q: "Ünlü ressam Leonardo da Vinci'nin 'Mona Lisa' tablosu hangi müzede sergilenmektedir?", options: ["Louvre Müzesi (Paris)", "British Museum (Londra)", "Prado Müzesi (Madrid)", "Uffizi Galerisi (Floransa)"], answer: 0 },
+      { tier: 2, type: "text", category: "Coğrafya", q: "Japonya'nın başkenti neresidir?", options: ["Tokyo", "Kyoto", "Osaka", "Seul"], answer: 0 },
+      { tier: 2, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Duman Seni Kendime Sakladım", q: "Dinlediğiniz 'Seni Kendime Sakladım' şarkısının solisti kimdir?", options: ["Kaan Tangöze", "Harun Tekin", "Teoman", "Hayko Cepkin"], answer: 0 },
+      { tier: 2, type: "text", category: "Bilim", q: "Ses dalgaları aşağıdaki ortamlardan hangisinde yayılamaz?", options: ["Uzay boşluğu (Vakum)", "Su", "Demir", "Hava"], answer: 0 },
+      { tier: 2, type: "text", category: "Sinema", q: "Yeşilçam'da 'Turşu suyu limonla mı olur, sirkeyle mi?' tartışmasıyla meşhur olan film hangisidir?", options: ["Neşeli Günler", "Bizim Aile", "Gülen Gözler", "Süt Kardeşler"], answer: 0 },
+      { tier: 2, type: "text", category: "Spor", q: "Tenis sporunda dört büyük turnuvaya (Avustralya Açık, Roland Garros, Wimbledon, Amerika Açık) verilen ortak ad nedir?", options: ["Grand Slam", "Masters", "Davis Cup", "Super Cup"], answer: 0 },
+      { tier: 2, type: "text", category: "Coğrafya", q: "Çanakkale Boğazı hangi iki denizi birbirine bağlar?", options: ["Marmara Denizi ve Ege Denizi", "Karadeniz ve Marmara Denizi", "Ege Denizi ve Akdeniz", "Karadeniz ve Akdeniz"], answer: 0 },
+      { tier: 2, type: "text", category: "Teknoloji", q: "Açık kaynaklı Linux işletim sisteminin maskotu olan hayvan hangisidir?", options: ["Penguen (Tux)", "Tilki", "Panda", "Yunus"], answer: 0 },
+      { tier: 2, type: "text", category: "Edebiyat", q: "İstiklal Marşı'mız hangi yıl Türkiye Büyük Millet Meclisi tarafından kabul edilmiştir?", options: ["1921", "1923", "1920", "1924"], answer: 0 },
+      { tier: 2, type: "text", category: "Gastronomi", q: "İtalya'nın Napoli kentiyle özdeşleşen ve domates, mozzarella, fesleğen ile yapılan klasik pizza hangisidir?", options: ["Pizza Margherita", "Pizza Pepperoni", "Pizza Quattro Formaggi", "Pizza Marinara"], answer: 0 },
+      { tier: 2, type: "text", category: "Bilim", q: "Dünya'nın uydusu Ay'ın kendi ekseni etrafındaki dönüş süresi ile Dünya etrafındaki dolanma süresi nasıldır?", options: ["Birbirine eşittir (yaklaşık 27.3 gün)", "Ay kendi ekseninde dönmez", "1 gündür", "365 gündür"], answer: 0 },
+      { tier: 2, type: "text", category: "Kültür", q: "UNESCO Dünya Mirası Listesi'nde yer alan 'Pamukkale Travertenleri' hangi ilimizdedir?", options: ["Denizli", "Muğla", "Aydın", "Burdur"], answer: 0 },
+      { tier: 2, type: "text", category: "Sinema", q: "1994 yapımı 'Forrest Gump' filminde başrol karakterini canlandırarak Oscar kazanan aktör kimdir?", options: ["Tom Hanks", "Brad Pitt", "Leonardo DiCaprio", "Matt Damon"], answer: 0 },
+      { tier: 2, type: "text", category: "Coğrafya", q: "Avustralya kıtasının başkenti neresidir?", options: ["Canberra", "Sidney", "Melbourne", "Perth"], answer: 0 },
+      { tier: 2, type: "text", category: "Güncel & Bilim", q: "Elektrik akımının birimi aşağıdakilerden hangisidir?", options: ["Amper", "Volt", "Watt", "Ohm"], answer: 0 },
+
+      /* --- TIER 3 EK SORULAR (28 Soru) --- */
+      { tier: 3, type: "text", category: "Tarih & Bilim", q: "17. yüzyılda Galata Kulesi'nden taktığı kanatlarla Üsküdar Doğancılar'a kadar uçmayı başaran Osmanlı bilgini kimdir?", options: ["Hezarfen Ahmed Çelebi", "Lagari Hasan Çelebi", "Evliya Çelebi", "Piri Reis"], answer: 0 },
+      { tier: 3, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Cem Karaca Tamirci Çırağı", q: "Dinlediğiniz 'Tamirci Çırağı' şarkısını seslendiren Anadolu Rock efsanesi kimdir?", options: ["Cem Karaca", "Barış Manço", "Erkin Koray", "Edip Akbayram"], answer: 0 },
+      { tier: 3, type: "text", category: "Coğrafya", q: "Hem Kuzey Yarımküre'de hem Güney Yarımküre'de toprağı bulunan Güney Amerika ülkesi hangisidir?", options: ["Brezilya", "Arjantin", "Şili", "Uruguay"], answer: 0 },
+      { tier: 3, type: "text", category: "Bilim", q: "Mutlak sıfır noktası olarak kabul edilen en düşük teorik sıcaklık kaç santigrat derecedir?", options: ["-273,15 °C", "-100 °C", "-373,15 °C", "0 °C"], answer: 0 },
+      { tier: 3, type: "text", category: "Edebiyat", q: "Türk edebiyatının ilk yerli romanı kabul edilen 'Taaşşuk-ı Talat ve Fitnat'ın yazarı kimdir?", options: ["Şemsettin Sami", "Namık Kemal", "Ahmet Mithat Efendi", "Recaizade Mahmut Ekrem"], answer: 0 },
+      { tier: 3, type: "text", category: "Sanat", q: "Ünlü ressam Vincent van Gogh'un 'Yıldızlı Gece' tablosunu yaptığı sırada kaldığı Fransa kenti neresidir?", options: ["Saint-Rémy-de-Provence", "Paris", "Marsilya", "Lyon"], answer: 0 },
+      { tier: 3, type: "text", category: "Tarih", q: "Dünya tarihinde bilinen ilk yazılı barış antlaşması olan Kadeş Antlaşması hangi iki devlet arasında imzalanmıştır?", options: ["Hititler ve Mısırlılar", "Sümerler ve Babiller", "Romalılar ve Kartacalılar", "Persler ve Yunanlılar"], answer: 0 },
+      { tier: 3, type: "text", category: "Bilim", q: "Güneş ışınlarının Dünya'ya ulaşması ortalama ne kadar sürer?", options: ["8 dakika 20 saniye", "1 saniye", "1 saat", "24 dakika"], answer: 0 },
+      { tier: 3, type: "music", category: "Müzik Sorusu 🎵", audioQuery: "Zeki Müren Şimdi Uzaklardasın", q: "Türk Sanat Müziği'nin 'Sanat Güneşi' Zeki Müren'in seslendirdiği 'Şimdi Uzaklardasın' eserinin bestecisi kimdir?", options: ["Zeki Müren", "Münir Nurettin Selçuk", "Sadettin Kaynak", "Avni Anıl"], answer: 0 },
+      { tier: 3, type: "text", category: "Coğrafya", q: "Dünyanın en derin noktası olan Mariana Çukuru hangi okyanusta yer alır?", options: ["Büyük Okyanus (Pasifik)", "Atlas Okyanusu", "Hint Okyanusu", "Güney Okyanusu"], answer: 0 },
+      { tier: 3, type: "text", category: "Tarih", q: "1513 yılında çizdiği ve Amerika kıtasını da gösteren ünlü dünya haritasıyla tanınan Osmanlı denizcisi kimdir?", options: ["Piri Reis", "Barbaros Hayreddin Paşa", "Turgut Reis", "Seydi Ali Reis"], answer: 0 },
+      { tier: 3, type: "text", category: "Bilim", q: "DNA'nın çift sarmal yapısını 1953 yılında keşfeden bilim insanları ikilisi kimlerdir?", options: ["James Watson ve Francis Crick", "Marie ve Pierre Curie", "Louis Pasteur ve Robert Koch", "Niels Bohr ve Max Planck"], answer: 0 },
+      { tier: 3, type: "text", category: "Sinema", q: "Nuri Bilge Ceylan'ın 2002 yılında Cannes Film Festivali'nde Büyük Jüri Ödülü kazanan filmi hangisidir?", options: ["Uzak", "İklimler", "Üç Maymun", "Kasaba"], answer: 0 },
+      { tier: 3, type: "text", category: "Spor", q: "Modern Olimpiyat Oyunları'nın ilki 1896 yılında hangi şehirde düzenlenmiştir?", options: ["Atina", "Paris", "Londra", "Roma"], answer: 0 },
+      { tier: 3, type: "text", category: "Felsefe & Tarih", q: "'Düşünüyorum, öyleyse varım' (Cogito, ergo sum) sözüyle tanınan Fransız filozof ve matematikçi kimdir?", options: ["René Descartes", "Jean-Jacques Rousseau", "Voltaire", "Blaise Pascal"], answer: 0 },
+      { tier: 3, type: "text", category: "Coğrafya", q: "İskandinav Yarımadası'nda yer alan ancak Avrupa Birliği üyesi olmayan ülke hangisidir?", options: ["Norveç", "İsveç", "Finlandiya", "Danimarka"], answer: 0 },
+      { tier: 3, type: "text", category: "Bilim", q: "Oda sıcaklığında (25 °C) sıvı halde bulunan tek metal element hangisidir?", options: ["Cıva (Hg)", "Galyum", "Brom", "Kurşun"], answer: 0 },
+      { tier: 3, type: "text", category: "Kültür & Mitoloji", q: "Antik Yunan mitolojisinde denizlerin ve depremlerin tanrısı olarak bilinen figür kimdir?", options: ["Poseidon", "Zeus", "Hades", "Apollon"], answer: 0 },
+      { tier: 3, type: "text", category: "Tarih", q: "Türk kadınlarına seçme ve seçilme hakkı hangi yılda tanınmıştır?", options: ["1934", "1926", "1930", "1938"], answer: 0 },
+      { tier: 3, type: "text", category: "Edebiyat", q: "Nobel Edebiyat Ödülü'nü reddeden ünlü Fransız varoluşçu yazar ve filozof kimdir?", options: ["Jean-Paul Sartre", "Albert Camus", "Ernest Hemingway", "Samuel Beckett"], answer: 0 },
+      { tier: 3, type: "text", category: "Astronomi", q: "Güneş sistemimizde uydusu olmayan iki gezegen hangileridir?", options: ["Merkür ve Venüs", "Mars ve Merkür", "Venüs ve Uranüs", "Neptün ve Merkür"], answer: 0 },
+      { tier: 3, type: "text", category: "Sanat & Müzik", q: "Ünlü 'Dört Mevsim' (Le quattro stagioni) keman konçertolarının bestecisi olan İtalyan barok besteci kimdir?", options: ["Antonio Vivaldi", "Johann Sebastian Bach", "Wolfgang Amadeus Mozart", "Ludwig van Beethoven"], answer: 0 },
+      { tier: 3, type: "text", category: "Coğrafya", q: "Dünyada yüzölçümü bakımından en küçük bağımsız ülke hangisidir?", options: ["Vatikan", "Monako", "San Marino", "Lihtenştayn"], answer: 0 },
+      { tier: 3, type: "text", category: "Bilim", q: "Bir ışık yılı hangi fiziksel büyüklüğün ölçü birimidir?", options: ["Mesafe (Uzaklık)", "Zaman", "Işık Şiddeti", "Hız"], answer: 0 },
+      { tier: 3, type: "text", category: "Tarih", q: "Anadolu Selçuklu Devleti'nin başkenti olan ve Mevlana Celaleddin Rumi'nin türbesine ev sahipliği yapan şehrimiz hangisidir?", options: ["Konya", "Kayseri", "Sivas", "İznik"], answer: 0 },
+      { tier: 3, type: "text", category: "Teknoloji & Tarih", q: "Dünyanın ilk programcısı olarak kabul edilen ve Analitik Makine üzerine algoritmalar yazan 19. yüzyıl matematikçisi kimdir?", options: ["Ada Lovelace", "Alan Turing", "Grace Hopper", "Charles Babbage"], answer: 0 },
+      { tier: 3, type: "text", category: "Büyük Final Sorusu 👑", q: "Türkiye'nin ilk kadın savaş pilotu ve dünyanın ilk kadın savaş uçağı pilotu olan tarihi şahsiyet kimdir?", options: ["Sabiha Gökçen", "Vecihi Hürkuş", "Halide Edip Adıvar", "Nene Hatun"], answer: 0 },
+      { tier: 3, type: "text", category: "Büyük Final Sorusu 👑", q: "Kızıl Gezegen Mars'ın sahip olduğu iki küçük uydunun adları nelerdir?", options: ["Phobos ve Deimos", "Io ve Europa", "Titan ve Enceladus", "Triton ve Charon"], answer: 0 }
+    ];
+
     /* ==========================================================================
        2. SES EFEKTLERİ (WEB AUDIO API - HARİCİ DOSYA GEREKTİRMEZ)
        ========================================================================== */
@@ -2771,18 +3577,22 @@
       const tabuSel = document.getElementById('tabu-team-select');
       const quizSel = document.getElementById('quiz-team-select');
       const wheelSel = document.getElementById('wheel-team-select');
+      const milSel = document.getElementById('mil-team-select');
       const prevTabu = tabuSel.value;
       const prevQuiz = quizSel.value;
       const prevWheel = wheelSel ? wheelSel.value : '';
+      const prevMil = milSel ? milSel.value : '';
 
       const optionsHtml = teams.map(t => `<option value="${t.id}">${escapeHtml(t.name)}</option>`).join('');
       tabuSel.innerHTML = optionsHtml;
       quizSel.innerHTML = optionsHtml;
       if (wheelSel) wheelSel.innerHTML = optionsHtml;
+      if (milSel) milSel.innerHTML = optionsHtml;
 
       if (teams.some(t => t.id === prevTabu)) tabuSel.value = prevTabu;
       if (teams.some(t => t.id === prevQuiz)) quizSel.value = prevQuiz;
       if (wheelSel && teams.some(t => t.id === prevWheel)) wheelSel.value = prevWheel;
+      if (milSel && teams.some(t => t.id === prevMil)) milSel.value = prevMil;
 
       const charadesDiv = document.getElementById('charades-award-buttons');
       if (charadesDiv) {
@@ -2999,12 +3809,13 @@
     /* ==========================================================================
        4. NAVİGASYON & YILBAŞI GERİ SAYIMI
        ========================================================================== */
-    const VIEWS = ['dashboard', 'tombala', 'tabu', 'charades', 'trivia', 'capsule', 'truthdare', 'wordbomb', 'pictionary', 'spyfall', 'songgame', 'headsup', 'wheel'];
+    const VIEWS = ['dashboard', 'tombala', 'tabu', 'charades', 'trivia', 'capsule', 'truthdare', 'wordbomb', 'pictionary', 'spyfall', 'songgame', 'headsup', 'wheel', 'millionaire'];
 
     function navigateTo(viewName) {
       SFX.click();
       stopAutoDraw();
       stopSongPreview();
+      stopMilMedia();
       if (tabuInterval) clearInterval(tabuInterval);
       if (wbTickTimer) clearTimeout(wbTickTimer);
       if (wbExplodeTimer) clearTimeout(wbExplodeTimer);
@@ -4616,7 +5427,609 @@
     }
 
     /* ==========================================================================
-       17. YARDIMCI EFEKTLER (KAR, KONFETİ, TOAST, GÜVENLİK)
+       17. MODÜL 13: CANLI YAYIN MİLYONER STÜDYOSU MANTIĞI
+       ========================================================================== */
+    let milSelectedAvatar = '🧑‍💼';
+    let milHostPhotoData = null;
+    let milPlayerPhotoData = null;
+    let milStepIndex = 0;
+    let milSessionQuestions = [];
+    let milCurrentQ = null;
+    let milLocked = false;
+    let milJokers = { '5050': true, 'audience': true, 'phone': true };
+    let milAudioObj = null;
+    let milAudioStopTimer = null;
+    let milVideoAnimId = null;
+    let milQuestionTimerInt = null;
+    let milHeartbeatAudioInt = null;
+    let milBgMusicInt = null;
+    let milQuestionSeconds = 30;
+    let milTimerPhase = 'countdown'; // 'countdown' | 'grace'
+
+    function selectMilAvatar(emoji, btn) {
+      milSelectedAvatar = emoji;
+      milPlayerPhotoData = null;
+      document.querySelectorAll('#mil-avatar-picker .avatar-choice').forEach(b => b.classList.remove('selected'));
+      if (btn) btn.classList.add('selected');
+      applyMilAvatarsToStage();
+      SFX.click();
+    }
+
+    function handleMilPhotoUpload(event, role) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        if (role === 'host') {
+          milHostPhotoData = e.target.result;
+          showToast('📸 Sunucu fotoğrafı stüdyoya yüklendi!');
+        } else {
+          milPlayerPhotoData = e.target.result;
+          document.querySelectorAll('#mil-avatar-picker .avatar-choice').forEach(b => b.classList.remove('selected'));
+          showToast('🤳 Yarışmacı fotoğrafı stüdyoya yüklendi!');
+        }
+        applyMilAvatarsToStage();
+        SFX.success();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function applyMilAvatarsToStage() {
+      const hostEl = document.getElementById('mil-host-avatar');
+      const playerEl = document.getElementById('mil-contestant-avatar');
+      if (hostEl) {
+        hostEl.innerHTML = milHostPhotoData
+          ? `<img src="${milHostPhotoData}" alt="Sunucu" />`
+          : '🎙️';
+      }
+      if (playerEl) {
+        playerEl.innerHTML = milPlayerPhotoData
+          ? `<img src="${milPlayerPhotoData}" alt="Yarışmacı" />`
+          : milSelectedAvatar;
+      }
+    }
+
+    function playMillionaireIntroTheme() {
+      if (!soundEnabled) return;
+      // Kim Milyoner Olmak İster tarzı orkestral açılış fanfarı ve gerilim akoru
+      const seq = [
+        { f: 146.83, d: 0.35, t: 'sawtooth', v: 0.14, delay: 0.0 },
+        { f: 293.66, d: 0.35, t: 'triangle', v: 0.20, delay: 0.0 },
+        { f: 349.23, d: 0.35, t: 'triangle', v: 0.20, delay: 0.22 },
+        { f: 440.00, d: 0.45, t: 'triangle', v: 0.22, delay: 0.44 },
+        { f: 587.33, d: 0.70, t: 'triangle', v: 0.24, delay: 0.68 },
+        { f: 523.25, d: 0.40, t: 'triangle', v: 0.20, delay: 1.05 },
+        { f: 587.33, d: 1.10, t: 'sawtooth', v: 0.16, delay: 1.32 },
+        { f: 880.00, d: 1.10, t: 'sine', v: 0.18, delay: 1.32 }
+      ];
+      seq.forEach(n => playTone(n.f, n.d, n.t, n.v, n.delay));
+    }
+
+    function playHeartbeatSound(intensity = 1) {
+      if (!soundEnabled) return;
+      // Gerçekçi çift vuruşlu kalp atışı ("güm - güm")
+      const vol = Math.min(0.32, 0.16 * intensity);
+      playTone(68, 0.14, 'sine', vol, 0);
+      playTone(54, 0.18, 'sine', vol * 0.85, 0.17);
+    }
+
+    function startHeartbeatVisualAndSound(withSound = true) {
+      stopHeartbeatEffects();
+      const hbBox = document.getElementById('mil-heartbeat-box');
+      const stage = document.querySelector('#view-millionaire .studio-stage');
+      if (hbBox) hbBox.classList.add('heartbeat-active');
+      if (stage) stage.classList.add('heartbeat-tension');
+
+      if (withSound) {
+        playHeartbeatSound(1.2);
+        milHeartbeatAudioInt = setInterval(() => playHeartbeatSound(1.2), 750);
+      }
+    }
+
+    function stopHeartbeatEffects() {
+      if (milHeartbeatAudioInt) {
+        clearInterval(milHeartbeatAudioInt);
+        milHeartbeatAudioInt = null;
+      }
+      const hbBox = document.getElementById('mil-heartbeat-box');
+      const stage = document.querySelector('#view-millionaire .studio-stage');
+      if (hbBox) hbBox.classList.remove('heartbeat-active');
+      if (stage) stage.classList.remove('heartbeat-tension');
+    }
+
+    function playMillionaireSuspense() {
+      if (!soundEnabled) return;
+      playTone(110, 0.45, 'sawtooth', 0.14, 0);
+      playTone(130.81, 0.45, 'sawtooth', 0.14, 0.18);
+      playTone(164.81, 0.65, 'triangle', 0.18, 0.36);
+    }
+
+    function startMillionaireBgMusic() {
+      stopMillionaireBgMusic();
+      if (!soundEnabled) return;
+      let beat = 0;
+      const chords = [
+        [146.83, 220.00], // D3 - A3
+        [146.83, 233.08], // D3 - Bb3
+        [130.81, 196.00], // C3 - G3
+        [146.83, 220.00]  // D3 - A3
+      ];
+      milBgMusicInt = setInterval(() => {
+        if (!soundEnabled || milLocked || milAudioObj) return;
+        const pair = chords[Math.floor(beat / 4) % chords.length];
+        const stepInBar = beat % 4;
+        if (stepInBar === 0) {
+          playTone(pair[0], 0.85, 'sine', 0.045, 0);
+          playTone(pair[1], 0.85, 'triangle', 0.032, 0.05);
+        } else {
+          playTone(pair[0] * 2, 0.28, 'sine', 0.025, 0);
+        }
+        beat++;
+      }, 650);
+    }
+
+    function stopMillionaireBgMusic() {
+      if (milBgMusicInt) {
+        clearInterval(milBgMusicInt);
+        milBgMusicInt = null;
+      }
+    }
+
+    function startMillionaireShow() {
+      playMillionaireIntroTheme();
+      milStepIndex = 0;
+      milLocked = false;
+      milJokers = { '5050': true, 'audience': true, 'phone': true };
+
+      document.getElementById('joker-5050').disabled = false;
+      document.getElementById('joker-audience').disabled = false;
+      document.getElementById('joker-phone').disabled = false;
+
+      const teamId = document.getElementById('mil-team-select').value;
+      const team = teams.find(t => t.id === teamId);
+      const customName = document.getElementById('mil-player-name').value.trim();
+
+      applyMilAvatarsToStage();
+      document.getElementById('mil-contestant-label').textContent = customName || (team ? team.name : 'Yarışmacı');
+      document.getElementById('mil-current-prize-label').textContent = 'Garanti Ödül: 0 Puan';
+
+      const t1 = MILLIONAIRE_QUESTIONS.filter(q => q.tier === 1).sort(() => Math.random() - 0.5);
+      const t2 = MILLIONAIRE_QUESTIONS.filter(q => q.tier === 2).sort(() => Math.random() - 0.5);
+      const t3 = MILLIONAIRE_QUESTIONS.filter(q => q.tier === 3).sort(() => Math.random() - 0.5);
+      milSessionQuestions = [...t1, ...t2, ...t3].slice(0, 12);
+
+      document.getElementById('mil-setup-panel').classList.add('hidden');
+      document.getElementById('mil-end-panel').classList.add('hidden');
+      document.getElementById('mil-play-panel').classList.remove('hidden');
+
+      renderMillionaireLadder();
+      loadMillionaireQuestion();
+    }
+
+    function renderMillionaireLadder() {
+      const ladder = document.getElementById('mil-money-ladder');
+      ladder.innerHTML = MILLIONAIRE_LADDER.map((item, idx) => {
+        let cls = 'ladder-step';
+        if (item.safe) cls += ' safe';
+        if (idx === milStepIndex) cls += ' active';
+        else if (idx < milStepIndex) cls += ' passed';
+        return `<div class="${cls}"><span>${item.step}.</span><span>${item.label}</span></div>`;
+      }).join('');
+    }
+
+    function startMilQuestionTimer() {
+      if (milQuestionTimerInt) clearInterval(milQuestionTimerInt);
+      stopHeartbeatEffects();
+
+      const timerText = document.getElementById('mil-timer-text');
+
+      // İlk 7 soru (index 0..6): Doğrudan 30 saniyeden geri sayar
+      if (milStepIndex < 7) {
+        milTimerPhase = 'countdown';
+        milQuestionSeconds = 30;
+        if (timerText) timerText.textContent = `30 sn`;
+      } else {
+        // 8-12. sorular (7. sorudan sonraki sorular): İlk 3 dakika (180 sn) süresiz düşünme, sonra 60 sn geri sayım
+        milTimerPhase = 'grace';
+        milQuestionSeconds = 180;
+        if (timerText) timerText.textContent = `Süresiz (3 dk)`;
+      }
+
+      milQuestionTimerInt = setInterval(() => {
+        if (milLocked) {
+          clearInterval(milQuestionTimerInt);
+          return;
+        }
+        milQuestionSeconds--;
+
+        if (milTimerPhase === 'grace') {
+          if (milQuestionSeconds > 0) {
+            const m = Math.floor(milQuestionSeconds / 60);
+            const s = String(milQuestionSeconds % 60).padStart(2, '0');
+            if (timerText) timerText.textContent = `Süresiz (${m}:${s})`;
+          } else {
+            // 3 dakika doldu: 60 saniyelik geri sayım başlar
+            milTimerPhase = 'countdown';
+            milQuestionSeconds = 60;
+            SFX.pop();
+            if (timerText) timerText.textContent = `60 sn`;
+            document.getElementById('mil-host-speech').textContent =
+              '"⏳ 3 dakikalık düşünme süresi doldu! Şimdi 60 saniyelik geri sayım başladı!"';
+          }
+          return;
+        }
+
+        if (timerText) timerText.textContent = `${milQuestionSeconds} sn`;
+
+        // Son 10 saniyede kalp atışı efekti başlar
+        if (milQuestionSeconds === 10) {
+          startHeartbeatVisualAndSound(true);
+        }
+
+        if (milQuestionSeconds <= 0) {
+          clearInterval(milQuestionTimerInt);
+          stopHeartbeatEffects();
+          handleMillionaireTimeout();
+        }
+      }, 1000);
+    }
+
+    function handleMillionaireTimeout() {
+      if (milLocked) return;
+      milLocked = true;
+      stopMilMedia();
+      SFX.buzzer();
+      document.getElementById('mil-host-speech').textContent = '"⏰ Süre doldu! Maalesef cevap veremediniz."';
+      let safePts = 0;
+      for (let i = milStepIndex - 1; i >= 0; i--) {
+        if (MILLIONAIRE_LADDER[i].safe) {
+          safePts = MILLIONAIRE_LADDER[i].pts;
+          break;
+        }
+      }
+      setTimeout(() => finishMillionaireShow(safePts, '⏰ Süre Doldu!'), 1600);
+    }
+
+    function loadMillionaireQuestion() {
+      stopMilMedia();
+      stopHeartbeatEffects();
+      milLocked = false;
+      milCurrentQ = milSessionQuestions[milStepIndex];
+      const stepInfo = MILLIONAIRE_LADDER[milStepIndex];
+
+      renderMillionaireLadder();
+      if (milStepIndex > 0) playMillionaireSuspense();
+      startMillionaireBgMusic();
+      startMilQuestionTimer();
+
+      document.getElementById('mil-host-speech').textContent =
+        `"${stepInfo.step}. sorumuz ${stepInfo.label} değerinde! (${milCurrentQ.category}) Dikkatle düşünün..."`;
+      document.getElementById('mil-contestant-speech').textContent =
+        milStepIndex >= 6 ? '"Heyecan dorukta! Jokerlerime güveniyorum."' : '"Bakalım neler biliyoruz!"';
+
+      const mediaBox = document.getElementById('mil-media-container');
+      const vidCanvas = document.getElementById('mil-video-canvas');
+      const audPanel = document.getElementById('mil-audio-panel');
+
+      mediaBox.classList.add('hidden');
+      vidCanvas.classList.add('hidden');
+      audPanel.classList.add('hidden');
+
+      if (milCurrentQ.type === 'music') {
+        mediaBox.classList.remove('hidden');
+        audPanel.classList.remove('hidden');
+        playMillionaireAudio();
+      } else if (milCurrentQ.type === 'video') {
+        mediaBox.classList.remove('hidden');
+        vidCanvas.classList.remove('hidden');
+        startMilVideoScene(milCurrentQ.scene || 'orbit');
+      }
+
+      const rawOptions = milCurrentQ.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === milCurrentQ.answer
+      })).sort(() => Math.random() - 0.5);
+
+      document.getElementById('mil-question-text').textContent = milCurrentQ.q;
+      const grid = document.getElementById('mil-options-grid');
+      const letters = ['A', 'B', 'C', 'D'];
+      grid.innerHTML = '';
+
+      rawOptions.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'mil-opt';
+        btn.dataset.correct = opt.isCorrect ? '1' : '0';
+        btn.dataset.letter = letters[i];
+        btn.innerHTML = `<span style="color:var(--gold-light); margin-right:8px;">${letters[i]}:</span> ${escapeHtml(opt.text)}`;
+        btn.onclick = () => selectMillionaireAnswer(btn, opt.isCorrect);
+        grid.appendChild(btn);
+      });
+    }
+
+    function selectMillionaireAnswer(clickedBtn, isCorrect) {
+      if (milLocked) return;
+      milLocked = true;
+      if (milQuestionTimerInt) clearInterval(milQuestionTimerInt);
+      stopMillionaireBgMusic();
+      stopMilMedia();
+
+      const allBtns = Array.from(document.querySelectorAll('#mil-options-grid .mil-opt'));
+      allBtns.forEach(b => b.disabled = true);
+      clickedBtn.classList.add('locked');
+
+      document.getElementById('mil-contestant-speech').textContent = `"${clickedBtn.dataset.letter} şıkkı, son kararım!"`;
+      document.getElementById('mil-host-speech').textContent = '"Son kararınız mı?.. Kalpler küt küt atıyor!"';
+
+      // Şık kilitlendiğinde 1.5 saniye boyunca kalp atışı gerilim efekti
+      startHeartbeatVisualAndSound(true);
+
+      setTimeout(() => {
+        stopHeartbeatEffects();
+        clickedBtn.classList.remove('locked');
+        allBtns.forEach(b => {
+          if (b.dataset.correct === '1') b.classList.add('correct');
+        });
+
+        if (isCorrect) {
+          SFX.success();
+          const wonStep = MILLIONAIRE_LADDER[milStepIndex];
+          document.getElementById('mil-host-speech').textContent = `"HARİKA! Doğru cevap! ${wonStep.label} cepte!"`;
+
+          if (wonStep.safe) {
+            document.getElementById('mil-current-prize-label').textContent = `Garanti Baraj: ${wonStep.label}`;
+          }
+
+          milStepIndex++;
+          if (milStepIndex >= MILLIONAIRE_LADDER.length) {
+            setTimeout(() => finishMillionaireShow(1000, '👑 TEBRİKLER! YILBAŞI MİLYONERİ OLDUNUZ!'), 1400);
+          } else {
+            setTimeout(loadMillionaireQuestion, 1700);
+          }
+        } else {
+          clickedBtn.classList.add('wrong');
+          SFX.buzzer();
+          let safePts = 0;
+          for (let i = milStepIndex - 1; i >= 0; i--) {
+            if (MILLIONAIRE_LADDER[i].safe) {
+              safePts = MILLIONAIRE_LADDER[i].pts;
+              break;
+            }
+          }
+          document.getElementById('mil-host-speech').textContent = `"Ah, maalesef yanlış cevap! Baraj ödülünüz: ${safePts} Puan."`;
+          setTimeout(() => finishMillionaireShow(safePts, '🎬 Canlı Yayın Sona Erdi'), 1800);
+        }
+      }, 1500);
+    }
+
+    function walkAwayMillionaire() {
+      if (milLocked) return;
+      if (milQuestionTimerInt) clearInterval(milQuestionTimerInt);
+      stopHeartbeatEffects();
+      stopMilMedia();
+      const earned = milStepIndex > 0 ? MILLIONAIRE_LADDER[milStepIndex - 1].pts : 0;
+      SFX.pop();
+      finishMillionaireShow(earned, '💰 Yarışmadan Çekildiniz!');
+    }
+
+    function finishMillionaireShow(finalPts, title) {
+      if (milQuestionTimerInt) clearInterval(milQuestionTimerInt);
+      stopHeartbeatEffects();
+      stopMilMedia();
+      document.getElementById('mil-play-panel').classList.add('hidden');
+      document.getElementById('mil-end-panel').classList.remove('hidden');
+      document.getElementById('mil-end-title').textContent = title;
+
+      const teamId = document.getElementById('mil-team-select').value;
+      const team = teams.find(t => t.id === teamId);
+      if (team && finalPts > 0) {
+        updateTeamScore(team.id, finalPts);
+        launchConfetti();
+      }
+
+      document.getElementById('mil-end-desc').textContent =
+        `${team ? team.name : 'Yarışmacı'} canlı yayından toplam +${finalPts} Puan ile ayrıldı!`;
+    }
+
+    function resetMillionaireToSetup() {
+      SFX.click();
+      document.getElementById('mil-end-panel').classList.add('hidden');
+      document.getElementById('mil-setup-panel').classList.remove('hidden');
+    }
+
+    function useMilJoker(type) {
+      if (milLocked || !milJokers[type]) return;
+      milJokers[type] = false;
+      document.getElementById('joker-' + type).disabled = true;
+      SFX.pop();
+
+      const allBtns = Array.from(document.querySelectorAll('#mil-options-grid .mil-opt'));
+      const correctBtn = allBtns.find(b => b.dataset.correct === '1');
+      const wrongBtns = allBtns.filter(b => b.dataset.correct === '0');
+
+      if (type === '5050') {
+        wrongBtns.sort(() => Math.random() - 0.5).slice(0, 2).forEach(b => {
+          b.disabled = true;
+          b.style.opacity = '0.2';
+        });
+        document.getElementById('mil-host-speech').textContent = '"Bilgisayar iki yanlış şıkkı eledi!"';
+      } else if (type === 'audience') {
+        const cLetter = correctBtn.dataset.letter;
+        document.getElementById('mil-host-speech').textContent =
+          `"📊 Stüdyodaki seyircilerin %74'ü ${cLetter} şıkkı diyor!"`;
+      } else if (type === 'phone') {
+        const cLetter = correctBtn.dataset.letter;
+        document.getElementById('mil-host-speech').textContent =
+          `"📞 Telefon jokeriniz: 'Bence kesinlikle ${cLetter} şıkkı, hiç tereddüt etme!'"`;
+      }
+    }
+
+    async function playMillionaireAudio() {
+      stopMilMedia();
+      if (!milCurrentQ || !milCurrentQ.audioQuery) return;
+      const btn = document.getElementById('btn-mil-play-audio');
+      btn.disabled = true;
+      btn.textContent = '⏳ Yükleniyor...';
+
+      const url = await fetchItunesPreviewUrl({ query: milCurrentQ.audioQuery, title: milCurrentQ.audioQuery });
+      if (!url) {
+        btn.disabled = false;
+        btn.textContent = '⚠️ Ses bulunamadı (Sorudan devam edin)';
+        return;
+      }
+
+      try {
+        milAudioObj = new Audio(url);
+        milAudioObj.volume = 0.85;
+        await milAudioObj.play();
+        btn.disabled = false;
+        btn.textContent = '🎶 Çalıyor (10 sn)...';
+        milAudioStopTimer = setTimeout(() => {
+          stopMilMedia();
+          btn.textContent = '🔁 Tekrar Dinle (10 sn)';
+        }, 10000);
+      } catch (e) {
+        btn.disabled = false;
+        btn.textContent = '🎧 Şarkı Kesitini Dinle (10 sn)';
+      }
+    }
+
+    function startMilVideoScene(sceneType) {
+      const canvas = document.getElementById('mil-video-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let t = 0;
+
+      function drawFrame() {
+        t += 0.04;
+        ctx.fillStyle = '#020617';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        if (sceneType === 'orbit') {
+          const cx = canvas.width / 2, cy = canvas.height / 2;
+          ctx.fillStyle = '#f59e0b';
+          ctx.beginPath(); ctx.arc(cx, cy, 22, 0, Math.PI * 2); ctx.fill();
+
+          const radii = [42, 62, 84, 108];
+          const colors = ['#94a3b8', '#fde047', '#38bdf8', '#ef4444'];
+          radii.forEach((r, idx) => {
+            ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+            ctx.beginPath(); ctx.ellipse(cx, cy, r * 1.6, r * 0.55, 0, 0, Math.PI * 2); ctx.stroke();
+            const ang = t * (1.4 - idx * 0.2) + idx;
+            const px = cx + Math.cos(ang) * r * 1.6;
+            const py = cy + Math.sin(ang) * r * 0.55;
+            ctx.fillStyle = colors[idx];
+            ctx.beginPath(); ctx.arc(px, py, idx === 3 ? 7 : 5, 0, Math.PI * 2); ctx.fill();
+          });
+        } else if (sceneType === 'wave') {
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          for (let x = 0; x < canvas.width; x += 4) {
+            const y = canvas.height / 2 + Math.sin(x * 0.04 + t * 2) * 42;
+            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(0, 0, canvas.width, 105);
+          ctx.fillStyle = '#1e3a8a';
+          ctx.fillRect(0, 105, canvas.width, 45);
+          ctx.strokeStyle = '#f5b700';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(60, 105); ctx.lineTo(160, 45); ctx.lineTo(360, 45); ctx.lineTo(460, 105);
+          ctx.stroke();
+          const carX = 80 + ((t * 45) % 360);
+          ctx.fillStyle = '#ef4444';
+          ctx.fillRect(carX, 72, 16, 7);
+        }
+        milVideoAnimId = requestAnimationFrame(drawFrame);
+      }
+      drawFrame();
+    }
+
+    function stopMilMedia() {
+      if (milAudioStopTimer) { clearTimeout(milAudioStopTimer); milAudioStopTimer = null; }
+      if (milAudioObj) {
+        try { milAudioObj.pause(); milAudioObj.currentTime = 0; } catch (e) {}
+        milAudioObj = null;
+      }
+      if (milVideoAnimId) {
+        cancelAnimationFrame(milVideoAnimId);
+        milVideoAnimId = null;
+      }
+      stopHeartbeatEffects();
+    }
+
+    const _origFinishMillionaireShow = finishMillionaireShow;
+    finishMillionaireShow = function(finalPts, title) {
+      stopMillionaireBgMusic();
+      _origFinishMillionaireShow(finalPts, title);
+    };
+
+    const _origNavigateTo = navigateTo;
+    navigateTo = function(viewName) {
+      stopMillionaireBgMusic();
+      if (milQuestionTimerInt) { clearInterval(milQuestionTimerInt); milQuestionTimerInt = null; }
+      _origNavigateTo(viewName);
+    };
+
+    async function generateAiMillionaireQuestions() {
+      const btn = document.getElementById('btn-mil-ai');
+      btn.disabled = true;
+      btn.textContent = '🤖 Güncel Haber & Soru Üretiliyor...';
+      SFX.click();
+
+      const prompt = "Google Arama kullanarak güncel Türkiye ve dünya gündemi, son dönem popüler müzikler, bilim, sinema, tarih ve genel kültür konularında 6 adet Türkçe 'Kim Milyoner Olmak İster' tarzı 4 şıklı yarışma sorusu üret. Her soruda 'q' (soru), 'options' (4 şık dizisi, ilk şık her zaman doğru cevap olsun), 'answer' (0), 'category' (kategori adı) ve 'tier' (1, 2 veya 3 zorluk seviyesi) olsun.";
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const payload = {
+        contents: [{ parts: [{ text: prompt }] }],
+        tools: [{ "google_search": {} }],
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "ARRAY",
+            items: {
+              type: "OBJECT",
+              properties: {
+                q: { type: "STRING" },
+                options: { type: "ARRAY", items: { type: "STRING" } },
+                answer: { type: "INTEGER" },
+                category: { type: "STRING" },
+                tier: { type: "INTEGER" }
+              },
+              required: ["q", "options", "answer", "category", "tier"]
+            }
+          }
+        }
+      };
+
+      try {
+        const res = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        const jsonText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (jsonText) {
+          const newQs = JSON.parse(jsonText).map(item => ({ ...item, type: 'text', answer: 0 }));
+          MILLIONAIRE_QUESTIONS = [...newQs, ...MILLIONAIRE_QUESTIONS];
+          SFX.success();
+          showToast(`🤖 ${newQs.length} yeni güncel AI sorusu havuza eklendi!`);
+        }
+      } catch (e) {
+        showToast('Yerleşik güncel soru havuzuyla devam ediliyor.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🤖 AI Güncel Soru Üret';
+      }
+    }
+
+    /* ==========================================================================
+       18. YARDIMCI EFEKTLER (KAR, KONFETİ, TOAST, GÜVENLİK)
        ========================================================================== */
     function initSnowfall() {
       const container = document.getElementById('snow-container');
