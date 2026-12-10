@@ -1136,6 +1136,30 @@
       font-size: 0.85rem;
       font-weight: 700;
     }
+
+    /* Ses Çalar İlerleme Çubuğu (Şarkı Oyunu) */
+    .audio-preview-bar {
+      max-width: 380px;
+      margin: 14px auto 0;
+      background: rgba(9, 21, 18, 0.75);
+      border: 1px solid rgba(46, 196, 182, 0.45);
+      border-radius: 14px;
+      padding: 10px 14px;
+    }
+    .audio-progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .audio-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2ec4b6, var(--gold-light));
+      transition: width 0.12s linear;
+    }
   </style>
 </head>
 <body>
@@ -1300,11 +1324,11 @@
 
         <!-- 10. Şarkıyı Tamamla & Mırıldan -->
         <article class="game-tile" onclick="navigateTo('songgame')">
-          <span class="game-tag">Müzik & Nostalji</span>
+          <span class="game-tag">Sesli Ön İzleme</span>
           <div class="game-tile-icon">🎤</div>
           <h3>Şarkıyı Tamamla & Mırıldan</h3>
           <p>
-            Sevilen Türkçe şarkıların devamını söyle ya da söz kullanmadan sadece mırıldanarak takımına buldur!
+            Sevilen Türkçe şarkıları 10 saniye online dinle, sözlerini tamamla ya da mırıldanarak takımına buldur!
           </p>
           <button class="btn btn-success">Oyunu Aç →</button>
         </article>
@@ -1870,7 +1894,7 @@
             <span style="font-size:2rem;">🎤</span>
             <div>
               <h2>Şarkıyı Tamamla & Mırıldan</h2>
-              <span style="color:var(--text-muted); font-size:0.9rem;">Türkçe pop, nostalji ve yılbaşı klasikleriyle müzik yarışması!</span>
+              <span style="color:var(--text-muted); font-size:0.9rem;">Türkçe pop, nostalji ve yılbaşı klasikleriyle 10 saniyelik sesli müzik yarışması!</span>
             </div>
           </div>
           <button class="btn btn-pine btn-sm" onclick="navigateTo('dashboard')">🏠 Ana Menüye Dön</button>
@@ -1891,9 +1915,24 @@
           <div class="charades-word" id="song-prompt" style="font-size:clamp(1.35rem, 3.5vw, 2.05rem);">
             Şarkı yükleniyor...
           </div>
+
+          <!-- 10 Saniyelik Online Ses Çalar İlerleme Göstergesi -->
+          <div id="song-audio-bar" class="audio-preview-bar hidden">
+            <div class="flex-between" style="font-size:0.82rem; color:#2ec4b6; font-weight:700;">
+              <span id="song-audio-status">🎧 Önizleme çalınıyor...</span>
+              <span id="song-audio-time">10.0 sn</span>
+            </div>
+            <div class="audio-progress-track">
+              <div class="audio-progress-fill" id="song-audio-fill"></div>
+            </div>
+          </div>
+
           <div id="song-answer-box" class="hidden" style="margin-top:14px; padding:12px 16px; border-radius:12px; background:rgba(46,196,182,0.22); border:1px solid #2ec4b6; color:#fff; font-weight:700; font-size:1.15rem;"></div>
 
           <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:18px;">
+            <button id="btn-song-listen" class="btn btn-success btn-lg" onclick="toggleSongPreview()">
+              🎧 10 Saniye Dinle
+            </button>
             <button id="btn-song-reveal" class="btn btn-pine" onclick="toggleSongAnswer()">
               👁️ Cevabı / Devamını Göster
             </button>
@@ -2488,41 +2527,67 @@
     ];
 
     const SONG_CARDS = [
-      { artist: "Tarkan", prompt: "Başkası olma kendin ol, böyle çok daha güzelsin...", answer: "Ya gel bana sahici sahici, ya da anca gidersin!", title: "Şımarık / Kuzu Kuzu (Başkası Olma)" },
-      { artist: "Barış Manço", prompt: "Yaz dostum güzel sevmeyene adam denir mi...", answer: "Yaz dostum selam almayana yiğit denir mi!", title: "Yaz Dostum" },
-      { artist: "Sezen Aksu", prompt: "Gidiyorum bütün aşklar yüreğimde...", answer: "Gidiyorum kokun hala üzerimde!", title: "Gidiyorum" },
-      { artist: "MFÖ", prompt: "Sarı laleler aldım sana çiçek pazarından...", answer: "Senin için topladım, senin için...", title: "Sarı Laleler" },
-      { artist: "Ajda Pekkan", prompt: "Bambaşka biri, bambaşka biri...", answer: "Gözlerimde yaşlarla bakıyorum şimdi...", title: "Bambaşka Biri" },
-      { artist: "Kenan Doğulu", prompt: "Çakkıdı çakkıdı oyna, şıkıdı şıkıdı oyna...", answer: "Bana gel bana gel oyna!", title: "Çakkıdı" },
-      { artist: "Sertab Erener", prompt: "Everyway that I can, I'll try to make you love me again...", answer: "Everyway that I can, I'll give you all my love!", title: "Everyway That I Can" },
-      { artist: "Athena", prompt: "For real, for real, tell me what you feel...", answer: "I'm crazy for you, yeah for real!", title: "For Real" },
-      { artist: "Cem Karaca", prompt: "Tamirci çırağı, elleri yağlı...", answer: "İşçisin sen işçi kal, giy dedi tulumları!", title: "Tamirci Çırağı" },
-      { artist: "Nil Karaibrahimgil", prompt: "Ben buradan atlarım, ben buradan atlarım...", answer: "Paraşütüm yok ama ben buradan atlarım!", title: "Ben Buradan Atlarım" },
-      { artist: "Yalın", prompt: "Zalim, oyunbozan, sen de mi vurdun...", answer: "En zayıf yerimden, kalbimden!", title: "Zalim" },
-      { artist: "Mustafa Sandal", prompt: "Onun arabası var, güzel mi güzel...", answer: "Şoförü de var, özel mi özel!", title: "Araba" },
-      { artist: "Teoman", prompt: "İstanbul'da sonbahar, içimde bir hüzün var...", answer: "Seneler geçse de unutulmaz hatıralar!", title: "İstanbul'da Sonbahar" },
-      { artist: "Duman", prompt: "Seni kendime sakladım, hepsini ben hesapladım...", answer: "Kimseler bilmesin diye, seni kendime sakladım!", title: "Seni Kendime Sakladım" },
-      { artist: "Mor ve Ötesi", prompt: "Bir derdim var artık tutamam içimde...", answer: "Gitsem nereye kadar, kalsam neye yarar!", title: "Bir Derdim Var" },
-      { artist: "Şebnem Ferah", prompt: "Sil baştan başlamak gerek bazen...", answer: "Hayatı sıfırlamak!", title: "Sil Baştan" },
-      { artist: "Haluk Levent", prompt: "Elfida, bir belalı başımsın...", answer: "Elfida, beni fark etme sakın!", title: "Elfida" },
-      { artist: "Levent Yüksel", prompt: "Medcezir, bir yanım bahar bahçe...", answer: "Bir yanım yaprak döker!", title: "Medcezir" },
-      { artist: "Kayahan", prompt: "Odalarda ışıksızım, katıksızım...", answer: "Virane oldu gönül, sensiz yarım kaldım!", title: "Odalarda Işıksızım" },
-      { artist: "Erol Evgin", prompt: "Sevdan olmasa, gönlüm dolmasa...", answer: "Bu dünya yaşanmaz ki sevdan olmasa!", title: "Sevdan Olmasa" },
-      { artist: "Zeki Müren", prompt: "Şimdi uzaklardasın, gönül hicranla doldu...", answer: "Hiç ayrılamam derken kavuşmak hayal oldu!", title: "Şimdi Uzaklardasın" },
-      { artist: "Müslüm Gürses", prompt: "Nilüfer, benim de kalbim var...", answer: "Benim de duygularım var, sevgiye ihtiyacım var!", title: "Nilüfer" },
-      { artist: "İbrahim Tatlıses", prompt: "Mavi mavi masmavi, gözleri boncuk mavi...", answer: "Bir gördüm aşık oldum, şu gelen kimin yari!", title: "Mavi Mavi" },
-      { artist: "Candar Erçetin", prompt: "Yalan, başkası yalan, dünyada ölümden başkası yalan...", answer: "Sen ne dersen de yalan!", title: "Yalan" },
-      { artist: "Gülşen", prompt: "Bangır bangır, kime ne, kime ne...", answer: "Çalsın davullar, oynasın herkes!", title: "Bangır Bangır" },
-      { artist: "Hadise", prompt: "Düm tek tek, ahh ahh düm tek tek...", answer: "Seninle her gece düm tek tek!", title: "Düm Tek Tek" },
-      { artist: "Mabel Matiz", prompt: "Antidepresan, gülümsemem lazım...", answer: "Bana biraz huzur, biraz da sen lazım!", title: "Antidepresan" },
-      { artist: "Yıldız Tilbe", prompt: "Delikanlım, işaret aldığın gün atandan...", answer: "Yürüyeceksin, millet yürüyecek arkandan!", title: "Delikanlım" },
-      { artist: "Serdar Ortaç", prompt: "Karabiberim, vur kadehleri hadi içelim...", answer: "Acılara yürüyor korkmuyorum!", title: "Karabiberim" },
-      { artist: "Manga", prompt: "We could be the same, nothing in our way...", answer: "Come on, come on, we could be the same!", title: "We Could Be The Same" },
-      { artist: "Yılbaşı Klasiği", prompt: "Jingle bells, jingle bells, jingle all the way...", answer: "Oh what fun it is to ride in a one-horse open sleigh!", title: "Jingle Bells" },
-      { artist: "Çocuk & Aile Klasiği", prompt: "Kırmızı balık gölde, kıvrıla kıvrıla yüzüyor...", answer: "Balıkçı Hasan geliyor, oltasını atıyor!", title: "Kırmızı Balık" },
-      { artist: "Barış Manço", prompt: "Arkadaşım eş, arkadaşım şek, arkadaşım eşek...", answer: "Yıllar oldu görüşmeyeli, nasılsın arkadaşım eşek!", title: "Arkadaşım Eşek" },
-      { artist: "Tarkan", prompt: "Oynama şıkıdım şıkıdım, ah yanar döner aklım...", answer: "Seni gidi fındıkkıran, yılanı deliğinden çıkaran!", title: "Şıkıdım" },
-      { artist: "Aleyna Tilki", prompt: "Cevapsız çınlama, kalbimde bir sızı...", answer: "Sen olsan bari, sen olsan bari!", title: "Sen Olsan Bari" }
+      { artist: "Tarkan", query: "Tarkan Kuzu Kuzu", prompt: "Başkası olma kendin ol, böyle çok daha güzelsin...", answer: "Ya gel bana sahici sahici, ya da anca gidersin!", title: "Kuzu Kuzu" },
+      { artist: "Barış Manço", query: "Barış Manço Yaz Dostum", prompt: "Yaz dostum güzel sevmeyene adam denir mi...", answer: "Yaz dostum selam almayana yiğit denir mi!", title: "Yaz Dostum" },
+      { artist: "Sezen Aksu", query: "Sezen Aksu Gidiyorum", prompt: "Gidiyorum bütün aşklar yüreğimde...", answer: "Gidiyorum kokun hala üzerimde!", title: "Gidiyorum" },
+      { artist: "MFÖ", query: "MFÖ Sarı Laleler", prompt: "Sarı laleler aldım sana çiçek pazarından...", answer: "Senin için topladım, senin için...", title: "Sarı Laleler" },
+      { artist: "Ajda Pekkan", query: "Ajda Pekkan Bambaşka Biri", prompt: "Bambaşka biri, bambaşka biri...", answer: "Gözlerimde yaşlarla bakıyorum şimdi...", title: "Bambaşka Biri" },
+      { artist: "Kenan Doğulu", query: "Kenan Doğulu Çakkıdı", prompt: "Çakkıdı çakkıdı oyna, şıkıdı şıkıdı oyna...", answer: "Bana gel bana gel oyna!", title: "Çakkıdı" },
+      { artist: "Sertab Erener", query: "Sertab Erener Everyway That I Can", prompt: "Everyway that I can, I'll try to make you love me again...", answer: "Everyway that I can, I'll give you all my love!", title: "Everyway That I Can" },
+      { artist: "Athena", query: "Athena For Real", prompt: "For real, for real, tell me what you feel...", answer: "I'm crazy for you, yeah for real!", title: "For Real" },
+      { artist: "Cem Karaca", query: "Cem Karaca Tamirci Çırağı", prompt: "Tamirci çırağı, elleri yağlı...", answer: "İşçisin sen işçi kal, giy dedi tulumları!", title: "Tamirci Çırağı" },
+      { artist: "Nil Karaibrahimgil", query: "Nil Karaibrahimgil Ben Buradan Atlarım", prompt: "Ben buradan atlarım, ben buradan atlarım...", answer: "Paraşütüm yok ama ben buradan atlarım!", title: "Ben Buradan Atlarım" },
+      { artist: "Yalın", query: "Yalın Zalim", prompt: "Zalim, oyunbozan, sen de mi vurdun...", answer: "En zayıf yerimden, kalbimden!", title: "Zalim" },
+      { artist: "Mustafa Sandal", query: "Mustafa Sandal Araba", prompt: "Onun arabası var, güzel mi güzel...", answer: "Şoförü de var, özel mi özel!", title: "Araba" },
+      { artist: "Teoman", query: "Teoman İstanbul'da Sonbahar", prompt: "İstanbul'da sonbahar, içimde bir hüzün var...", answer: "Seneler geçse de unutulmaz hatıralar!", title: "İstanbul'da Sonbahar" },
+      { artist: "Duman", query: "Duman Seni Kendime Sakladım", prompt: "Seni kendime sakladım, hepsini ben hesapladım...", answer: "Kimseler bilmesin diye, seni kendime sakladım!", title: "Seni Kendime Sakladım" },
+      { artist: "Mor ve Ötesi", query: "Mor ve Ötesi Bir Derdim Var", prompt: "Bir derdim var artık tutamam içimde...", answer: "Gitsem nereye kadar, kalsam neye yarar!", title: "Bir Derdim Var" },
+      { artist: "Şebnem Ferah", query: "Şebnem Ferah Sil Baştan", prompt: "Sil baştan başlamak gerek bazen...", answer: "Hayatı sıfırlamak!", title: "Sil Baştan" },
+      { artist: "Haluk Levent", query: "Haluk Levent Elfida", prompt: "Elfida, bir belalı başımsın...", answer: "Elfida, beni fark etme sakın!", title: "Elfida" },
+      { artist: "Levent Yüksel", query: "Levent Yüksel Medcezir", prompt: "Medcezir, bir yanım bahar bahçe...", answer: "Bir yanım yaprak döker!", title: "Medcezir" },
+      { artist: "Kayahan", query: "Kayahan Odalarda Işıksızım", prompt: "Odalarda ışıksızım, katıksızım...", answer: "Virane oldu gönül, sensiz yarım kaldım!", title: "Odalarda Işıksızım" },
+      { artist: "Erol Evgin", query: "Erol Evgin Sevdan Olmasa", prompt: "Sevdan olmasa, gönlüm dolmasa...", answer: "Bu dünya yaşanmaz ki sevdan olmasa!", title: "Sevdan Olmasa" },
+      { artist: "Zeki Müren", query: "Zeki Müren Şimdi Uzaklardasın", prompt: "Şimdi uzaklardasın, gönül hicranla doldu...", answer: "Hiç ayrılamam derken kavuşmak hayal oldu!", title: "Şimdi Uzaklardasın" },
+      { artist: "Müslüm Gürses", query: "Müslüm Gürses Nilüfer", prompt: "Nilüfer, benim de kalbim var...", answer: "Benim de duygularım var, sevgiye ihtiyacım var!", title: "Nilüfer" },
+      { artist: "İbrahim Tatlıses", query: "İbrahim Tatlıses Mavi Mavi", prompt: "Mavi mavi masmavi, gözleri boncuk mavi...", answer: "Bir gördüm aşık oldum, şu gelen kimin yari!", title: "Mavi Mavi" },
+      { artist: "Candan Erçetin", query: "Candan Erçetin Yalan", prompt: "Yalan, başkası yalan, dünyada ölümden başkası yalan...", answer: "Sen ne dersen de yalan!", title: "Yalan" },
+      { artist: "Gülşen", query: "Gülşen Bangır Bangır", prompt: "Bangır bangır, kime ne, kime ne...", answer: "Çalsın davullar, oynasın herkes!", title: "Bangır Bangır" },
+      { artist: "Hadise", query: "Hadise Düm Tek Tek", prompt: "Düm tek tek, ahh ahh düm tek tek...", answer: "Seninle her gece düm tek tek!", title: "Düm Tek Tek" },
+      { artist: "Mabel Matiz", query: "Mabel Matiz Antidepresan", prompt: "Antidepresan, gülümsemem lazım...", answer: "Bana biraz huzur, biraz da sen lazım!", title: "Antidepresan" },
+      { artist: "Yıldız Tilbe", query: "Yıldız Tilbe Delikanlım", prompt: "Delikanlım, işaret aldığın gün atandan...", answer: "Yürüyeceksin, millet yürüyecek arkandan!", title: "Delikanlım" },
+      { artist: "Serdar Ortaç", query: "Serdar Ortaç Karabiberim", prompt: "Karabiberim, vur kadehleri hadi içelim...", answer: "Acılara yürüyor korkmuyorum!", title: "Karabiberim" },
+      { artist: "maNga", query: "maNga We Could Be The Same", prompt: "We could be the same, nothing in our way...", answer: "Come on, come on, we could be the same!", title: "We Could Be The Same" },
+      { artist: "Yılbaşı Klasiği", query: "Jingle Bells Christmas", prompt: "Jingle bells, jingle bells, jingle all the way...", answer: "Oh what fun it is to ride in a one-horse open sleigh!", title: "Jingle Bells" },
+      { artist: "Çocuk & Aile Klasiği", query: "Kırmızı Balık Gölde", prompt: "Kırmızı balık gölde, kıvrıla kıvrıla yüzüyor...", answer: "Balıkçı Hasan geliyor, oltasını atıyor!", title: "Kırmızı Balık" },
+      { artist: "Barış Manço", query: "Barış Manço Arkadaşım Eşek", prompt: "Arkadaşım eş, arkadaşım şek, arkadaşım eşek...", answer: "Yıllar oldu görüşmeyeli, nasılsın arkadaşım eşek!", title: "Arkadaşım Eşek" },
+      { artist: "Tarkan", query: "Tarkan Şıkıdım", prompt: "Oynama şıkıdım şıkıdım, ah yanar döner aklım...", answer: "Seni gidi fındıkkıran, yılanı deliğinden çıkaran!", title: "Şıkıdım" },
+      { artist: "Aleyna Tilki", query: "Aleyna Tilki Sen Olsan Bari", prompt: "Cevapsız çınlama, kalbimde bir sızı...", answer: "Sen olsan bari, sen olsan bari!", title: "Sen Olsan Bari" },
+      /* 2020 - 2026 Türkçe Popüler Hit Şarkılar (25 Şarkı - Toplam 60 Şarkı) */
+      { artist: "Semicenk", query: "Semicenk Düşer Aklıma", prompt: "Düşer aklıma, gözlerin gelir aklıma...", answer: "Her gece yarısı, düşer aklıma!", title: "Düşer Aklıma" },
+      { artist: "Semicenk & Doğu Swag", query: "Semicenk Pişman Değilim", prompt: "Pişman değilim, hiç pişman değilim...", answer: "Seninle geçen o günlere pişman değilim!", title: "Pişman Değilim" },
+      { artist: "Mert Demir", query: "Mert Demir Ateşe Düştüm", prompt: "Ateşe düştüm, yana yana kül oldum...", answer: "Senin aşkınla ateşe düştüm!", title: "Ateşe Düştüm" },
+      { artist: "KÖFN", query: "KÖFN Bi Tek Ben Anlarım", prompt: "Bi' tek ben anlarım, seni bi' tek ben anlarım...", answer: "Derdini kederini bi' tek ben anlarım!", title: "Bi' Tek Ben Anlarım" },
+      { artist: "Madrigal", query: "Madrigal Seni Dert Etmeler", prompt: "Seni dert etmeler, geceleri uyutmaz...", answer: "Beni benden alır, seni dert etmeler!", title: "Seni Dert Etmeler" },
+      { artist: "Dolu Kadehi Ters Tut", query: "Dolu Kadehi Ters Tut Yapma N'olursun", prompt: "Yapma n'olursun, bırakma ellerimi...", answer: "Sensiz bu şehirde yapma n'olursun!", title: "Yapma N'olursun" },
+      { artist: "Zeynep Bastık", query: "Zeynep Bastık Ara", prompt: "Ara beni ara, özledikçe ara...", answer: "Gece gündüz demeden ara!", title: "Ara" },
+      { artist: "Zeynep Bastık", query: "Zeynep Bastık Lan", prompt: "Lan, n'aptın sen bana...", answer: "Aklımı başımdan aldın lan!", title: "Lan" },
+      { artist: "Edis", query: "Edis Martılar", prompt: "Martılar uçuşur, içimde bir telaş...", answer: "Seninle her mevsim yaz, martılar uçuşur!", title: "Martılar" },
+      { artist: "Edis", query: "Edis Arıyorum", prompt: "Arıyorum, her yerde seni arıyorum...", answer: "Kayboldum izinde, seni arıyorum!", title: "Arıyorum" },
+      { artist: "Simge", query: "Simge Aşkın Olayım", prompt: "Aşkın olayım, sarıl bana...", answer: "Söylenmemiş sözlerin olayım, aşkın olayım!", title: "Aşkın Olayım" },
+      { artist: "İkilem", query: "İkilem Bir Sebebi Var", prompt: "Bir sebebi var, elbet bir sebebi var...", answer: "Bu kadar sevmemin bir sebebi var!", title: "Bir Sebebi Var" },
+      { artist: "Dedublüman", query: "Dedublüman Belki", prompt: "Belki bir gün özlersin, başını göğsüme yaslayıp...", answer: "Belki bir gün dönersin!", title: "Belki" },
+      { artist: "Emir Can İğrek", query: "Emir Can İğrek Nalan", prompt: "Nalan, yarınlarım hep yalan...", answer: "Söyle bana Nalan, kim kaldı geriye?", title: "Nalan" },
+      { artist: "Emir Can İğrek", query: "Emir Can İğrek Ali Cabbar", prompt: "Gönlünce olsun her şeyin Ali Cabbar...", answer: "Çal gırnatanı Ali Cabbar!", title: "Ali Cabbar" },
+      { artist: "Melike Şahin", query: "Melike Şahin Diva Yorgun", prompt: "Diva yorgun, sahneler boş...", answer: "Alkışlar dindi, diva yorgun!", title: "Diva Yorgun" },
+      { artist: "Mabel Matiz", query: "Mabel Matiz Karakol", prompt: "Karakol, yine düştüm yoluna...", answer: "Sorgusuz sualsiz teslimim sana!", title: "Karakol" },
+      { artist: "Sefo", query: "Sefo Bilmem Mi", prompt: "Bilmem mi, zor günlerimde yanımdaydın...", answer: "Senin kıymetini bilmem mi!", title: "Bilmem Mi?" },
+      { artist: "Sefo & Jakuzi", query: "Sefo Tutsak", prompt: "Tutsak kaldım gözlerine...", answer: "Kaçamam artık, tutsak kaldım!", title: "Tutsak" },
+      { artist: "Melek Mosso", query: "Melek Mosso Hayatım Kaymış", prompt: "Hayatım kaymış, haberim yok...", answer: "Sen gideli hayatım kaymış!", title: "Hayatım Kaymış" },
+      { artist: "Buray", query: "Buray Alaz Alaz", prompt: "Alaz alaz yanıyor yüreğim...", answer: "Kül oldum yolunda, alaz alaz!", title: "Alaz Alaz" },
+      { artist: "Oğuzhan Koç", query: "Oğuzhan Koç Küskün", prompt: "Küskünüm bütün şehre, küskünüm...", answer: "Sen gittin gideli küskünüm!", title: "Küskün" },
+      { artist: "Reynmen", query: "Reynmen Ela", prompt: "Ela, gözlerin ela...", answer: "Beni benden alan o gözlerin ela!", title: "Ela" },
+      { artist: "Yüzyüzeyken Konuşuruz", query: "Yüzyüzeyken Konuşuruz Dinle Beni Bi", prompt: "Dinle beni bi', anlatacaklarım var...", answer: "Gitmeden önce dinle beni bi'!", title: "Dinle Beni Bi'" },
+      { artist: "Tarkan", query: "Tarkan Geççek", prompt: "Geççek geççek elbet bu da geççek...", answer: "Gör bak umudun gününü gün etçek!", title: "Geççek" }
     ];
 
     const HEADSUP_DATA = {
@@ -2703,7 +2768,6 @@
     }
 
     function syncTeamSelectors() {
-      // Tabu ve diğer takım seçiciler
       const tabuSel = document.getElementById('tabu-team-select');
       const quizSel = document.getElementById('quiz-team-select');
       const wheelSel = document.getElementById('wheel-team-select');
@@ -2720,7 +2784,6 @@
       if (teams.some(t => t.id === prevQuiz)) quizSel.value = prevQuiz;
       if (wheelSel && teams.some(t => t.id === prevWheel)) wheelSel.value = prevWheel;
 
-      // Sessiz Sinema ödül butonları (+2 Puan)
       const charadesDiv = document.getElementById('charades-award-buttons');
       if (charadesDiv) {
         charadesDiv.innerHTML = teams.map(t => `
@@ -2730,7 +2793,6 @@
         `).join('');
       }
 
-      // Kim Daha Çok ödül butonları
       const mlDiv = document.getElementById('ml-award-buttons');
       mlDiv.innerHTML = teams.map(t => `
         <button class="btn btn-crimson btn-sm" onclick="awardPointsWithToast('${t.id}', 1, '${escapeHtml(t.name)}')">
@@ -2738,7 +2800,6 @@
         </button>
       `).join('');
 
-      // Doğruluk mu Cesaret mi ödül butonları (+15 Puan)
       const tdDiv = document.getElementById('td-award-buttons');
       if (tdDiv) {
         tdDiv.innerHTML = teams.map(t => `
@@ -2748,7 +2809,6 @@
         `).join('');
       }
 
-      // Kelime Bomba ödül butonları (+3 Puan)
       const wbDiv = document.getElementById('wb-award-buttons');
       if (wbDiv) {
         wbDiv.innerHTML = teams.map(t => `
@@ -2758,7 +2818,6 @@
         `).join('');
       }
 
-      // Çiz Bakalım ödül butonları (+3 Puan)
       const picDiv = document.getElementById('pic-award-buttons');
       if (picDiv) {
         picDiv.innerHTML = teams.map(t => `
@@ -2768,7 +2827,6 @@
         `).join('');
       }
 
-      // Şarkı Yarışması ödül butonları (+2 Puan)
       const songDiv = document.getElementById('song-award-buttons');
       if (songDiv) {
         songDiv.innerHTML = teams.map(t => `
@@ -2778,7 +2836,6 @@
         `).join('');
       }
 
-      // Ben Kimim? tur puanı aktarma butonları
       const huDiv = document.getElementById('headsup-award-buttons');
       if (huDiv) {
         huDiv.innerHTML = teams.map(t => `
@@ -2799,13 +2856,11 @@
 
     async function castToScreen() {
       SFX.pop();
-      // Otomatik TV Modunu aktif et
       if (!document.body.classList.contains('tv-mode')) {
         document.body.classList.add('tv-mode');
         document.getElementById('btn-tv-mode').textContent = '📱 Normal Görünüm';
       }
 
-      // Tarayıcı Tam Ekran (Fullscreen) geçişi
       try {
         const docEl = document.documentElement;
         if (!document.fullscreenElement && docEl.requestFullscreen) {
@@ -2815,16 +2870,13 @@
         }
       } catch (e) {}
 
-      // Destekleyen tarayıcılarda yerel Presentation API yansıtma penceresini tetikle
       if ('PresentationRequest' in window) {
         try {
           const req = new PresentationRequest([window.location.href]);
           await req.start();
           showToast('📡 Ekran yansıtma bağlantısı kuruldu!');
           return;
-        } catch (err) {
-          // Kullanıcı iptal ettiyse veya cihaz bulunamadıysa rehber modalını göster
-        }
+        } catch (err) {}
       }
 
       document.getElementById('cast-modal').classList.add('open');
@@ -2857,7 +2909,7 @@
           background_color: "#091512",
           theme_color: "#0f261f",
           icons: [{
-            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23c81d25'/%3E%3Cpolygon points='50,14 22,52 38,52 18,78 82,78 62,52 78,52' fill='%232ec4b6'/%3E%3Crect x='43' y='78' width='14' height='12' rx='3' fill='%23f5b700'/%3E%3C/svg%3E",
+            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23c81d25'/%3E%3Cpolygon points='50,14 22,52 38,52 18,78 82,78 62,52 78,52' fill='%232ec4b6'/%3E%3Crect x='43' y='78' width='14' height='12' rx='3' fill='%23f5b700'/%3E%3Ccircle cx='50' cy='14' r='6' fill='%23ffd166'/%3E%3C/svg%3E",
             sizes: "512x512",
             type: "image/svg+xml"
           }]
@@ -2895,7 +2947,7 @@
 
     function renderModalTeams() {
       const list = document.getElementById('modal-teams-list');
-      list.innerHTML = teams.map((t, idx) => `
+      list.innerHTML = teams.map((t) => `
         <div class="flex-between" style="background:rgba(255,255,255,0.07); padding:8px 12px; border-radius:10px;">
           <input type="text" class="festive-input" style="padding:6px 10px; max-width:240px;"
             value="${escapeHtml(t.name)}" onchange="renameTeam('${t.id}', this.value)" />
@@ -2951,8 +3003,8 @@
 
     function navigateTo(viewName) {
       SFX.click();
-      // Çalışan zamanlayıcıları temizle
       stopAutoDraw();
+      stopSongPreview();
       if (tabuInterval) clearInterval(tabuInterval);
       if (wbTickTimer) clearTimeout(wbTickTimer);
       if (wbExplodeTimer) clearTimeout(wbExplodeTimer);
@@ -3986,11 +4038,15 @@
     }
 
     /* ==========================================================================
-       14. MODÜL 10: ŞARKIYI TAMAMLA & MIRILDAN
+       14. MODÜL 10: ŞARKIYI TAMAMLA & MIRILDAN (10 SN ONLINE SES ÖN İZLEME)
        ========================================================================== */
     let songMode = 'lyrics';
     let songPool = [];
     let currentSong = null;
+    let songAudioObj = null;
+    let songPreviewTimer = null;
+    let songPreviewStart = 0;
+    const songPreviewCache = {};
 
     function setSongMode(mode) {
       songMode = mode;
@@ -4000,6 +4056,7 @@
     }
 
     function nextSongCard(playSound = true) {
+      stopSongPreview();
       if (songPool.length === 0) songPool = [...SONG_CARDS].sort(() => Math.random() - 0.5);
       currentSong = songPool.pop();
 
@@ -4011,14 +4068,14 @@
 
       if (songMode === 'lyrics') {
         badge.textContent = '📝 Sözleri Tamamla Modu';
-        artist.textContent = `Sanatçı: ${currentSong.artist}`;
+        artist.textContent = `🎤 Sanatçı: ${currentSong.artist}`;
         prompt.textContent = `"${currentSong.prompt}"`;
-        ansBox.textContent = `Devamı: "${currentSong.answer}" (${currentSong.title})`;
+        ansBox.textContent = `✅ Devamı: "${currentSong.answer}" (${currentSong.title})`;
       } else {
         badge.textContent = '🎶 Mırıldanarak Anlat (Söz Söylemek Yasak!)';
-        artist.textContent = 'Sadece anlatıcı görsün ve La-La-La diyerek mırıldansın!';
-        prompt.textContent = `${currentSong.artist} - ${currentSong.title}`;
-        ansBox.textContent = `İpucu Sözler: "${currentSong.prompt}"`;
+        artist.textContent = `Sadece 'La La La / Mmm' diyerek melodiyi mırıldan!`;
+        prompt.textContent = `🎵 ${currentSong.artist} - ${currentSong.title}`;
+        ansBox.textContent = `💡 İpucu Sözleri: "${currentSong.prompt}"`;
       }
       if (playSound) SFX.pop();
     }
@@ -4026,6 +4083,155 @@
     function toggleSongAnswer() {
       SFX.click();
       document.getElementById('song-answer-box').classList.toggle('hidden');
+    }
+
+    function queryItunesSingle(term) {
+      return new Promise((resolve) => {
+        const cbName = 'itunesCb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+        const script = document.createElement('script');
+        let settled = false;
+
+        const cleanup = () => {
+          if (script.parentNode) script.parentNode.removeChild(script);
+          try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+        };
+
+        const timer = setTimeout(() => {
+          if (!settled) {
+            settled = true;
+            cleanup();
+            resolve(null);
+          }
+        }, 4500);
+
+        window[cbName] = (data) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          cleanup();
+          if (data && data.results && data.results.length > 0) {
+            const match = data.results.find(r => r.previewUrl);
+            resolve(match ? match.previewUrl : null);
+          } else {
+            resolve(null);
+          }
+        };
+
+        script.onerror = () => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          cleanup();
+          resolve(null);
+        };
+
+        script.src = `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&country=TR&media=music&entity=song&limit=5&callback=${cbName}`;
+        document.body.appendChild(script);
+      });
+    }
+
+    async function fetchItunesPreviewUrl(songObj) {
+      const primaryQuery = songObj.query || `${songObj.artist} ${songObj.title}`;
+      if (songPreviewCache[primaryQuery]) {
+        return songPreviewCache[primaryQuery];
+      }
+
+      // 1. Önce Sanatçı + Şarkı Adı ile Türkiye mağazasında ara
+      let url = await queryItunesSingle(primaryQuery);
+
+      // 2. Bulunamazsa sadece Şarkı Adı ile yedek arama yap
+      if (!url && songObj.title) {
+        url = await queryItunesSingle(songObj.title);
+      }
+
+      // 3. Yine bulunamazsa sadece Sanatçı Adı ile en popüler parçasını getir
+      if (!url && songObj.artist) {
+        url = await queryItunesSingle(songObj.artist);
+      }
+
+      if (url) {
+        songPreviewCache[primaryQuery] = url;
+      }
+      return url;
+    }
+
+    async function toggleSongPreview() {
+      if (songAudioObj || songPreviewTimer) {
+        stopSongPreview();
+        SFX.click();
+        return;
+      }
+      if (!currentSong) return;
+
+      const btn = document.getElementById('btn-song-listen');
+      const bar = document.getElementById('song-audio-bar');
+      const statusEl = document.getElementById('song-audio-status');
+      const timeEl = document.getElementById('song-audio-time');
+      const fillEl = document.getElementById('song-audio-fill');
+
+      btn.disabled = true;
+      btn.textContent = '⏳ Şarkı Aranıyor...';
+      bar.classList.remove('hidden');
+      statusEl.textContent = '🔍 Online ses önizlemesi getiriliyor...';
+      fillEl.style.width = '0%';
+      timeEl.textContent = '10.0 sn';
+
+      const previewUrl = await fetchItunesPreviewUrl(currentSong);
+
+      if (!previewUrl) {
+        btn.disabled = false;
+        btn.textContent = '🎧 10 Saniye Dinle';
+        statusEl.textContent = '⚠️ İnternet bağlantısı yok veya bu parça bulunamadı; sözlerden devam edebilirsiniz!';
+        SFX.buzzer();
+        return;
+      }
+
+      try {
+        songAudioObj = new Audio(previewUrl);
+        songAudioObj.volume = 0.85;
+        await songAudioObj.play();
+
+        btn.disabled = false;
+        btn.textContent = '⏹️ Durdur';
+        statusEl.textContent = '🎶 Orijinal Kayıt Çalıyor (10 sn)...';
+        songPreviewStart = Date.now();
+
+        songPreviewTimer = setInterval(() => {
+          const elapsedSec = (Date.now() - songPreviewStart) / 1000;
+          const remaining = Math.max(0, 10 - elapsedSec);
+          const pct = Math.min(100, (elapsedSec / 10) * 100);
+          fillEl.style.width = pct + '%';
+          timeEl.textContent = remaining.toFixed(1) + ' sn';
+
+          if (elapsedSec >= 10) {
+            stopSongPreview();
+          }
+        }, 100);
+      } catch (err) {
+        stopSongPreview();
+        showToast('Ses oynatılamadı, tarayıcı ses iznini kontrol edin.');
+      }
+    }
+
+    function stopSongPreview() {
+      if (songPreviewTimer) {
+        clearInterval(songPreviewTimer);
+        songPreviewTimer = null;
+      }
+      if (songAudioObj) {
+        try {
+          songAudioObj.pause();
+          songAudioObj.currentTime = 0;
+        } catch (e) {}
+        songAudioObj = null;
+      }
+      const btn = document.getElementById('btn-song-listen');
+      const bar = document.getElementById('song-audio-bar');
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = '🎧 10 Saniye Dinle';
+      }
+      if (bar) bar.classList.add('hidden');
     }
 
     /* ==========================================================================
